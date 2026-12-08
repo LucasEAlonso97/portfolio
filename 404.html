@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página no encontrada · Lucas Alonso</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#F5F3EE;color:#1B1A17;font-family:Inter,sans-serif}
+a{color:inherit}
+header{padding:20px 32px;border-bottom:1px solid #E3DFD5}
+.logo{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;text-decoration:none}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 24px}
+.wrap{max-width:560px;width:100%}
+.card{background:#1B1A17;color:#F5F3EE;border-radius:20px;padding:28px;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.9;box-shadow:0 24px 60px rgba(27,26,23,.18)}
+.dim{color:#A8A397}.err{color:#F87171}.ok{color:#4ADE80}
+h1{font-family:'Space Grotesk',sans-serif;font-size:44px;line-height:1.05;margin:36px 0 12px;letter-spacing:-1px}
+p{margin:0;font-size:17px;line-height:1.6;color:#4A4740}
+.en{margin-top:6px;color:#5C5950;font-size:15px}
+.btns{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none}
+.p{background:#15803D;color:#FFFFFF}.s{background:#FFFFFF;border:1px solid #D6D2C7}
+@media(max-width:600px){h1{font-size:34px}header{padding:16px 20px}}
+</style>
+</head>
+<body>
+<header><a href="/" class="logo">lucas<span style="color:#16A34A">.</span>alonso</a></header>
+<main><div class="wrap">
+<div class="card" aria-hidden="true">
+<div class="dim">$ GET <span id="path">/esta-pagina</span></div>
+<div><span class="err">✗</span> 404 · route not found</div>
+<div><span class="ok">✓</span> fallback → /</div>
+</div>
+<h1>Esta página no existe.</h1>
+<p>Puede que el link esté mal escrito o que la página se haya movido.</p>
+<p class="en">This page doesn't exist. The link may be wrong or the page may have moved.</p>
+<div class="btns">
+<a href="/" class="btn p">Volver al inicio →</a>
+<a href="/en/" class="btn s">Go to English version</a>
+</div>
+</div></main>
+<script>try{var p=location.pathname;document.getElementById("path").textContent=p.length>40?p.slice(0,40)+"…":p}catch(e){}</script>
+</body>
+</html>
