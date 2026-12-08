@@ -1,7 +1,7 @@
 (function () {
-  var VIEWS = ['inicio', 'mundos', 'trabajo', 'proyectos', 'estudio', 'quien', 'contacto'];
+  var VIEWS = ['inicio', 'islas', 'trabajo', 'proyectos', 'estudio', 'quien', 'contacto'];
   // Links viejos del portfolio de una sola página
-  var ALIASES = { casos: 'proyectos', ia: 'trabajo', experiencia: 'trabajo', stack: 'trabajo', main: 'mundos', 'quien-soy': 'quien' };
+  var ALIASES = { casos: 'proyectos', ia: 'trabajo', experiencia: 'trabajo', stack: 'trabajo', main: 'islas', mundos: 'islas', 'quien-soy': 'quien' };
   var TABS = ['tallertrack', 'racha', 'planner', 'otros'];
   var body = document.body;
   var first = true;
@@ -70,7 +70,7 @@
     a.addEventListener('click', function () { selectTab(a.getAttribute('data-tab'), false); });
   });
 
-  // Transición de la portada: los mundos se abren
+  // Transición de la portada: las islas se abren
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.view-intro [data-go]').forEach(function (a) {
     a.addEventListener('click', function (ev) {
@@ -87,11 +87,11 @@
     });
   });
 
-  // Estadísticas: cada mundo cuenta como una página (/mundo/trabajo, /en/mundo/trabajo)
+  // Estadísticas: cada isla cuenta como una página (/isla/trabajo, /en/isla/trabajo)
   function track(view) {
     if (!window.va || view === 'inicio') return;
     var prefix = location.pathname.indexOf('/en') === 0 ? '/en' : '';
-    window.va('pageview', { route: prefix + '/mundo/[id]', path: prefix + '/mundo/' + view });
+    window.va('pageview', { route: prefix + '/isla/[id]', path: prefix + '/isla/' + view });
   }
 
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';

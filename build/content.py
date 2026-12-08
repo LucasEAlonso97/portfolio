@@ -12,10 +12,10 @@ ES = {
     'og_image': '/img/og-es.jpg',
     'cv': '/cv-lucas-alonso.pdf', 'cv_other': '/cv-lucas-alonso-en.pdf',
     'ui': {
-        'skip': 'Saltar al contenido', 'worlds': 'Mundos', 'contact': 'Contacto', 'cv': 'CV',
-        'download_cv': 'Descargar CV', 'cv_other': 'CV en inglés', 'next_world': 'Siguiente mundo',
-        'back_worlds': 'Volver a los mundos', 'enter': 'Entrar', 'code': 'Código', 'demo': 'Ver demo',
-        'world': 'Mundo', 'menu_label': 'Mundos del portfolio', 'lang_label': 'Idioma',
+        'skip': 'Saltar al contenido', 'worlds': 'Islas', 'contact': 'Contacto', 'cv': 'CV',
+        'download_cv': 'Descargar CV', 'cv_other': 'CV en inglés', 'next_world': 'Siguiente isla',
+        'back_worlds': 'Volver al mapa', 'enter': 'Entrar', 'code': 'Código', 'demo': 'Ver demo',
+        'world': 'Isla', 'menu_label': 'Islas del portfolio', 'lang_label': 'Idioma',
         'new_tab': '(se abre en otra pestaña)',
     },
     'intro': {
@@ -29,8 +29,8 @@ ES = {
     },
     'hub': {
         'eyebrow': 'Bienvenido a mi mundo',
-        'title': 'Elegí por dónde empezar.',
-        'sub': 'Cada mundo es una parte de mí. Entrá al que te interese, en el orden que quieras.',
+        'title': 'Elegí una isla para empezar.',
+        'sub': 'Cada isla es una parte de mí. Entrá a la que te interese, en el orden que quieras.',
         'now_title': 'Hoy estoy…',
         'now': [
             ('trabajo', 'Desarrollando en <b>ID for Ideas</b>, Full Stack y QA'),
@@ -196,10 +196,10 @@ EN = {
     'og_image': '/img/og-en.jpg',
     'cv': '/cv-lucas-alonso-en.pdf', 'cv_other': '/cv-lucas-alonso.pdf',
     'ui': {
-        'skip': 'Skip to content', 'worlds': 'Worlds', 'contact': 'Contact', 'cv': 'CV',
-        'download_cv': 'Download CV', 'cv_other': 'CV in Spanish', 'next_world': 'Next world',
-        'back_worlds': 'Back to the worlds', 'enter': 'Enter', 'code': 'Code', 'demo': 'Live demo',
-        'world': 'World', 'menu_label': 'Portfolio worlds', 'lang_label': 'Language',
+        'skip': 'Skip to content', 'worlds': 'Islands', 'contact': 'Contact', 'cv': 'CV',
+        'download_cv': 'Download CV', 'cv_other': 'CV in Spanish', 'next_world': 'Next island',
+        'back_worlds': 'Back to the map', 'enter': 'Enter', 'code': 'Code', 'demo': 'Live demo',
+        'world': 'Island', 'menu_label': 'Portfolio islands', 'lang_label': 'Language',
         'new_tab': '(opens in a new tab)',
     },
     'intro': {
@@ -213,8 +213,8 @@ EN = {
     },
     'hub': {
         'eyebrow': 'Welcome to my world',
-        'title': 'Pick where to start.',
-        'sub': 'Each world is a part of me. Jump into whichever you like, in any order.',
+        'title': 'Pick an island to start.',
+        'sub': 'Each island is a part of me. Jump into whichever you like, in any order.',
         'now_title': 'Right now I am…',
         'now': [
             ('trabajo', 'Developing at <b>ID for Ideas</b>, Full Stack and QA'),

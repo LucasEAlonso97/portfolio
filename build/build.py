@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Genera index.html (ES) y en/index.html (EN) del portfolio en formato 'mundos'.
+"""Genera index.html (ES) y en/index.html (EN) del portfolio en formato 'islas'.
 
 Uso:  python3 build/build.py
 El email de contacto no está escrito acá: se lee del index.html publicado.
@@ -25,7 +25,7 @@ ICONS = {
     'proyectos': '<path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13.5 5-3 14"/>',
     'estudio': '<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>',
     'quien': '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
-    'mundos': '<circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/>',
+    'islas': '<circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/>',
     'contacto': '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
     'ok': '<path d="M20 6 9 17l-5-5"/>',
 }
@@ -57,10 +57,10 @@ def next_world(t, idx):
         nxt = worlds[idx + 1]
         return (f'<nav class="next" aria-label="{e(t["ui"]["next_world"])}"><a href="#{nxt["id"]}" class="next-link" style="{world_style(nxt["id"])}">'
                 f'<span class="next-k">{e(t["ui"]["next_world"])}</span><span class="next-t">{icon(nxt["id"], 20)}{e(nxt["title"])} →</span></a>'
-                f'<a href="#mundos" class="next-back">← {e(t["ui"]["back_worlds"])}</a></nav>')
+                f'<a href="#islas" class="next-back">← {e(t["ui"]["back_worlds"])}</a></nav>')
     return (f'<nav class="next" aria-label="{e(t["ui"]["contact"])}"><a href="#contacto" class="next-link" style="--w:#1B1A17;--w-soft:#ECE9E1;--w-ink:#1B1A17">'
             f'<span class="next-k">{e(t["ui"]["next_world"])}</span><span class="next-t">{icon("contacto", 20)}{e(t["ui"]["contact"])} →</span></a>'
-            f'<a href="#mundos" class="next-back">← {e(t["ui"]["back_worlds"])}</a></nav>')
+            f'<a href="#islas" class="next-back">← {e(t["ui"]["back_worlds"])}</a></nav>')
 
 
 # ---------------------------------------------------------------- vistas
@@ -78,7 +78,7 @@ def view_intro(t):
     <img class="intro-photo" src="/img/lucas.jpg" alt="Lucas Alonso" width="720" height="780">
     <h1 class="intro-title" id="intro-title" tabindex="-1">{e(i["hello"])}</h1>
     <p class="intro-line">{e(i["line"])}</p>
-    <a href="#mundos" class="btn btn-dark btn-lg intro-cta" data-go="mundos">{e(i["cta"])} <span class="arrow" aria-hidden="true">→</span></a>
+    <a href="#islas" class="btn btn-dark btn-lg intro-cta" data-go="islas">{e(i["cta"])} <span class="arrow" aria-hidden="true">→</span></a>
     <p class="intro-quick">{e(i["quick"])} <a href="{t["cv"]}" download>{e(i["quick_cv"])}</a> {e(i["or"])} <a href="mailto:{EMAIL}">{e(i["quick_contact"])}</a>.</p>
   </div>
 </section>'''
@@ -102,7 +102,7 @@ def view_hub(t):
         for k, txt in h['now'])
     tldr = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in h['tldr'])
     return f'''
-<section class="view view-hub" id="v-mundos" data-view="mundos" aria-labelledby="hub-title">
+<section class="view view-hub" id="v-islas" data-view="islas" aria-labelledby="hub-title">
   <div class="wrap hub">
     <div class="hub-main">
       <p class="eyebrow">{e(h["eyebrow"])}</p>
@@ -328,7 +328,7 @@ def view_contacto(t):
       </div>
       <p class="contact-mod">{e(d["modality"])}</p>
     </div>
-    <p class="back-center"><a href="#mundos">← {e(t["ui"]["back_worlds"])}</a></p>
+    <p class="back-center"><a href="#islas">← {e(t["ui"]["back_worlds"])}</a></p>
   </div>
 </section>'''
 
@@ -340,7 +340,7 @@ def topbar(t):
     return f'''
 <header class="topbar">
   <div class="topbar-in">
-    <a href="#mundos" class="logo">lucas<span>.</span>alonso</a>
+    <a href="#islas" class="logo">lucas<span>.</span>alonso</a>
     <nav class="pills" aria-label="{e(t["ui"]["menu_label"])}">{pills}</nav>
     <div class="top-r">
       <p class="lang" aria-label="{e(t["ui"]["lang_label"])}"><span aria-current="true">{cur}</span><a href="{t["other_path"]}" hreflang="{other.lower()}" class="lang-link">{other}</a></p>
@@ -352,7 +352,7 @@ def topbar(t):
 
 
 def bottombar(t):
-    items = [('mundos', t['ui']['worlds'])] + [(w['id'], w['title']) for w in t['worlds']]
+    items = [('islas', t['ui']['worlds'])] + [(w['id'], w['title']) for w in t['worlds']]
     links = ''.join(f'<a href="#{i}" data-nav="{i}" style="{world_style(i) if i in WORLD_COLORS else "--w:#1B1A17"}">{icon(i, 22)}<span>{e(lbl)}</span></a>' for i, lbl in items)
     return f'<nav class="bottombar" aria-label="{e(t["ui"]["menu_label"])}">{links}</nav>'
 
@@ -369,7 +369,7 @@ def page(t):
           "sameAs": [LINKEDIN, GH],
           "knowsAbout": ["Node.js", "NestJS", "TypeScript", "React", "Next.js", "PostgreSQL", "Supabase", "REST APIs", "QA", "AWS"]}
     titles = {w['id']: f'{w["title"]} · Lucas Alonso' for w in t['worlds']}
-    titles.update({'inicio': t['title'], 'mundos': f'{t["ui"]["worlds"]} · Lucas Alonso', 'contacto': f'{t["ui"]["contact"]} · Lucas Alonso'})
+    titles.update({'inicio': t['title'], 'islas': f'{t["ui"]["worlds"]} · Lucas Alonso', 'contacto': f'{t["ui"]["contact"]} · Lucas Alonso'})
     return f'''<!DOCTYPE html>
 <html lang="{t["lang"]}">
 <head>
@@ -403,7 +403,7 @@ def page(t):
 <style>{CSS}</style>
 </head>
 <body data-view="inicio">
-<a class="skip" href="#mundos">{e(t["ui"]["skip"])}</a>
+<a class="skip" href="#islas">{e(t["ui"]["skip"])}</a>
 {topbar(t)}
 <main id="main">
 {view_intro(t)}
