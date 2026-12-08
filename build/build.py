@@ -186,6 +186,7 @@ def case_panel(t, c, first):
         <div class="case-text">
           <h3 class="case-name">{e(c["name"])}</h3>
           <p class="case-tag">{e(c["tagline"])}</p>
+          {f'<p class="impact"><span aria-hidden="true">👥</span> {e(c["impact"])}</p>' if c.get("impact") else ''}
           <ul class="case-checks">{checks}</ul>
           <div class="case-nums">{nums}</div>
           <div class="ps">

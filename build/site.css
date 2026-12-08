@@ -183,6 +183,7 @@ body[data-view="inicio"] .pills,body[data-view="inicio"] .top-r .btn{visibility:
 .case[hidden]{display:none}
 .case-name{font-size:40px;line-height:1}
 .case-tag{margin-top:8px;color:var(--muted);font-size:17px}
+.impact{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 14px;border-radius:12px;background:#E4F3E9;color:#14532D;font-weight:600;font-size:15px}
 .case-checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .case-checks li{font:500 12px var(--mono);padding:4px 10px;border-radius:999px;background:var(--w-soft);color:var(--w-ink)}
 .case-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
