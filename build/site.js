@@ -88,10 +88,29 @@
   });
 
   // Estadísticas: cada isla cuenta como una página (/isla/trabajo, /en/isla/trabajo)
+  // Links personalizados: ?ref=empresa. La visita aparece como /ref/empresa
+  // y cada isla como /ref/empresa/isla/<id>. Se recuerda mientras dure la visita.
+  var prefix = location.pathname.indexOf('/en') === 0 ? '/en' : '';
+  var ref = null;
+  try {
+    var q = new URLSearchParams(location.search).get('ref');
+    if (q) {
+      ref = q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || null;
+      if (ref) sessionStorage.setItem('ref', ref);
+    } else {
+      ref = sessionStorage.getItem('ref');
+    }
+  } catch (err) { /* sin sessionStorage: seguimos sin ref */ }
+  if (ref && window.va && new URLSearchParams(location.search).get('ref')) {
+    window.va('pageview', { route: prefix + '/ref/[empresa]', path: prefix + '/ref/' + ref });
+  }
+
   function track(view) {
     if (!window.va || view === 'inicio') return;
-    var prefix = location.pathname.indexOf('/en') === 0 ? '/en' : '';
-    window.va('pageview', { route: prefix + '/isla/[id]', path: prefix + '/isla/' + view });
+    var base = ref ? prefix + '/ref/' + ref : prefix;
+    var page = view === 'islas' ? '/mapa' : view === 'contacto' ? '/contacto' : '/isla/' + view;
+    var route = view === 'islas' || view === 'contacto' ? page : '/isla/[id]';
+    window.va('pageview', { route: (ref ? prefix + '/ref/[empresa]' : prefix) + route, path: base + page });
   }
 
   // Burbuja tipo logo de DVD: rebota en los bordes y en cada rebote cambia de isla
@@ -145,7 +164,9 @@
     apply(0);
     if (reduce) {
       // Sin movimiento: queda quieta abajo y cambia de isla cada tanto
-      dvd.style.left = 'calc(50% - ' + dvd.offsetWidth / 2 + 'px)'; dvd.style.bottom = '24px'; dvd.style.top = 'auto';
+      var center = function () { dvd.style.left = Math.max(0, (area.clientWidth - dvd.offsetWidth) / 2) + 'px'; };
+      dvd.style.bottom = '24px'; dvd.style.top = 'auto';
+      requestAnimationFrame(center); window.addEventListener('load', center); window.addEventListener('resize', center); window.addEventListener('hashchange', center);
       setInterval(function () { next(false); }, 2500);
       return;
     }
