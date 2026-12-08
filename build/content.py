@@ -162,7 +162,8 @@ ES = {
         'title': 'Más allá del código.',
         'about': [
             'Soy de Buenos Aires. Trabajo como desarrollador y estudio Ingeniería en Sistemas, así que mi semana se reparte entre código, facultad y algún partido de tenis o fútbol.',
-            'Lo que más disfruto de mi trabajo es la parte en equipo: entender qué necesita la otra persona, explicar lo técnico sin vueltas y llegar juntos a algo que funcione.',
+            'Me considero curioso y detallista. Antes de tocar código me gusta entender bien el problema, y después buscar la solución más simple, aunque a veces haya que ponerse creativo para llegar.',
+            'Lo que más disfruto es la parte en equipo: entender qué necesita la otra persona, explicar lo técnico sin vueltas y llegar juntos a algo que funcione.',
         ],
         'traits': [],
         'off_title': 'Cuando apago la compu',
@@ -346,7 +347,8 @@ EN = {
         'title': 'Beyond the code.',
         'about': [
             "I'm from Buenos Aires. I work as a developer and study Systems Engineering, so my week is split between code, university and the occasional tennis or football match.",
-            'What I enjoy most about my job is the team side: understanding what the other person needs, explaining technical things plainly and getting to something that works, together.',
+            "I'd describe myself as curious and detail-oriented. Before touching code I like to really understand the problem, and then look for the simplest solution, even if getting there takes a bit of creativity.",
+            'What I enjoy most is the team side: understanding what the other person needs, explaining technical things plainly and getting to something that works, together.',
         ],
         'traits': [],
         'off_title': 'When the laptop is off',
