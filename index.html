@@ -8,14 +8,14 @@
 <meta name="theme-color" content="#F5F3EE">
 <meta property="og:title" content="Lucas Alonso · Full Stack Developer">
 <meta property="og:description" content="Full Stack Developer en Buenos Aires, con foco en backend, APIs e integraciones. Proyectos, experiencia, estudio y un poco de quién soy.">
-<meta property="og:image" content="https://lucas-alonso-portfolio.vercel.app/img/og-es.jpg">
+<meta property="og:image" content="https://lucas-alonso-portfolio.vercel.app/img/og-es.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://lucas-alonso-portfolio.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://lucas-alonso-portfolio.vercel.app/img/og-es.jpg">
+<meta name="twitter:image" content="https://lucas-alonso-portfolio.vercel.app/img/og-es.jpg?v=2">
 <link rel="canonical" href="https://lucas-alonso-portfolio.vercel.app/">
 <link rel="alternate" hreflang="es" href="https://lucas-alonso-portfolio.vercel.app/"><link rel="alternate" hreflang="en" href="https://lucas-alonso-portfolio.vercel.app/en/"><link rel="alternate" hreflang="x-default" href="https://lucas-alonso-portfolio.vercel.app/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -101,12 +101,29 @@ body[data-view="inicio"] .pills,body[data-view="inicio"] .top-r .btn{visibility:
 .intro-cta{margin-top:34px}
 .intro-quick{margin-top:22px;font-size:15px;color:var(--muted2)}
 .intro-quick a{color:var(--ink);font-weight:600}
-.blob{position:absolute;border-radius:50%;background:var(--w-soft);border:2px solid var(--w);opacity:.55;pointer-events:none;animation:float 9s ease-in-out infinite}
+.blobs{position:absolute;inset:0;z-index:0}
+.blob{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:50%;background:var(--w-soft);border:2px solid var(--w);color:var(--w-ink);text-decoration:none;font:600 15px var(--disp);animation:float 9s ease-in-out infinite;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .4s,box-shadow .3s}
+.blob:hover{box-shadow:0 16px 36px rgba(27,26,23,.14)}
+.blob:hover .blob-ic{transform:scale(1.12) rotate(-6deg)}
+.blob-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--w);color:#fff;transition:transform .3s}
 .blob.b0{width:180px;height:180px;left:6%;top:12%}
-.blob.b1{width:120px;height:120px;right:9%;top:16%;animation-delay:-2s}
-.blob.b2{width:150px;height:150px;left:11%;bottom:10%;animation-delay:-4s}
-.blob.b3{width:200px;height:200px;right:6%;bottom:8%;animation-delay:-6s}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.blob.b1{width:150px;height:150px;right:8%;top:14%;animation-delay:-2s}
+.blob.b2{width:160px;height:160px;left:10%;bottom:9%;animation-delay:-4s}
+.blob.b3{width:190px;height:190px;right:6%;bottom:8%;animation-delay:-6s}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.view-intro.leaving .intro{animation:out .45s ease both}
+.view-intro.leaving .blob{animation:none;opacity:0;transform:scale(.35)}
+.view-intro.leaving .blob.b0{transform:translate(28vw,22vh) scale(.3)}
+.view-intro.leaving .blob.b1{transform:translate(-28vw,22vh) scale(.3)}
+.view-intro.leaving .blob.b2{transform:translate(26vw,-20vh) scale(.3)}
+.view-intro.leaving .blob.b3{transform:translate(-26vw,-20vh) scale(.3)}
+.view-intro.leaving .blob.go{opacity:1;transform:scale(14);z-index:5;transition:transform .55s cubic-bezier(.6,0,.4,1)}
+@keyframes out{to{opacity:0;transform:translateY(-16px) scale(.97)}}
+.js .view-hub.on .world-card{animation:pop .5s cubic-bezier(.2,.8,.2,1.2) both}
+.js .view-hub.on .world-card:nth-child(2){animation-delay:.07s}
+.js .view-hub.on .world-card:nth-child(3){animation-delay:.14s}
+.js .view-hub.on .world-card:nth-child(4){animation-delay:.21s}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
 
 /* ---------- hub ---------- */
 .hub{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
@@ -124,6 +141,7 @@ body[data-view="inicio"] .pills,body[data-view="inicio"] .top-r .btn{visibility:
 .wc-tags li{font:500 12px var(--mono);padding:4px 9px;border-radius:999px;background:var(--w-soft);color:var(--w-ink)}
 .wc-enter{margin-top:auto;padding-top:8px;font-weight:600;color:var(--w)}
 .hub-side{display:grid;gap:16px;position:sticky;top:96px}
+.now-strip{display:none}
 .now-card{background:var(--ink);color:#F5F3EE;border-radius:var(--r);padding:22px}
 .now-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
 .now-head img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top;background:#E7E2D6}
@@ -209,6 +227,7 @@ body[data-view="inicio"] .pills,body[data-view="inicio"] .top-r .btn{visibility:
 .decisions b{color:var(--ink);font-weight:600}
 .case-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .case-media{display:flex;flex-direction:column;gap:16px;background:var(--bg);border-radius:18px;padding:20px}
+.case-shot{display:flex;justify-content:center}
 .case-media img{display:block;width:100%;border-radius:12px;border:1px solid var(--line2);box-shadow:0 14px 34px rgba(27,26,23,.12)}
 .case-media.tall img{max-height:420px;width:auto;max-width:100%;align-self:center;object-fit:contain}
 .arch{display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:center}
@@ -286,14 +305,28 @@ body[data-view="inicio"] .foot{display:none}
 
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
-  .pills{display:none}
+  .pills{margin-left:4px;gap:2px}
+  .pills a{padding:7px 10px;font-size:14px}
+  .top-r .hide-sm{display:none}
   .hub{grid-template-columns:1fr}
   .hub-side{position:static;grid-template-columns:1fr 1fr}
   .stack{grid-template-columns:repeat(2,minmax(0,1fr))}
   .courses{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:860px){
+  .pills{display:none}
   .wrap,.topbar-in{padding-left:20px;padding-right:20px}
+  .hub-side .now-card{display:none}
+  .now-strip{display:grid;gap:8px;margin-top:18px}
+  .now-strip li{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+  .now-strip b{color:var(--ink)}
+  .case-media{display:contents}
+  .case-shot{order:-1;background:var(--bg);border-radius:16px;padding:14px}
+  .arch{order:2;background:var(--bg);border-radius:16px;padding:14px}
+  .steps{grid-template-columns:1fr 1fr}
+  .step{padding:12px;font-size:13px}
+  .stack{grid-template-columns:1fr 1fr;gap:10px}
+  .stack-g{padding:14px}
   .view{padding:34px 0 48px}
   .cols,.case,.study-grid,.who,.recos{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -316,8 +349,9 @@ body[data-view="inicio"] .foot{display:none}
   .world-grid{grid-template-columns:1fr;gap:12px}
   .world-card{padding:20px}
   .wc-title{font-size:24px}
-  .steps,.checks,.ps,.courses{grid-template-columns:1fr}
-  .stack{grid-template-columns:1fr}
+  .ps,.courses{grid-template-columns:1fr}
+  .checks{grid-template-columns:1fr 1fr;font-size:13px}
+  .chips li{font-size:12px;padding:4px 8px}
   .case-name{font-size:32px}
   .case-nums{gap:8px}
   .cnum span{font-size:24px}
@@ -330,11 +364,14 @@ body[data-view="inicio"] .foot{display:none}
   .next-link{min-width:0;width:100%}
   .topbar-in{gap:10px}
   .lang span,.lang a{padding:7px 8px}
-  .blob{opacity:.35}
-  .blob.b0{width:110px;height:110px;left:-30px;top:6%}
-  .blob.b1{width:80px;height:80px;right:-20px;top:10%}
-  .blob.b2{width:90px;height:90px;left:-25px;bottom:12%}
-  .blob.b3{width:130px;height:130px;right:-40px;bottom:6%}
+  .blob{font-size:12px;gap:4px}
+  .blob-ic{width:36px;height:36px}
+  .blob-ic .ic{width:18px;height:18px}
+  .blob.b0{width:92px;height:92px;left:6px;top:2%}
+  .blob.b1{width:92px;height:92px;right:6px;top:2%}
+  .blob.b2{width:92px;height:92px;left:6px;bottom:2%}
+  .blob.b3{width:92px;height:92px;right:6px;bottom:2%}
+  .intro{padding:96px 0 84px}
 }
 @media (max-width:360px){
   .logo{font-size:17px}
@@ -361,12 +398,12 @@ body[data-view="inicio"] .foot{display:none}
 <main id="main">
 
 <section class="view view-intro" id="v-inicio" data-view="inicio" aria-labelledby="intro-title">
-  <span class="blob b0" style="--w:#15803D;--w-soft:#E4F3E9;--w-ink:#14532D"></span><span class="blob b1" style="--w:#4338CA;--w-soft:#E9E8FB;--w-ink:#312E81"></span><span class="blob b2" style="--w:#B45309;--w-soft:#FDF1E1;--w-ink:#78350F"></span><span class="blob b3" style="--w:#BE185D;--w-soft:#FCE7F1;--w-ink:#831843"></span>
+  <nav class="blobs" aria-label="Mundos del portfolio"><a href="#trabajo" class="blob b0" style="--w:#15803D;--w-soft:#E4F3E9;--w-ink:#14532D" data-go="trabajo"><span class="blob-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M3 12.5h18"/></svg></span><span class="blob-t">Trabajo</span></a><a href="#proyectos" class="blob b1" style="--w:#4338CA;--w-soft:#E9E8FB;--w-ink:#312E81" data-go="proyectos"><span class="blob-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13.5 5-3 14"/></svg></span><span class="blob-t">Proyectos</span></a><a href="#estudio" class="blob b2" style="--w:#B45309;--w-soft:#FDF1E1;--w-ink:#78350F" data-go="estudio"><span class="blob-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><span class="blob-t">Estudio</span></a><a href="#quien" class="blob b3" style="--w:#BE185D;--w-soft:#FCE7F1;--w-ink:#831843" data-go="quien"><span class="blob-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><span class="blob-t">Quién soy</span></a></nav>
   <div class="intro">
     <img class="intro-photo" src="/img/lucas.jpg" alt="Lucas Alonso" width="720" height="780">
     <h1 class="intro-title" id="intro-title" tabindex="-1">Hola, soy Lucas.</h1>
     <p class="intro-line">Desarrollador Full Stack en Buenos Aires. Construyo productos web de punta a punta y los pruebo con ojo de QA.</p>
-    <a href="#mundos" class="btn btn-dark btn-lg intro-cta">Todo empieza acá <span class="arrow" aria-hidden="true">→</span></a>
+    <a href="#mundos" class="btn btn-dark btn-lg intro-cta" data-go="mundos">Todo empieza acá <span class="arrow" aria-hidden="true">→</span></a>
     <p class="intro-quick">¿Venís con poco tiempo? <a href="/cv-lucas-alonso.pdf" download>Bajá mi CV</a> o <a href="mailto:lucasealonso97@gmail.com">escribime</a>.</p>
   </div>
 </section>
@@ -377,6 +414,7 @@ body[data-view="inicio"] .foot{display:none}
       <p class="eyebrow">Bienvenido a mi mundo</p>
       <h2 class="h-xl" id="hub-title" tabindex="-1">Elegí por dónde empezar.</h2>
       <p class="lead">Cada mundo es una parte de mí. Entrá al que te interese, en el orden que quieras.</p>
+      <ul class="now-strip"><li style="--w:#15803D;--w-soft:#E4F3E9;--w-ink:#14532D"><span class="now-dot"></span><span>Haciendo QA y desarrollo en <b>ID for Ideas</b></span></li><li style="--w:#B45309;--w-soft:#FDF1E1;--w-ink:#78350F"><span class="now-dot"></span><span>Cursando <b>3.º año</b> de Ingeniería en Sistemas</span></li><li style="--w:#BE185D;--w-soft:#FCE7F1;--w-ink:#831843"><span class="now-dot"></span><span>Hablando <b>inglés C1</b> y español nativo</span></li><li style="--w:#16A34A;--w-soft:#E4F3E9"><span class="now-dot"></span><span><b>Abierto a propuestas</b>: remoto, híbrido o presencial</span></li></ul>
       <div class="world-grid">
     <a href="#trabajo" class="world-card" style="--w:#15803D;--w-soft:#E4F3E9;--w-ink:#14532D">
       <span class="wc-top"><span class="wc-icon"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M3 12.5h18"/></svg></span><span class="wc-num">01</span></span>
@@ -483,7 +521,7 @@ body[data-view="inicio"] .foot{display:none}
           <div class="case-btns"><a href="https://github.com/LucasEAlonso97/taller-track" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Código ↗<span class="sr-only"> (se abre en otra pestaña)</span></a></div>
         </div>
         <div class="case-media">
-          <img loading="lazy" decoding="async" src="/img/tallertrack-panel.jpg" alt="Panel de inicio de TallerTrack con el resumen del taller y las reparaciones recientes (datos de ejemplo)" width="1280" height="800">
+          <div class="case-shot"><img loading="lazy" decoding="async" src="/img/tallertrack-panel.jpg" alt="Panel de inicio de TallerTrack con el resumen del taller y las reparaciones recientes (datos de ejemplo)" width="1280" height="800"></div>
           <div class="arch"><span class="arch-box">React · panel del taller y seguimiento público</span><span class="arch-arrow" aria-hidden="true">↓</span><span class="arch-box">API NestJS · Auth, roles, DTOs, rate limit</span><span class="arch-arrow" aria-hidden="true">↓</span><span class="arch-box">Prisma · PostgreSQL en Docker</span><span class="arch-note">✓ CI · tests y build de API y web</span></div>
         </div>
       </div>
@@ -503,7 +541,7 @@ body[data-view="inicio"] .foot{display:none}
           <div class="case-btns"><a href="https://racha-fit.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn btn-w">Ver demo →<span class="sr-only"> (se abre en otra pestaña)</span></a><a href="https://github.com/LucasEAlonso97/racha-fit" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Código ↗<span class="sr-only"> (se abre en otra pestaña)</span></a></div>
         </div>
         <div class="case-media tall">
-          <img loading="lazy" decoding="async" src="/img/racha-home.jpg" alt="Pantalla de inicio de Racha en el celular, con el saludo, la racha del grupo y el resumen anual" width="640" height="681">
+          <div class="case-shot"><img loading="lazy" decoding="async" src="/img/racha-home.jpg" alt="Pantalla de inicio de Racha en el celular, con el saludo, la racha del grupo y el resumen anual" width="640" height="681"></div>
           <div class="arch"><span class="arch-box">React PWA · instalable, con cola offline</span><span class="arch-arrow" aria-hidden="true">↓</span><span class="arch-box">Supabase · Auth y PostgreSQL</span><span class="arch-arrow" aria-hidden="true">↓</span><span class="arch-box">Row Level Security · cada usuario ve solo sus grupos</span><span class="arch-note">✓ CI build + lint · deploy automático a Netlify</span></div>
         </div>
       </div>
@@ -523,7 +561,7 @@ body[data-view="inicio"] .foot{display:none}
           <div class="case-btns"><a href="https://uai-planner.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn btn-w">Ver demo →<span class="sr-only"> (se abre en otra pestaña)</span></a><a href="https://github.com/LucasEAlonso97/academic-planner" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Código ↗<span class="sr-only"> (se abre en otra pestaña)</span></a></div>
         </div>
         <div class="case-media tall">
-          <img loading="lazy" decoding="async" src="/img/planner-progreso.jpg" alt="Resumen de progreso en UAI Planner: porcentaje de la carrera aprobada y materias disponibles" width="640" height="1308">
+          <div class="case-shot"><img loading="lazy" decoding="async" src="/img/planner-progreso.jpg" alt="Resumen de progreso en UAI Planner: porcentaje de la carrera aprobada y materias disponibles" width="640" height="1308"></div>
           <div class="arch"><span class="arch-box">Plan de estudios · materias y correlativas</span><span class="arch-arrow" aria-hidden="true">↓</span><span class="arch-box">Grafo · qué se habilita y qué se traba</span><span class="arch-arrow" aria-hidden="true">↓</span><span class="arch-box">Zustand · progreso guardado en el navegador</span><span class="arch-note">✓ CI · tests unitarios y E2E con Playwright</span></div>
         </div>
       </div>
@@ -690,9 +728,35 @@ body[data-view="inicio"] .foot{display:none}
     a.addEventListener('click', function () { selectTab(a.getAttribute('data-tab'), false); });
   });
 
+  // Transición de la portada: los mundos se abren
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.view-intro [data-go]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      if (reduce) return;
+      ev.preventDefault();
+      var intro = document.getElementById('v-inicio');
+      if (a.classList.contains('blob')) a.classList.add('go');
+      intro.classList.add('leaving');
+      setTimeout(function () {
+        location.hash = a.getAttribute('href');
+        intro.classList.remove('leaving');
+        document.querySelectorAll('.blob.go').forEach(function (b) { b.classList.remove('go'); });
+      }, 480);
+    });
+  });
+
+  // Estadísticas: cada mundo cuenta como una página (/mundo/trabajo, /en/mundo/trabajo)
+  function track(view) {
+    if (!window.va || view === 'inicio') return;
+    var prefix = location.pathname.indexOf('/en') === 0 ? '/en' : '';
+    window.va('pageview', { route: prefix + '/mundo/[id]', path: prefix + '/mundo/' + view });
+  }
+
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  window.addEventListener('hashchange', function () { show(parse()); });
-  show(parse());
+  window.addEventListener('hashchange', function () { var s = parse(); show(s); track(s.view); });
+  var start = parse();
+  show(start);
+  if (location.hash) track(start.view);
 
 })();
 </script>

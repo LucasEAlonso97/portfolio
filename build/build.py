@@ -67,15 +67,18 @@ def next_world(t, idx):
 
 def view_intro(t):
     i = t['intro']
-    blobs = ''.join(f'<span class="blob b{n}" style="{world_style(w)}"></span>' for n, w in enumerate(WORLD_COLORS))
+    blobs = ''.join(
+        f'<a href="#{w["id"]}" class="blob b{n}" style="{world_style(w["id"])}" data-go="{w["id"]}">'
+        f'<span class="blob-ic">{icon(w["id"], 26)}</span><span class="blob-t">{e(w["title"])}</span></a>'
+        for n, w in enumerate(t['worlds']))
     return f'''
 <section class="view view-intro" id="v-inicio" data-view="inicio" aria-labelledby="intro-title">
-  {blobs}
+  <nav class="blobs" aria-label="{e(t["ui"]["menu_label"])}">{blobs}</nav>
   <div class="intro">
     <img class="intro-photo" src="/img/lucas.jpg" alt="Lucas Alonso" width="720" height="780">
     <h1 class="intro-title" id="intro-title" tabindex="-1">{e(i["hello"])}</h1>
     <p class="intro-line">{e(i["line"])}</p>
-    <a href="#mundos" class="btn btn-dark btn-lg intro-cta">{e(i["cta"])} <span class="arrow" aria-hidden="true">→</span></a>
+    <a href="#mundos" class="btn btn-dark btn-lg intro-cta" data-go="mundos">{e(i["cta"])} <span class="arrow" aria-hidden="true">→</span></a>
     <p class="intro-quick">{e(i["quick"])} <a href="{t["cv"]}" download>{e(i["quick_cv"])}</a> {e(i["or"])} <a href="mailto:{EMAIL}">{e(i["quick_contact"])}</a>.</p>
   </div>
 </section>'''
@@ -105,6 +108,7 @@ def view_hub(t):
       <p class="eyebrow">{e(h["eyebrow"])}</p>
       <h2 class="h-xl" id="hub-title" tabindex="-1">{e(h["title"])}</h2>
       <p class="lead">{e(h["sub"])}</p>
+      <ul class="now-strip">{now}</ul>
       <div class="world-grid">{"".join(cards)}
       </div>
     </div>
@@ -194,7 +198,7 @@ def case_panel(t, c, first):
           <div class="case-btns">{btns}</div>
         </div>
         <div class="case-media{" tall" if tall else ""}">
-          <img loading="lazy" decoding="async" src="{src}" alt="{e(alt)}" width="{w}" height="{h}">
+          <div class="case-shot"><img loading="lazy" decoding="async" src="{src}" alt="{e(alt)}" width="{w}" height="{h}"></div>
           <div class="arch">{arch}<span class="arch-note">✓ {e(c["arch_note"])}</span></div>
         </div>
       </div>'''
@@ -376,14 +380,14 @@ def page(t):
 <meta name="theme-color" content="#F5F3EE">
 <meta property="og:title" content="{e(t["title"])}">
 <meta property="og:description" content="{e(t["description"])}">
-<meta property="og:image" content="{SITE}{t["og_image"]}">
+<meta property="og:image" content="{SITE}{t["og_image"]}?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="{SITE}{t["path"]}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{t["locale"]}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{SITE}{t["og_image"]}">
+<meta name="twitter:image" content="{SITE}{t["og_image"]}?v=2">
 <link rel="canonical" href="{SITE}{t["path"]}">
 <link rel="alternate" hreflang="es" href="{SITE}/"><link rel="alternate" hreflang="en" href="{SITE}/en/"><link rel="alternate" hreflang="x-default" href="{SITE}/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

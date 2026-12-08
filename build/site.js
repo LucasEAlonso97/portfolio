@@ -70,8 +70,34 @@
     a.addEventListener('click', function () { selectTab(a.getAttribute('data-tab'), false); });
   });
 
+  // Transición de la portada: los mundos se abren
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.view-intro [data-go]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      if (reduce) return;
+      ev.preventDefault();
+      var intro = document.getElementById('v-inicio');
+      if (a.classList.contains('blob')) a.classList.add('go');
+      intro.classList.add('leaving');
+      setTimeout(function () {
+        location.hash = a.getAttribute('href');
+        intro.classList.remove('leaving');
+        document.querySelectorAll('.blob.go').forEach(function (b) { b.classList.remove('go'); });
+      }, 480);
+    });
+  });
+
+  // Estadísticas: cada mundo cuenta como una página (/mundo/trabajo, /en/mundo/trabajo)
+  function track(view) {
+    if (!window.va || view === 'inicio') return;
+    var prefix = location.pathname.indexOf('/en') === 0 ? '/en' : '';
+    window.va('pageview', { route: prefix + '/mundo/[id]', path: prefix + '/mundo/' + view });
+  }
+
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  window.addEventListener('hashchange', function () { show(parse()); });
-  show(parse());
+  window.addEventListener('hashchange', function () { var s = parse(); show(s); track(s.view); });
+  var start = parse();
+  show(start);
+  if (location.hash) track(start.view);
 
 })();
