@@ -136,7 +136,8 @@
     function place() {
       var s = dvd.offsetWidth, W = area.clientWidth, H = area.clientHeight;
       if (!W || !H) return false;
-      var speed = W < 600 ? 70 : 120;
+      // Con 'reducir movimiento' se mueve igual, pero más lento y sin saltos
+      var speed = reduce ? (W < 600 ? 32 : 48) : (W < 600 ? 70 : 120);
       x = Math.random() * Math.max(1, W - s); y = Math.random() * Math.max(1, H - s);
       vx = speed * (Math.random() < .5 ? -1 : 1); vy = speed * 0.8 * (Math.random() < .5 ? -1 : 1);
       return true;
@@ -162,14 +163,6 @@
     dvd.addEventListener('mouseleave', function () { paused = false; });
     window.addEventListener('resize', function () { placed = false; });
     apply(0);
-    if (reduce) {
-      // Sin movimiento: queda quieta abajo y cambia de isla cada tanto
-      var center = function () { dvd.style.left = Math.max(0, (area.clientWidth - dvd.offsetWidth) / 2) + 'px'; };
-      dvd.style.bottom = '24px'; dvd.style.top = 'auto';
-      requestAnimationFrame(center); window.addEventListener('load', center); window.addEventListener('resize', center); window.addEventListener('hashchange', center);
-      setInterval(function () { next(false); }, 2500);
-      return;
-    }
     requestAnimationFrame(frame);
   })();
 
