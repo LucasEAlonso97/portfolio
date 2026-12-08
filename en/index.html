@@ -227,6 +227,13 @@ body[data-view="inicio"] .pills,body[data-view="inicio"] .top-r .btn{visibility:
 .decisions li::before{content:'';position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;background:var(--w)}
 .decisions b{color:var(--ink);font-weight:600}
 .case-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.demo-login{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--w-soft);color:var(--w-ink)}
+.dl-title{font-weight:600;font-size:14px}
+.demo-login dl{display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0 6px}
+.demo-login dt{font:500 11px var(--mono);opacity:.8}
+.demo-login dd{margin:2px 0 0}
+.demo-login code{font:500 14px var(--mono);background:#fff;padding:3px 8px;border-radius:6px;user-select:all}
+.dl-note{font-size:12px;opacity:.85}
 .case-media{display:flex;flex-direction:column;gap:16px;background:var(--bg);border-radius:18px;padding:20px}
 .case-shot{display:flex;justify-content:center}
 .case-media img{display:block;width:100%;border-radius:12px;border:1px solid var(--line2);box-shadow:0 14px 34px rgba(27,26,23,.12)}
@@ -523,7 +530,8 @@ body[data-view="inicio"] .foot{display:none}
           <h4>Technical decisions</h4>
           <ul class="decisions"><li><b>JWT with role guards</b> and a tokenVersion to invalidate sessions when the password changes.</li><li><b>Traceability:</b> every status change is logged with its author, inside a transaction.</li><li><b>Tracking with a UUID token</b> instead of the id, so nobody can guess other people's orders.</li></ul>
           <ul class="chips"><li>NestJS</li><li>Prisma</li><li>PostgreSQL</li><li>Docker</li><li>React</li><li>TypeScript</li></ul>
-          <div class="case-btns"><a href="https://github.com/LucasEAlonso97/taller-track" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Code ↗<span class="sr-only"> (opens in a new tab)</span></a></div>
+          <div class="case-btns"><a href="https://tallertrack.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn btn-w">Live demo →<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/LucasEAlonso97/taller-track" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Code ↗<span class="sr-only"> (opens in a new tab)</span></a></div>
+          <div class="demo-login"><p class="dl-title">Try it with a demo account</p><dl><div><dt>Email</dt><dd><code>tecnico@tallertrack.local</code></dd></div><div><dt>Password</dt><dd><code>Tecnico123</code></dd></div></dl><p class="dl-note">The first load can take up to a minute: the free server sleeps when nobody is using it.</p></div>
         </div>
         <div class="case-media">
           <div class="case-shot"><img loading="lazy" decoding="async" src="/img/tallertrack-panel.jpg" alt="TallerTrack home dashboard with the shop summary and recent repairs (sample data)" width="1280" height="800"></div>
@@ -545,6 +553,7 @@ body[data-view="inicio"] .foot{display:none}
           <ul class="decisions"><li><b>Security in the database:</b> private groups with RLS, not relying on the frontend.</li><li><b>Separate layers:</b> pages, components, custom hooks and a layer that talks to Supabase.</li><li><b>Offline first:</b> a queue stores actions without connection and syncs them later.</li></ul>
           <ul class="chips"><li>React</li><li>TypeScript</li><li>Vite</li><li>Supabase</li><li>PostgreSQL</li><li>Tailwind</li></ul>
           <div class="case-btns"><a href="https://racha-fit.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn btn-w">Live demo →<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/LucasEAlonso97/racha-fit" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Code ↗<span class="sr-only"> (opens in a new tab)</span></a></div>
+          
         </div>
         <div class="case-media tall">
           <div class="case-shot"><img loading="lazy" decoding="async" src="/img/racha-home.jpg" alt="Racha home screen on a phone, with the greeting, the group streak and the yearly summary" width="640" height="681"></div>
@@ -566,6 +575,7 @@ body[data-view="inicio"] .foot{display:none}
           <ul class="decisions"><li><b>Prerequisites as a graph:</b> computes chain effects before confirming a change.</li><li><b>Logic in pure functions</b> with unit tests, and end-to-end tests with Playwright on mobile.</li><li><b>State in Zustand</b> with versioned persistence and data migration.</li></ul>
           <ul class="chips"><li>React</li><li>TypeScript</li><li>Zustand</li><li>Playwright</li><li>PWA</li></ul>
           <div class="case-btns"><a href="https://uai-planner.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn btn-w">Live demo →<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/LucasEAlonso97/academic-planner" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Code ↗<span class="sr-only"> (opens in a new tab)</span></a></div>
+          
         </div>
         <div class="case-media tall">
           <div class="case-shot"><img loading="lazy" decoding="async" src="/img/planner-progreso.jpg" alt="UAI Planner progress summary: share of the degree passed and courses available" width="640" height="1308"></div>

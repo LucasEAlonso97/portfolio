@@ -197,6 +197,13 @@ body[data-view="inicio"] .pills,body[data-view="inicio"] .top-r .btn{visibility:
 .decisions li::before{content:'';position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;background:var(--w)}
 .decisions b{color:var(--ink);font-weight:600}
 .case-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.demo-login{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--w-soft);color:var(--w-ink)}
+.dl-title{font-weight:600;font-size:14px}
+.demo-login dl{display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0 6px}
+.demo-login dt{font:500 11px var(--mono);opacity:.8}
+.demo-login dd{margin:2px 0 0}
+.demo-login code{font:500 14px var(--mono);background:#fff;padding:3px 8px;border-radius:6px;user-select:all}
+.dl-note{font-size:12px;opacity:.85}
 .case-media{display:flex;flex-direction:column;gap:16px;background:var(--bg);border-radius:18px;padding:20px}
 .case-shot{display:flex;justify-content:center}
 .case-media img{display:block;width:100%;border-radius:12px;border:1px solid var(--line2);box-shadow:0 14px 34px rgba(27,26,23,.12)}

@@ -8,7 +8,7 @@ import json, os, re, sys
 from html import escape as e
 
 sys.path.insert(0, os.path.dirname(__file__))
-from content import ES, EN, SITE, GH, LINKEDIN
+from content import ES, EN, SITE, GH, LINKEDIN, TT_DEMO
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMAIL = re.search(r'href="mailto:([^"]+)"', open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()).group(1)
@@ -168,6 +168,16 @@ def view_trabajo(t):
 </section>'''
 
 
+def demo_login(t, c):
+    if not c.get('demo_login'):
+        return ''
+    title, note = c['demo_login']
+    user, pwd = TT_DEMO
+    return (f'<div class="demo-login"><p class="dl-title">{e(title)}</p>'
+            f'<dl><div><dt>Email</dt><dd><code>{e(user)}</code></dd></div><div><dt>{"Contraseña" if t["lang"] == "es" else "Password"}</dt><dd><code>{e(pwd)}</code></dd></div></dl>'
+            f'<p class="dl-note">{e(note)}</p></div>')
+
+
 def case_panel(t, c, first):
     L = t['proyectos']['labels']
     checks = ''.join(f'<li>✓ {e(x)}</li>' for x in c['checks'])
@@ -197,6 +207,7 @@ def case_panel(t, c, first):
           <ul class="decisions">{decisions}</ul>
           <ul class="chips">{tags}</ul>
           <div class="case-btns">{btns}</div>
+          {demo_login(t, c)}
         </div>
         <div class="case-media{" tall" if tall else ""}">
           <div class="case-shot"><img loading="lazy" decoding="async" src="{src}" alt="{e(alt)}" width="{w}" height="{h}"></div>

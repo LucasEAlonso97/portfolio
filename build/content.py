@@ -2,6 +2,7 @@
 """Contenido del portfolio en español e inglés. Lo usa build/build.py."""
 
 SITE = 'https://lucas-alonso-portfolio.vercel.app'
+TT_DEMO = ('tecnico@tallertrack.local', 'Tecnico123')
 GH = 'https://github.com/LucasEAlonso97'
 LINKEDIN = 'https://www.linkedin.com/in/lucas-ezequiel-alonso/'
 
@@ -98,7 +99,7 @@ ES = {
                            '<b>Trazabilidad:</b> cada cambio de estado queda en un historial con su autor, dentro de una transacción.',
                            '<b>Seguimiento con token UUID</b> en vez del id, para que nadie adivine órdenes ajenas.'],
              'tags': ['NestJS', 'Prisma', 'PostgreSQL', 'Docker', 'React', 'TypeScript'],
-             'code': GH + '/taller-track', 'demo': None,
+             'code': GH + '/taller-track', 'demo': 'https://tallertrack.onrender.com/', 'demo_login': ('Probalo con un usuario de prueba', 'La primera carga puede tardar hasta un minuto: el servidor gratis se duerme cuando nadie lo usa.'),
              'img': ('/img/tallertrack-panel.jpg', 1280, 800, 'Panel de inicio de TallerTrack con el resumen del taller y las reparaciones recientes (datos de ejemplo)'),
              'arch': ['React · panel del taller y seguimiento público', 'API NestJS · Auth, roles, DTOs, rate limit', 'Prisma · PostgreSQL en Docker'],
              'arch_note': 'CI · tests y build de API y web'},
@@ -283,7 +284,7 @@ EN = {
                            '<b>Traceability:</b> every status change is logged with its author, inside a transaction.',
                            '<b>Tracking with a UUID token</b> instead of the id, so nobody can guess other people\'s orders.'],
              'tags': ['NestJS', 'Prisma', 'PostgreSQL', 'Docker', 'React', 'TypeScript'],
-             'code': GH + '/taller-track', 'demo': None,
+             'code': GH + '/taller-track', 'demo': 'https://tallertrack.onrender.com/', 'demo_login': ('Try it with a demo account', 'The first load can take up to a minute: the free server sleeps when nobody is using it.'),
              'img': ('/img/tallertrack-panel.jpg', 1280, 800, 'TallerTrack home dashboard with the shop summary and recent repairs (sample data)'),
              'arch': ['React · shop panel and public tracking', 'NestJS API · auth, roles, DTOs, rate limit', 'Prisma · PostgreSQL in Docker'],
              'arch_note': 'CI · tests and build for API and web'},
