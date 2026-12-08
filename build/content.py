@@ -17,7 +17,7 @@ ES = {
         'download_cv': 'Descargar CV', 'cv_other': 'CV en inglés', 'next_world': 'Siguiente isla',
         'back_worlds': 'Volver al mapa', 'enter': 'Entrar', 'code': 'Código', 'demo': 'Ver demo',
         'world': 'Isla', 'menu_label': 'Islas del portfolio', 'lang_label': 'Idioma',
-        'new_tab': '(se abre en otra pestaña)',
+        'new_tab': '(se abre en otra pestaña)', 'direct': 'o entrá directo a una isla',
     },
     'intro': {
         'hello': 'Hola, soy Lucas.',
@@ -202,7 +202,7 @@ EN = {
         'download_cv': 'Download CV', 'cv_other': 'CV in Spanish', 'next_world': 'Next island',
         'back_worlds': 'Back to the map', 'enter': 'Enter', 'code': 'Code', 'demo': 'Live demo',
         'world': 'Island', 'menu_label': 'Portfolio islands', 'lang_label': 'Language',
-        'new_tab': '(opens in a new tab)',
+        'new_tab': '(opens in a new tab)', 'direct': 'or jump straight to an island',
     },
     'intro': {
         'hello': "Hi, I'm Lucas.",

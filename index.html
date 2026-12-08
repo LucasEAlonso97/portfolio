@@ -101,15 +101,15 @@ body[data-view="inicio"] .pills,body[data-view="inicio"] .top-r .btn{visibility:
 .intro-cta{margin-top:34px}
 .intro-quick{margin-top:22px;font-size:15px;color:var(--muted2)}
 .intro-quick a{color:var(--ink);font-weight:600}
-.blobs{position:absolute;inset:0;z-index:0}
+.blobs{position:absolute;left:50%;top:50%;width:min(1060px,100%);height:min(700px,100%);transform:translate(-50%,-50%);z-index:0}
 .blob{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:50%;background:var(--w-soft);border:2px solid var(--w);color:var(--w-ink);text-decoration:none;font:600 15px var(--disp);animation:float 9s ease-in-out infinite;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .4s,box-shadow .3s}
 .blob:hover{box-shadow:0 16px 36px rgba(27,26,23,.14)}
 .blob:hover .blob-ic{transform:scale(1.12) rotate(-6deg)}
 .blob-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--w);color:#fff;transition:transform .3s}
-.blob.b0{width:180px;height:180px;left:6%;top:12%}
-.blob.b1{width:150px;height:150px;right:8%;top:14%;animation-delay:-2s}
-.blob.b2{width:160px;height:160px;left:10%;bottom:9%;animation-delay:-4s}
-.blob.b3{width:190px;height:190px;right:6%;bottom:8%;animation-delay:-6s}
+.blob.b0{width:170px;height:170px;left:0;top:10%}
+.blob.b1{width:160px;height:160px;right:1%;top:6%;animation-delay:-2s}
+.blob.b2{width:160px;height:160px;left:3%;bottom:6%;animation-delay:-4s}
+.blob.b3{width:175px;height:175px;right:0;bottom:4%;animation-delay:-6s}
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -14px}}
 .view-intro.leaving .intro{animation:out .45s ease both}
 .view-intro.leaving .blob{animation:none;opacity:0;transform:scale(.35)}
@@ -123,6 +123,7 @@ body[data-view="inicio"] .pills,body[data-view="inicio"] .top-r .btn{visibility:
 .js .view-hub.on .world-card:nth-child(2){animation-delay:.07s}
 .js .view-hub.on .world-card:nth-child(3){animation-delay:.14s}
 .js .view-hub.on .world-card:nth-child(4){animation-delay:.21s}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
 @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
 
 /* ---------- hub ---------- */
@@ -375,14 +376,21 @@ body[data-view="inicio"] .foot{display:none}
   .next-link{min-width:0;width:100%}
   .topbar-in{gap:10px}
   .lang span,.lang a{padding:7px 8px}
-  .blob{font-size:12px;gap:4px}
-  .blob-ic{width:36px;height:36px}
-  .blob-ic .ic{width:18px;height:18px}
-  .blob.b0{width:92px;height:92px;left:6px;top:2%}
-  .blob.b1{width:92px;height:92px;right:6px;top:2%}
-  .blob.b2{width:92px;height:92px;left:6px;bottom:2%}
-  .blob.b3{width:92px;height:92px;right:6px;bottom:2%}
-  .intro{padding:96px 0 84px}
+  .view-intro{flex-direction:column;justify-content:center;padding:16px 16px 28px}
+  .js .view-intro.on{display:flex}
+  .intro{order:1}
+  .intro-photo{width:104px;height:104px;border-width:4px}
+  .intro-title{font-size:44px;margin-top:18px}
+  .intro-line{font-size:16px;margin-top:12px}
+  .intro-cta{margin-top:22px}
+  .intro-quick{margin-top:14px;font-size:14px}
+  .blobs{order:2;position:relative;left:auto;top:auto;width:100%;height:auto;transform:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
+  .blobs::before{content:attr(data-label);flex:0 0 100%;text-align:center;font:500 12px var(--mono);color:var(--muted2);margin-bottom:2px}
+  .blob{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:78px!important;height:78px!important;font-size:11px;gap:4px}
+  .blob{animation:bob 4s ease-in-out infinite}
+  .blob.b1{animation-delay:-1s}.blob.b2{animation-delay:-2s}.blob.b3{animation-delay:-3s}
+  .blob-ic{width:34px;height:34px}
+  .blob-ic .ic{width:17px;height:17px}
 }
 @media (max-width:360px){
   .logo{font-size:17px}
@@ -409,7 +417,7 @@ body[data-view="inicio"] .foot{display:none}
 <main id="main">
 
 <section class="view view-intro" id="v-inicio" data-view="inicio" aria-labelledby="intro-title">
-  <nav class="blobs" aria-label="Islas del portfolio"><a href="#trabajo" class="blob b0" style="--w:#15803D;--w-soft:#E4F3E9;--w-ink:#14532D" data-go="trabajo"><span class="blob-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M3 12.5h18"/></svg></span><span class="blob-t">Trabajo</span></a><a href="#proyectos" class="blob b1" style="--w:#4338CA;--w-soft:#E9E8FB;--w-ink:#312E81" data-go="proyectos"><span class="blob-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13.5 5-3 14"/></svg></span><span class="blob-t">Proyectos</span></a><a href="#estudio" class="blob b2" style="--w:#B45309;--w-soft:#FDF1E1;--w-ink:#78350F" data-go="estudio"><span class="blob-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><span class="blob-t">Estudio</span></a><a href="#quien" class="blob b3" style="--w:#BE185D;--w-soft:#FCE7F1;--w-ink:#831843" data-go="quien"><span class="blob-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><span class="blob-t">Quién soy</span></a></nav>
+  <nav class="blobs" aria-label="Islas del portfolio" data-label="o entrá directo a una isla"><a href="#trabajo" class="blob b0" style="--w:#15803D;--w-soft:#E4F3E9;--w-ink:#14532D" data-go="trabajo"><span class="blob-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M3 12.5h18"/></svg></span><span class="blob-t">Trabajo</span></a><a href="#proyectos" class="blob b1" style="--w:#4338CA;--w-soft:#E9E8FB;--w-ink:#312E81" data-go="proyectos"><span class="blob-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13.5 5-3 14"/></svg></span><span class="blob-t">Proyectos</span></a><a href="#estudio" class="blob b2" style="--w:#B45309;--w-soft:#FDF1E1;--w-ink:#78350F" data-go="estudio"><span class="blob-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><span class="blob-t">Estudio</span></a><a href="#quien" class="blob b3" style="--w:#BE185D;--w-soft:#FCE7F1;--w-ink:#831843" data-go="quien"><span class="blob-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><span class="blob-t">Quién soy</span></a></nav>
   <div class="intro">
     <img class="intro-photo" src="/img/lucas.jpg" alt="Lucas Alonso" width="720" height="780">
     <h1 class="intro-title" id="intro-title" tabindex="-1">Hola, soy Lucas.</h1>

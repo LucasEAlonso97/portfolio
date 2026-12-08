@@ -73,7 +73,7 @@ def view_intro(t):
         for n, w in enumerate(t['worlds']))
     return f'''
 <section class="view view-intro" id="v-inicio" data-view="inicio" aria-labelledby="intro-title">
-  <nav class="blobs" aria-label="{e(t["ui"]["menu_label"])}">{blobs}</nav>
+  <nav class="blobs" aria-label="{e(t["ui"]["menu_label"])}" data-label="{e(t["ui"]["direct"])}">{blobs}</nav>
   <div class="intro">
     <img class="intro-photo" src="/img/lucas.jpg" alt="Lucas Alonso" width="720" height="780">
     <h1 class="intro-title" id="intro-title" tabindex="-1">{e(i["hello"])}</h1>
