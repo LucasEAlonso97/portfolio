@@ -67,13 +67,17 @@ def next_world(t, idx):
 
 def view_intro(t):
     i = t['intro']
-    blobs = ''.join(
-        f'<a href="#{w["id"]}" class="blob b{n}" style="{world_style(w["id"])}" data-go="{w["id"]}">'
-        f'<span class="blob-ic">{icon(w["id"], 26)}</span><span class="blob-t">{e(w["title"])}</span></a>'
-        for n, w in enumerate(t['worlds']))
+    islands = [{'id': w['id'], 'title': w['title'], 'c': WORLD_COLORS[w['id']][0], 'soft': WORLD_COLORS[w['id']][1],
+                'ink': WORLD_COLORS[w['id']][2], 'icon': icon(w['id'], 26)} for w in t['worlds']]
+    w0 = t['worlds'][0]
+    dvd = (f'<a href="#{w0["id"]}" class="blob dvd" style="{world_style(w0["id"])}" data-go="{w0["id"]}" '
+           f'data-islands="{e(json.dumps(islands, ensure_ascii=False))}" aria-hidden="true" tabindex="-1">'
+           f'<span class="blob-ic">{islands[0]["icon"]}</span><span class="blob-t">{e(w0["title"])}</span></a>')
+    sr = ''.join(f'<a href="#{w["id"]}">{e(w["title"])}</a>' for w in t['worlds'])
     return f'''
 <section class="view view-intro" id="v-inicio" data-view="inicio" aria-labelledby="intro-title">
-  <nav class="blobs" aria-label="{e(t["ui"]["menu_label"])}" data-label="{e(t["ui"]["direct"])}">{blobs}</nav>
+  {dvd}
+  <nav class="sr-only" aria-label="{e(t["ui"]["menu_label"])}">{sr}</nav>
   <div class="intro">
     <img class="intro-photo" src="/img/lucas.jpg" alt="Lucas Alonso" width="720" height="780">
     <h1 class="intro-title" id="intro-title" tabindex="-1">{e(i["hello"])}</h1>

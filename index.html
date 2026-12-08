@@ -94,29 +94,26 @@ body[data-view="inicio"] .pills,body[data-view="inicio"] .top-r .btn{visibility:
 /* ---------- portada ---------- */
 .view-intro{position:relative;min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:flex;align-items:center;justify-content:center;padding:24px 24px 64px;overflow:hidden}
 .js .view-intro.on{display:flex}
-.intro{position:relative;z-index:1;text-align:center;max-width:640px}
+.intro{position:relative;z-index:1;text-align:center;max-width:640px;pointer-events:none}
+.intro a{pointer-events:auto}
 .intro-photo{width:148px;height:148px;border-radius:50%;object-fit:cover;object-position:top;border:5px solid #fff;box-shadow:0 18px 40px rgba(27,26,23,.15);background:#E7E2D6}
 .intro-title{font-size:clamp(46px,8vw,88px);line-height:1;font-weight:700;margin-top:26px}
 .intro-line{font-size:clamp(17px,2.2vw,21px);color:var(--muted);margin:18px auto 0;max-width:560px}
 .intro-cta{margin-top:34px}
 .intro-quick{margin-top:22px;font-size:15px;color:var(--muted2)}
 .intro-quick a{color:var(--ink);font-weight:600}
-.blobs{position:absolute;left:50%;top:50%;width:min(1060px,100%);height:min(700px,100%);transform:translate(-50%,-50%);z-index:0}
-.blob{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:50%;background:var(--w-soft);border:2px solid var(--w);color:var(--w-ink);text-decoration:none;font:600 15px var(--disp);animation:float 9s ease-in-out infinite;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .4s,box-shadow .3s}
-.blob:hover{box-shadow:0 16px 36px rgba(27,26,23,.14)}
-.blob:hover .blob-ic{transform:scale(1.12) rotate(-6deg)}
-.blob-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--w);color:#fff;transition:transform .3s}
-.blob.b0{width:170px;height:170px;left:0;top:10%}
-.blob.b1{width:160px;height:160px;right:1%;top:6%;animation-delay:-2s}
-.blob.b2{width:160px;height:160px;left:3%;bottom:6%;animation-delay:-4s}
-.blob.b3{width:175px;height:175px;right:0;bottom:4%;animation-delay:-6s}
+.blob{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:50%;background:var(--w-soft);border:2px solid var(--w);color:var(--w-ink);text-decoration:none;font:600 15px var(--disp);transition:background .35s,border-color .35s,color .35s,box-shadow .3s,opacity .4s}
+.blob-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--w);color:#fff;transition:background .35s,transform .3s}
+.dvd{position:absolute;left:0;top:0;width:150px;height:150px;z-index:0;will-change:left,top;cursor:pointer;box-shadow:0 14px 34px rgba(27,26,23,.10)}
+.dvd:hover{box-shadow:0 18px 40px rgba(27,26,23,.18)}
+.dvd:hover .blob-ic{transform:scale(1.12) rotate(-6deg)}
+.dvd.bump .blob-ic{animation:bump .35s ease}
+.dvd.corner{animation:corner 1.2s ease}
+@keyframes bump{50%{transform:scale(1.18)}}
+@keyframes corner{0%{box-shadow:0 0 0 0 var(--w)}30%{box-shadow:0 0 0 18px var(--w-soft),0 0 60px var(--w)}100%{box-shadow:0 14px 34px rgba(27,26,23,.10)}}
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -14px}}
 .view-intro.leaving .intro{animation:out .45s ease both}
 .view-intro.leaving .blob{animation:none;opacity:0;transform:scale(.35)}
-.view-intro.leaving .blob.b0{transform:translate(28vw,22vh) scale(.3)}
-.view-intro.leaving .blob.b1{transform:translate(-28vw,22vh) scale(.3)}
-.view-intro.leaving .blob.b2{transform:translate(26vw,-20vh) scale(.3)}
-.view-intro.leaving .blob.b3{transform:translate(-26vw,-20vh) scale(.3)}
 .view-intro.leaving .blob.go{opacity:1;transform:scale(14);z-index:5;transition:transform .55s cubic-bezier(.6,0,.4,1)}
 @keyframes out{to{opacity:0;transform:translateY(-16px) scale(.97)}}
 .js .view-hub.on .world-card{animation:pop .5s cubic-bezier(.2,.8,.2,1.2) both}
@@ -376,21 +373,14 @@ body[data-view="inicio"] .foot{display:none}
   .next-link{min-width:0;width:100%}
   .topbar-in{gap:10px}
   .lang span,.lang a{padding:7px 8px}
-  .view-intro{flex-direction:column;justify-content:center;padding:16px 16px 28px}
-  .js .view-intro.on{display:flex}
-  .intro{order:1}
   .intro-photo{width:104px;height:104px;border-width:4px}
   .intro-title{font-size:44px;margin-top:18px}
   .intro-line{font-size:16px;margin-top:12px}
   .intro-cta{margin-top:22px}
   .intro-quick{margin-top:14px;font-size:14px}
-  .blobs{order:2;position:relative;left:auto;top:auto;width:100%;height:auto;transform:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
-  .blobs::before{content:attr(data-label);flex:0 0 100%;text-align:center;font:500 12px var(--mono);color:var(--muted2);margin-bottom:2px}
-  .blob{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:78px!important;height:78px!important;font-size:11px;gap:4px}
-  .blob{animation:bob 4s ease-in-out infinite}
-  .blob.b1{animation-delay:-1s}.blob.b2{animation-delay:-2s}.blob.b3{animation-delay:-3s}
-  .blob-ic{width:34px;height:34px}
-  .blob-ic .ic{width:17px;height:17px}
+  .dvd{width:96px;height:96px;font-size:12px;gap:4px}
+  .dvd .blob-ic{width:40px;height:40px}
+  .dvd .blob-ic .ic{width:20px;height:20px}
 }
 @media (max-width:360px){
   .logo{font-size:17px}
@@ -417,7 +407,8 @@ body[data-view="inicio"] .foot{display:none}
 <main id="main">
 
 <section class="view view-intro" id="v-inicio" data-view="inicio" aria-labelledby="intro-title">
-  <nav class="blobs" aria-label="Islas del portfolio" data-label="o entrá directo a una isla"><a href="#trabajo" class="blob b0" style="--w:#15803D;--w-soft:#E4F3E9;--w-ink:#14532D" data-go="trabajo"><span class="blob-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M3 12.5h18"/></svg></span><span class="blob-t">Trabajo</span></a><a href="#proyectos" class="blob b1" style="--w:#4338CA;--w-soft:#E9E8FB;--w-ink:#312E81" data-go="proyectos"><span class="blob-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13.5 5-3 14"/></svg></span><span class="blob-t">Proyectos</span></a><a href="#estudio" class="blob b2" style="--w:#B45309;--w-soft:#FDF1E1;--w-ink:#78350F" data-go="estudio"><span class="blob-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><span class="blob-t">Estudio</span></a><a href="#quien" class="blob b3" style="--w:#BE185D;--w-soft:#FCE7F1;--w-ink:#831843" data-go="quien"><span class="blob-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><span class="blob-t">Quién soy</span></a></nav>
+  <a href="#trabajo" class="blob dvd" style="--w:#15803D;--w-soft:#E4F3E9;--w-ink:#14532D" data-go="trabajo" data-islands="[{&quot;id&quot;: &quot;trabajo&quot;, &quot;title&quot;: &quot;Trabajo&quot;, &quot;c&quot;: &quot;#15803D&quot;, &quot;soft&quot;: &quot;#E4F3E9&quot;, &quot;ink&quot;: &quot;#14532D&quot;, &quot;icon&quot;: &quot;&lt;svg class=\&quot;ic\&quot; width=\&quot;26\&quot; height=\&quot;26\&quot; viewBox=\&quot;0 0 24 24\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-width=\&quot;1.8\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;path d=\&quot;M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\&quot;/&gt;&lt;rect x=\&quot;3\&quot; y=\&quot;7\&quot; width=\&quot;18\&quot; height=\&quot;13\&quot; rx=\&quot;2.5\&quot;/&gt;&lt;path d=\&quot;M3 12.5h18\&quot;/&gt;&lt;/svg&gt;&quot;}, {&quot;id&quot;: &quot;proyectos&quot;, &quot;title&quot;: &quot;Proyectos&quot;, &quot;c&quot;: &quot;#4338CA&quot;, &quot;soft&quot;: &quot;#E9E8FB&quot;, &quot;ink&quot;: &quot;#312E81&quot;, &quot;icon&quot;: &quot;&lt;svg class=\&quot;ic\&quot; width=\&quot;26\&quot; height=\&quot;26\&quot; viewBox=\&quot;0 0 24 24\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-width=\&quot;1.8\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;path d=\&quot;m8 9-4 3 4 3\&quot;/&gt;&lt;path d=\&quot;m16 9 4 3-4 3\&quot;/&gt;&lt;path d=\&quot;m13.5 5-3 14\&quot;/&gt;&lt;/svg&gt;&quot;}, {&quot;id&quot;: &quot;estudio&quot;, &quot;title&quot;: &quot;Estudio&quot;, &quot;c&quot;: &quot;#B45309&quot;, &quot;soft&quot;: &quot;#FDF1E1&quot;, &quot;ink&quot;: &quot;#78350F&quot;, &quot;icon&quot;: &quot;&lt;svg class=\&quot;ic\&quot; width=\&quot;26\&quot; height=\&quot;26\&quot; viewBox=\&quot;0 0 24 24\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-width=\&quot;1.8\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;path d=\&quot;m2 9 10-5 10 5-10 5z\&quot;/&gt;&lt;path d=\&quot;M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5\&quot;/&gt;&lt;path d=\&quot;M22 9v6\&quot;/&gt;&lt;/svg&gt;&quot;}, {&quot;id&quot;: &quot;quien&quot;, &quot;title&quot;: &quot;Quién soy&quot;, &quot;c&quot;: &quot;#BE185D&quot;, &quot;soft&quot;: &quot;#FCE7F1&quot;, &quot;ink&quot;: &quot;#831843&quot;, &quot;icon&quot;: &quot;&lt;svg class=\&quot;ic\&quot; width=\&quot;26\&quot; height=\&quot;26\&quot; viewBox=\&quot;0 0 24 24\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-width=\&quot;1.8\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;circle cx=\&quot;12\&quot; cy=\&quot;8\&quot; r=\&quot;4\&quot;/&gt;&lt;path d=\&quot;M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8\&quot;/&gt;&lt;/svg&gt;&quot;}]" aria-hidden="true" tabindex="-1"><span class="blob-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M3 12.5h18"/></svg></span><span class="blob-t">Trabajo</span></a>
+  <nav class="sr-only" aria-label="Islas del portfolio"><a href="#trabajo">Trabajo</a><a href="#proyectos">Proyectos</a><a href="#estudio">Estudio</a><a href="#quien">Quién soy</a></nav>
   <div class="intro">
     <img class="intro-photo" src="/img/lucas.jpg" alt="Lucas Alonso" width="720" height="780">
     <h1 class="intro-title" id="intro-title" tabindex="-1">Hola, soy Lucas.</h1>
@@ -776,6 +767,64 @@ body[data-view="inicio"] .foot{display:none}
     var prefix = location.pathname.indexOf('/en') === 0 ? '/en' : '';
     window.va('pageview', { route: prefix + '/isla/[id]', path: prefix + '/isla/' + view });
   }
+
+  // Burbuja tipo logo de DVD: rebota en los bordes y en cada rebote cambia de isla
+  (function () {
+    var dvd = document.querySelector('.dvd');
+    var area = document.getElementById('v-inicio');
+    if (!dvd || !area) return;
+    var islands = JSON.parse(dvd.getAttribute('data-islands'));
+    var i = 0, x = 0, y = 0, vx = 0, vy = 0, last = 0, paused = false, placed = false;
+    var label = dvd.querySelector('.blob-t'), ic = dvd.querySelector('.blob-ic');
+
+    function apply(n) {
+      var d = islands[n];
+      dvd.style.setProperty('--w', d.c); dvd.style.setProperty('--w-soft', d.soft); dvd.style.setProperty('--w-ink', d.ink);
+      dvd.setAttribute('href', '#' + d.id); dvd.setAttribute('data-go', d.id);
+      label.textContent = d.title; ic.innerHTML = d.icon;
+    }
+    function next(corner) {
+      i = (i + 1) % islands.length; apply(i);
+      var cls = corner ? 'corner' : 'bump';
+      dvd.classList.remove('bump', 'corner'); void dvd.offsetWidth; dvd.classList.add(cls);
+    }
+    function place() {
+      var s = dvd.offsetWidth, W = area.clientWidth, H = area.clientHeight;
+      if (!W || !H) return false;
+      var speed = W < 600 ? 70 : 120;
+      x = Math.random() * Math.max(1, W - s); y = Math.random() * Math.max(1, H - s);
+      vx = speed * (Math.random() < .5 ? -1 : 1); vy = speed * 0.8 * (Math.random() < .5 ? -1 : 1);
+      return true;
+    }
+    function frame(t) {
+      var dt = last ? Math.min((t - last) / 1000, 0.05) : 0; last = t;
+      if (area.classList.contains('on') && !area.classList.contains('leaving')) {
+        if (!placed) placed = place();
+        if (placed && !paused) {
+          var s = dvd.offsetWidth, W = area.clientWidth, H = area.clientHeight, hx = false, hy = false;
+          x += vx * dt; y += vy * dt;
+          if (x <= 0) { x = 0; vx = Math.abs(vx); hx = true; }
+          if (x + s >= W) { x = W - s; vx = -Math.abs(vx); hx = true; }
+          if (y <= 0) { y = 0; vy = Math.abs(vy); hy = true; }
+          if (y + s >= H) { y = H - s; vy = -Math.abs(vy); hy = true; }
+          if (hx || hy) next(hx && hy);
+        }
+        dvd.style.left = x + 'px'; dvd.style.top = y + 'px';
+      }
+      requestAnimationFrame(frame);
+    }
+    dvd.addEventListener('mouseenter', function () { paused = true; });
+    dvd.addEventListener('mouseleave', function () { paused = false; });
+    window.addEventListener('resize', function () { placed = false; });
+    apply(0);
+    if (reduce) {
+      // Sin movimiento: queda quieta abajo y cambia de isla cada tanto
+      dvd.style.left = 'calc(50% - ' + dvd.offsetWidth / 2 + 'px)'; dvd.style.bottom = '24px'; dvd.style.top = 'auto';
+      setInterval(function () { next(false); }, 2500);
+      return;
+    }
+    requestAnimationFrame(frame);
+  })();
 
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('hashchange', function () { var s = parse(); show(s); track(s.view); });

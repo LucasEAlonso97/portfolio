@@ -94,6 +94,64 @@
     window.va('pageview', { route: prefix + '/isla/[id]', path: prefix + '/isla/' + view });
   }
 
+  // Burbuja tipo logo de DVD: rebota en los bordes y en cada rebote cambia de isla
+  (function () {
+    var dvd = document.querySelector('.dvd');
+    var area = document.getElementById('v-inicio');
+    if (!dvd || !area) return;
+    var islands = JSON.parse(dvd.getAttribute('data-islands'));
+    var i = 0, x = 0, y = 0, vx = 0, vy = 0, last = 0, paused = false, placed = false;
+    var label = dvd.querySelector('.blob-t'), ic = dvd.querySelector('.blob-ic');
+
+    function apply(n) {
+      var d = islands[n];
+      dvd.style.setProperty('--w', d.c); dvd.style.setProperty('--w-soft', d.soft); dvd.style.setProperty('--w-ink', d.ink);
+      dvd.setAttribute('href', '#' + d.id); dvd.setAttribute('data-go', d.id);
+      label.textContent = d.title; ic.innerHTML = d.icon;
+    }
+    function next(corner) {
+      i = (i + 1) % islands.length; apply(i);
+      var cls = corner ? 'corner' : 'bump';
+      dvd.classList.remove('bump', 'corner'); void dvd.offsetWidth; dvd.classList.add(cls);
+    }
+    function place() {
+      var s = dvd.offsetWidth, W = area.clientWidth, H = area.clientHeight;
+      if (!W || !H) return false;
+      var speed = W < 600 ? 70 : 120;
+      x = Math.random() * Math.max(1, W - s); y = Math.random() * Math.max(1, H - s);
+      vx = speed * (Math.random() < .5 ? -1 : 1); vy = speed * 0.8 * (Math.random() < .5 ? -1 : 1);
+      return true;
+    }
+    function frame(t) {
+      var dt = last ? Math.min((t - last) / 1000, 0.05) : 0; last = t;
+      if (area.classList.contains('on') && !area.classList.contains('leaving')) {
+        if (!placed) placed = place();
+        if (placed && !paused) {
+          var s = dvd.offsetWidth, W = area.clientWidth, H = area.clientHeight, hx = false, hy = false;
+          x += vx * dt; y += vy * dt;
+          if (x <= 0) { x = 0; vx = Math.abs(vx); hx = true; }
+          if (x + s >= W) { x = W - s; vx = -Math.abs(vx); hx = true; }
+          if (y <= 0) { y = 0; vy = Math.abs(vy); hy = true; }
+          if (y + s >= H) { y = H - s; vy = -Math.abs(vy); hy = true; }
+          if (hx || hy) next(hx && hy);
+        }
+        dvd.style.left = x + 'px'; dvd.style.top = y + 'px';
+      }
+      requestAnimationFrame(frame);
+    }
+    dvd.addEventListener('mouseenter', function () { paused = true; });
+    dvd.addEventListener('mouseleave', function () { paused = false; });
+    window.addEventListener('resize', function () { placed = false; });
+    apply(0);
+    if (reduce) {
+      // Sin movimiento: queda quieta abajo y cambia de isla cada tanto
+      dvd.style.left = 'calc(50% - ' + dvd.offsetWidth / 2 + 'px)'; dvd.style.bottom = '24px'; dvd.style.top = 'auto';
+      setInterval(function () { next(false); }, 2500);
+      return;
+    }
+    requestAnimationFrame(frame);
+  })();
+
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('hashchange', function () { var s = parse(); show(s); track(s.view); });
   var start = parse();
