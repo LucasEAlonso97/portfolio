@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lucas Ezequiel Alonso · CV</title>
+<style>
+@font-face { font-family: R; src: url("file:///usr/share/fonts/truetype/google-fonts/ofl/roboto/Roboto[wdth,wght].ttf"); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: R; src: url("file:///usr/share/fonts/truetype/google-fonts/ofl/roboto/Roboto-Italic[wdth,wght].ttf"); font-weight: 100 900; font-style: italic; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: R, sans-serif; color: #334155; font-size: 9pt; line-height: 1.5; }
+a { color: #2563EB; text-decoration: none; border-bottom: 0.7pt solid #93C5FD; }
+.page { position: relative; width: 595pt; height: 841.9pt; padding: 0 50.6pt 0 51pt; overflow: hidden; page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.p1 { padding-top: 28pt; }
+.head { border-bottom: 1.5pt solid #0F172A; padding-bottom: 9pt; margin-bottom: 16pt; }
+.name { margin: 0; color: #0F172A; font-size: 19.5pt; font-weight: 700; letter-spacing: 0.02em; line-height: 1.25; }
+.role { margin: 3pt 0 0; color: #2563EB; font-size: 10.5pt; font-weight: 600; }
+.contact { margin: 4pt 0 0; color: #475569; font-size: 8.25pt; }
+.contact a { color: #475569; border-bottom-color: #94A3B8; }
+.contact .sep { font-size: 6pt; margin: 0 5pt; vertical-align: 1pt; }
+.p2 { padding-top: 34pt; }
+h2 { margin: 0 0 12pt; padding-bottom: 7pt; border-bottom: 0.75pt solid #CBD5E1; color: #0F172A; font-size: 10.5pt; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.2; }
+section { margin-bottom: 12pt; }
+p { margin: 0; }
+.profile { line-height: 1.62; }
+.job { margin-bottom: 7pt; }
+.job-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2pt; }
+.job-title { color: #0F172A; font-size: 9.5pt; font-weight: 700; }
+.job-title .org { color: #2563EB; font-weight: 600; }
+.when { color: #64748B; font-size: 7.6pt; white-space: nowrap; }
+.when b { font-weight: 700; color: #475569; }
+ul { margin: 0; padding-left: 16pt; }
+li { margin: 0 0 2.6pt; padding-left: 2pt; line-height: 1.5; }
+li::marker { color: #0F172A; font-size: 7pt; }
+.edu-sub { font-style: italic; color: #64748B; font-size: 8pt; margin-top: 1pt; }
+.skills { display: grid; grid-template-columns: 90pt 1fr; row-gap: 5pt; }
+.skills dt { color: #0F172A; font-weight: 700; }
+.skills dd { margin: 0; }
+.proj { border-left: 1.5pt solid #2563EB; padding: 0 0 0 9pt; margin: 0 0 10pt; }
+.proj .job-head { margin-bottom: 1pt; }
+.proj li { margin-bottom: 2pt; }
+.stack { font-size: 7.8pt; color: #475569; margin-top: 2pt; }
+.stack b, .links b { font-size: 6.8pt; color: #0F172A; font-weight: 700; }
+.links { font-size: 7.8pt; margin-top: 2pt; color: #2563EB; }
+.links b { color: #2563EB; }
+.certs li { margin-bottom: 4pt; }
+.certs .by { color: #64748B; font-size: 8pt; }
+.footer { position: absolute; left: 51pt; right: 50.6pt; bottom: 36pt; border-top: 0.75pt solid #E5E7EB; padding-top: 6pt; text-align: right; color: #64748B; font-size: 7.6pt; }
+</style>
+</head>
+<body>
+
+<div class="page p1">
+  <header class="head">
+    <h1 class="name">LUCAS EZEQUIEL ALONSO</h1>
+    <p class="role">Full Stack Developer | PHP · MySQL · JavaScript · Node.js · React</p>
+    <p class="contact">Buenos Aires, Argentina<span class="sep">•</span><a href="mailto:{{EMAIL}}">{{EMAIL}}</a><span class="sep">•</span>{{PHONE}}<span class="sep">•</span><a href="https://www.linkedin.com/in/lucas-ezequiel-alonso/">LinkedIn</a><span class="sep">•</span><a href="https://github.com/LucasEAlonso97">GitHub</a><span class="sep">•</span><a href="https://lucas-alonso-portfolio.vercel.app/en/">Portfolio</a></p>
+  </header>
+  <section>
+    <h2>Profile</h2>
+    <p class="profile">Full Stack Developer focused on backend, APIs and integrations, with experience in PHP, MySQL, Node.js and React. At Intraway I supported high-availability production telecom systems: I resolved 20–25 incidents per month and automated tasks that saved the team 4–5 hours per week. I currently lead QA for a client in a Scrum team and contribute to frontend and backend development. I write simple, maintainable and tested code.</p>
+  </section>
+
+  <section>
+    <h2>Work Experience</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">Full Stack Developer <span class="org">— ID for Ideas</span></span>
+        <span class="when"><b>Nov 2026 – Present</b> | Buenos Aires (Remote)</span>
+      </div>
+      <ul>
+        <li>QA lead for the client SueñoSimple in a 4-person Scrum team, also supporting frontend and backend work.</li>
+        <li>Contribute to an admin panel built in native PHP 8, with no framework, that centralizes landing pages and leads.</li>
+        <li>Contribute to REST APIs with Node.js and Express and to a React + Vite dashboard with campaign and lead KPIs.</li>
+        <li>Design and run test cases and validate endpoints with Postman; caught at least 8 bugs before they reached the client.</li>
+        <li>Take part in Planning, dailies, Review and Retro, with weekly deliveries to the client.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">Full Stack Developer <span class="org">— Freelance</span></span>
+        <span class="when"><b>Apr 2023 – Present</b> | Remote</span>
+      </div>
+      <ul>
+        <li>Built 6 web projects for clients and for myself: e-commerce, automations and full web applications.</li>
+        <li>Implemented backend and frontend with Node.js, TypeScript and React, designing REST APIs and integrations.</li>
+        <li>Handled data persistence and integration using PostgreSQL, Prisma ORM and Supabase.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">Solution Developer <span class="org">— Intraway</span></span>
+        <span class="when"><b>Sep 2021 – Mar 2023</b> | Buenos Aires (Remote)</span>
+      </div>
+      <ul>
+        <li>Worked on high-availability production telecom systems, integrating and consuming SOAP and REST services, with endpoint testing and validation in Postman.</li>
+        <li>Resolved 20–25 production incident tickets per month through queries and fixes on Oracle and MySQL databases, PHP and PL/SQL code review, and end-to-end diagnosis on a legacy stack (Docker, Linux).</li>
+        <li>Built internal JavaScript automations that reduced manual work and saved the team about 4–5 hours per week.</li>
+        <li>Managed and documented incidents in Jira, recording expected behavior and recurring fixes to speed up future resolutions.</li>
+        <li>Used Git for version control and helped improve processes, turning operational needs into code changes and automations.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="job-head">
+      <span class="job-title">Systems Engineering <span class="org">— Universidad Abierta Interamericana</span></span>
+      <span class="when"><b>2025 – Present</b></span>
+    </div>
+    <p class="edu-sub">Expected graduation: December 2029 | Currently in 3rd year | Current GPA: 7.50 / 10</p>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Backend</dt><dd>PHP · Node.js · Express · TypeScript · REST APIs · SOAP · Prisma ORM</dd>
+      <dt>Databases</dt><dd>MySQL · Oracle · SQL · PL/SQL · PostgreSQL · Supabase</dd>
+      <dt>Frontend</dt><dd>JavaScript (Vanilla) · React.js · Vite · HTML5 · CSS3 · Tailwind CSS</dd>
+      <dt>Tools</dt><dd>Git · GitHub · Docker · Linux · Postman · Jira · Confluence · GitHub Actions (CI/CD)</dd>
+    </dl>
+  </section>
+
+  <div class="footer">Page 1 of 2</div>
+</div>
+
+<div class="page p2">
+  <section>
+    <h2>Client Work</h2>
+
+    <div class="proj">
+      <div class="job-head"><span class="job-title">Librería El Quijote — E-commerce website</span><span class="when"><b>Feb 2026</b></span></div>
+      <ul><li>Responsive site with a product catalog, search, shopping cart and direct contact through WhatsApp.</li></ul>
+      <p class="stack"><b>Stack:</b> HTML5 · CSS3 · JavaScript (Vanilla)</p>
+      <p class="links"><b>Demo:</b> <a href="https://libreriaelquijote.netlify.app">libreriaelquijote.netlify.app</a> | <b>Repo:</b> <a href="https://github.com/LucasEAlonso97/LibreriaElQuijote">github.com/LucasEAlonso97/LibreriaElQuijote</a></p>
+    </div>
+
+    <div class="proj">
+      <div class="job-head"><span class="job-title">CV Analyzer</span><span class="when"><b>Dec 2025</b></span></div>
+      <ul><li>Analyzes PDF/DOCX résumés against the requirements of 10 tech roles and shows what is missing.</li></ul>
+      <p class="stack"><b>Stack:</b> JavaScript (Vanilla) · PDF.js · Mammoth.js · EmailJS · node:test</p>
+      <p class="links"><b>Demo:</b> <a href="https://lucasealonso97.github.io/Cv-Analyzer/">lucasealonso97.github.io/Cv-Analyzer</a> | <b>Repo:</b> <a href="https://github.com/LucasEAlonso97/Cv-Analyzer">github.com/LucasEAlonso97/Cv-Analyzer</a></p>
+    </div>
+
+    <div class="proj">
+      <div class="job-head"><span class="job-title">Employee Attendance System with QR</span><span class="when"><b>2024</b></span></div>
+      <ul><li>QR-based attendance system to log staff check-ins and check-outs, including rollout and support.</li></ul>
+      <p class="stack"><b>Stack:</b> Google Apps Script · JavaScript · Google Sheets · QR scanning</p>
+      <p class="links"><b>Repo:</b> <a href="https://github.com/LucasEAlonso97/Employee-Attendance-System-with-QR">github.com/LucasEAlonso97/Employee-Attendance-System-with-QR</a></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Featured Projects</h2>
+
+    <div class="proj">
+      <div class="job-head"><span class="job-title">TallerTrack</span><span class="when"><b>2026</b></span></div>
+      <ul><li>Repair shop management: monorepo with a NestJS REST API and Prisma/PostgreSQL for repair orders and quotes.</li></ul>
+      <p class="stack"><b>Stack:</b> React · TypeScript · Node.js · NestJS · Prisma ORM · PostgreSQL · Docker · GitHub Actions (CI)</p>
+      <p class="links"><b>Repo:</b> <a href="https://github.com/LucasEAlonso97/taller-track">github.com/LucasEAlonso97/taller-track</a></p>
+    </div>
+
+    <div class="proj">
+      <div class="job-head"><span class="job-title">Racha — Social Fitness App</span><span class="when"><b>Aug 2026 – Present</b></span></div>
+      <ul>
+        <li>Social app to log physical activity, keep streaks and track group progress.</li>
+        <li>Implemented authentication, private groups, activities, calendar, weekly ranking and RLS policies.</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> React · TypeScript · Vite · Supabase · PostgreSQL · Tailwind CSS · GitHub Actions + Netlify (CI/CD)</p>
+      <p class="links"><b>Demo:</b> <a href="https://racha-fit.netlify.app">racha-fit.netlify.app</a> | <b>Repo:</b> <a href="https://github.com/LucasEAlonso97/racha-fit">github.com/LucasEAlonso97/racha-fit</a></p>
+    </div>
+
+    <div class="proj">
+      <div class="job-head"><span class="job-title">UAI Academic Planner</span><span class="when"><b>Present</b></span></div>
+      <ul><li>Degree planner with prerequisite validation, filters, PDF import/export and PWA mode.</li></ul>
+      <p class="stack"><b>Stack:</b> React · TypeScript · Vite · Tailwind CSS · Zustand · jsPDF · pdf-lib · PWA · GitHub Actions (CI)</p>
+      <p class="links"><b>Demo:</b> <a href="https://uai-planner.netlify.app">uai-planner.netlify.app</a> | <b>Repo:</b> <a href="https://github.com/LucasEAlonso97/academic-planner">github.com/LucasEAlonso97/academic-planner</a></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Certifications</h2>
+    <ul class="certs">
+      <li>EF SET English Certificate 64/100 (C1 Advanced) <span class="by">— EF SET · Nov 2026</span></li>
+      <li>Scrum: Managing Complex Projects <span class="by">— Project Management Institute (PMI) · Nov 2026</span></li>
+      <li>Claude Code: Agents and Skills <span class="by">— LinkedIn Learning · Nov 2026</span></li>
+      <li>Introduction to AWS: Core Services <span class="by">— LinkedIn Learning · Nov 2026</span></li>
+      <li>Ethical Hacking and Cybersecurity from Scratch <span class="by">— Seguridad Si · Oct 2026</span></li>
+      <li>Claude Code in Action <span class="by">— Anthropic · May 2026</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Languages</h2>
+    <p><b style="color:#0F172A">Spanish:</b> Native &nbsp;·&nbsp; <b style="color:#0F172A">English:</b> Advanced (C1)</p>
+  </section>
+
+  <div class="footer">Page 2 of 2</div>
+</div>
+
+</body>
+</html>

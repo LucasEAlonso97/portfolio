@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lucas Alonso · Full Stack Developer</title>
-<meta name="description" content="Full Stack Developer focused on backend, APIs and integrations. Case studies, experience and stack.">
+<meta name="description" content="Full Stack Developer in Buenos Aires, focused on backend, APIs and integrations. Projects, experience, studies and a bit about who I am.">
+<meta name="theme-color" content="#F5F3EE">
 <meta property="og:title" content="Lucas Alonso · Full Stack Developer">
-<meta property="og:description" content="Full Stack Developer focused on backend, APIs and integrations. Case studies, experience and stack.">
+<meta property="og:description" content="Full Stack Developer in Buenos Aires, focused on backend, APIs and integrations. Projects, experience, studies and a bit about who I am.">
 <meta property="og:image" content="https://lucas-alonso-portfolio.vercel.app/img/og-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -15,391 +16,685 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://lucas-alonso-portfolio.vercel.app/img/og-en.jpg">
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
-<script defer src="/_vercel/insights/script.js"></script>
 <link rel="canonical" href="https://lucas-alonso-portfolio.vercel.app/en/">
 <link rel="alternate" hreflang="es" href="https://lucas-alonso-portfolio.vercel.app/"><link rel="alternate" hreflang="en" href="https://lucas-alonso-portfolio.vercel.app/en/"><link rel="alternate" hreflang="x-default" href="https://lucas-alonso-portfolio.vercel.app/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Lucas Ezequiel Alonso", "alternateName": "Lucas Alonso", "jobTitle": "Full Stack Developer", "url": "https://lucas-alonso-portfolio.vercel.app/en/", "image": "https://lucas-alonso-portfolio.vercel.app/img/lucas.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR"}, "sameAs": ["https://www.linkedin.com/in/lucas-ezequiel-alonso/", "https://github.com/LucasEAlonso97"], "knowsAbout": ["Node.js", "NestJS", "TypeScript", "React", "Next.js", "PostgreSQL", "Supabase", "REST APIs", "QA", "AWS"]}</script>
-<style>html{scroll-behavior:smooth}@media(max-width:360px){.hero-name{font-size:68px!important}.hdr{padding:12px 14px!important;gap:6px!important}.hdr-r{gap:6px!important}.hdr-r .mono span,.hdr-r .mono a{padding:6px 9px!important}.hdr-r .btn{padding:0 12px!important}.menu-btn{width:36px!important;height:36px!important}}@media(max-width:820px){.cta-title{font-size:clamp(30px,9vw,56px)!important}}@media(max-width:520px){article.two{padding:22px 18px!important;gap:28px!important}article.two>div[style*="#F5F3EE"]{padding:16px!important}.box{padding:10px 8px;font-size:12px;overflow-wrap:break-word;hyphens:auto}.box .mono{font-size:10px!important}}.menu-btn{display:none}.show-sm{display:none}@media(max-width:820px){.hdr{flex-wrap:nowrap!important;padding:12px 20px!important;gap:8px!important}.hdr-r{gap:8px!important}.nav{display:none!important;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0!important;background:#F5F3EE;border-bottom:1px solid #E3DFD5;padding:4px 20px 12px;box-shadow:0 16px 30px rgba(27,26,23,.08)}.nav.open{display:flex!important}.nav a{padding:14px 0;font-size:17px;border-bottom:1px solid #ECE9E1}.nav a:last-child{border-bottom:0}.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid #D6D2C7;border-radius:999px;background:#FFFFFF;color:#1B1A17;cursor:pointer;padding:0}.hide-sm{display:none}.show-sm{display:inline}}section[id]{scroll-margin-top:80px}.hero-card{position:relative;margin:-110px 24px 0 -36px}@media(max-width:820px){.hero-card{margin:-80px 12px 0 12px}}</style>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#F5F3EE}
-a{color:#14532D}a:hover{color:#0A2E19}
-.mono{font-family:'JetBrains Mono',monospace}
-.disp{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.03em}
-.rail{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:40px}
-.tag{display:inline-block;background:#ECE9E1;color:#3A3832;border-radius:6px;padding:5px 10px;font-size:13px;font-weight:500}
-.chk{display:inline-flex;align-items:center;gap:6px;border:1px solid #BFE3CB;background:#EEF8F1;color:#14532D;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:500}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;box-sizing:border-box;padding:0 22px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none}
-.box{background:#FFFFFF;border:1px solid #DCD8CE;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.35;color:#1B1A17}
-.arw{text-align:center;color:#6F6B62;font-size:16px;line-height:1;padding:6px 0}
-@media (max-width:820px){.rail{grid-template-columns:minmax(0,1fr);gap:16px}.two{grid-template-columns:minmax(0,1fr)!important}.four{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hide-sm{display:none!important}}
+<script>document.documentElement.classList.add('js');</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Lucas Ezequiel Alonso", "alternateName": "Lucas Alonso", "jobTitle": "Full Stack Developer", "url": "https://lucas-alonso-portfolio.vercel.app/en/", "image": "https://lucas-alonso-portfolio.vercel.app/img/lucas.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universidad Abierta Interamericana"}, "sameAs": ["https://www.linkedin.com/in/lucas-ezequiel-alonso/", "https://github.com/LucasEAlonso97"], "knowsAbout": ["Node.js", "NestJS", "TypeScript", "React", "Next.js", "PostgreSQL", "Supabase", "REST APIs", "QA", "AWS"]}</script>
+<style>:root{--bg:#F5F3EE;--card:#FFFFFF;--ink:#1B1A17;--ink2:#2E2C27;--muted:#4A4740;--muted2:#6F6B62;--line:#E3DFD5;--line2:#D6D2C7;--green:#15803D;--soft:#ECE9E1;
+--disp:'Space Grotesk','Inter',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--r:22px;--w:#15803D;--w-soft:#E4F3E9;--w-ink:#14532D}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;height:auto}
+h1,h2,h3,h4{font-family:var(--disp);letter-spacing:-.02em;margin:0}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid rgba(22,163,74,.45);outline-offset:3px;border-radius:6px}
+[tabindex="-1"]:focus{outline:none}
+.mono{font-family:var(--mono)}
+.small{font-size:13px}
+.muted{color:var(--muted2)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .2s,border-color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn-sm{min-height:38px;padding:0 16px;font-size:14px}
+.btn-lg{min-height:56px;padding:0 28px;font-size:17px}
+.btn-dark{background:var(--ink);color:#F5F3EE}
+.btn-ghost{background:var(--card);border-color:var(--line2);color:var(--ink)}
+.btn-green{background:var(--green);color:#fff}
+.btn-w{background:var(--w);color:#fff}
+.btn-ghost-dark{background:transparent;border-color:#55524A;color:#F5F3EE}
+.btn .arrow{transition:transform .2s}
+.btn:hover .arrow{transform:translateX(4px)}
+
+/* ---------- barra superior ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(245,243,238,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1160px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;gap:20px}
+.logo{font:700 20px/1 var(--disp);text-decoration:none;letter-spacing:-.02em}
+.logo span{color:#16A34A}
+.pills{display:flex;gap:6px;margin-left:12px}
+.pills a{padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;color:var(--muted);transition:background .2s,color .2s}
+.pills a:hover{background:var(--w-soft);color:var(--w-ink)}
+.pills a.on{background:var(--w);color:#fff}
+.top-r{margin-left:auto;display:flex;align-items:center;gap:10px}
+.lang{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--soft);font:500 13px/1 var(--mono)}
+.lang span,.lang a{padding:7px 10px;border-radius:999px;text-decoration:none}
+.lang span{background:var(--ink);color:#F5F3EE}
+.lang a{color:var(--muted)}
+body[data-view="inicio"] .topbar{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+body[data-view="inicio"] .pills,body[data-view="inicio"] .top-r .btn{visibility:hidden}
+
+/* ---------- vistas ---------- */
+.js .view{display:none}
+.js .view.on{display:block;animation:in .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.view{padding:56px 0 72px}
+.view-world .wrap>*+*{margin-top:22px}
+.eyebrow{font:500 13px/1.4 var(--mono);color:var(--muted2);text-transform:lowercase;margin-bottom:14px}
+.eyebrow.w{color:var(--w);margin-bottom:8px}
+.h-xl{font-size:clamp(36px,5.4vw,64px);line-height:1.02;font-weight:700}
+.h-lg{font-size:30px;line-height:1.1}
+.h-md{font-size:24px;line-height:1.2;margin-top:44px!important;margin-bottom:-4px}
+.lead{font-size:19px;color:var(--muted);max-width:680px;margin-top:14px}
+
+/* ---------- portada ---------- */
+.view-intro{position:relative;min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:flex;align-items:center;justify-content:center;padding:24px 24px 64px;overflow:hidden}
+.js .view-intro.on{display:flex}
+.intro{position:relative;z-index:1;text-align:center;max-width:640px}
+.intro-photo{width:148px;height:148px;border-radius:50%;object-fit:cover;object-position:top;border:5px solid #fff;box-shadow:0 18px 40px rgba(27,26,23,.15);background:#E7E2D6}
+.intro-title{font-size:clamp(46px,8vw,88px);line-height:1;font-weight:700;margin-top:26px}
+.intro-line{font-size:clamp(17px,2.2vw,21px);color:var(--muted);margin:18px auto 0;max-width:560px}
+.intro-cta{margin-top:34px}
+.intro-quick{margin-top:22px;font-size:15px;color:var(--muted2)}
+.intro-quick a{color:var(--ink);font-weight:600}
+.blob{position:absolute;border-radius:50%;background:var(--w-soft);border:2px solid var(--w);opacity:.55;pointer-events:none;animation:float 9s ease-in-out infinite}
+.blob.b0{width:180px;height:180px;left:6%;top:12%}
+.blob.b1{width:120px;height:120px;right:9%;top:16%;animation-delay:-2s}
+.blob.b2{width:150px;height:150px;left:11%;bottom:10%;animation-delay:-4s}
+.blob.b3{width:200px;height:200px;right:6%;bottom:8%;animation-delay:-6s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+/* ---------- hub ---------- */
+.hub{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+.world-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+.world-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);text-decoration:none;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
+.world-card::before{content:'';position:absolute;right:-50px;top:-50px;width:150px;height:150px;border-radius:50%;background:var(--w-soft);transition:transform .35s}
+.world-card:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(27,26,23,.1);border-color:var(--w)}
+.world-card:hover::before{transform:scale(1.25)}
+.wc-top{position:relative;display:flex;justify-content:space-between;align-items:center}
+.wc-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--w);color:#fff}
+.wc-num{font:500 13px var(--mono);color:var(--w-ink)}
+.wc-title{position:relative;font:700 28px/1.1 var(--disp);margin-top:8px}
+.wc-tease{color:var(--muted);font-size:15px}
+.wc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.wc-tags li{font:500 12px var(--mono);padding:4px 9px;border-radius:999px;background:var(--w-soft);color:var(--w-ink)}
+.wc-enter{margin-top:auto;padding-top:8px;font-weight:600;color:var(--w)}
+.hub-side{display:grid;gap:16px;position:sticky;top:96px}
+.now-card{background:var(--ink);color:#F5F3EE;border-radius:var(--r);padding:22px}
+.now-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.now-head img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top;background:#E7E2D6}
+.now-title{font:600 20px var(--disp)}
+.now-list li{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid #34322D;font-size:15px;color:#D9D5CB}
+.now-list b{color:#fff;font-weight:600}
+.now-dot{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:var(--w);box-shadow:0 0 0 3px var(--w-soft);transform:translateY(-1px)}
+.tldr{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.tldr-title{font:600 18px var(--disp);margin-bottom:10px}
+.tldr dl{margin:0;display:grid;gap:10px}
+.tldr dt{font:500 12px var(--mono);color:var(--muted2)}
+.tldr dd{margin:2px 0 0;font-size:15px;font-weight:500}
+.tldr-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+
+/* ---------- encabezado de mundo ---------- */
+.world-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--w-soft);color:var(--w-ink);font:500 13px var(--mono)}
+.world-badge .ic{color:var(--w)}
+.view-world .h-xl{margin-top:18px}
+
+/* ---------- trabajo ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px!important}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat-n{display:block;font:700 34px/1 var(--disp);color:var(--w)}
+.stat-l{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.jobs{margin-top:18px;border-left:2px solid var(--w-soft);padding-left:22px}
+.job{position:relative;padding-bottom:22px}
+.job::before{content:'';position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--w)}
+.job-when{font:500 12px var(--mono);color:var(--muted2)}
+.job-title{font-size:21px;margin:4px 0 6px}
+.job-title span{color:var(--muted2);font-weight:500}
+.job p{color:var(--muted);font-size:15px}
+.ai-box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.ai-box .h-md{margin-top:0!important;font-size:22px}
+.cols .h-md{margin-top:0!important}
+.ai-box .muted{margin-top:8px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.step{background:var(--bg);border-radius:14px;padding:14px;display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.step strong{color:var(--ink);font:600 16px var(--disp)}
+.step-n{font:500 12px var(--mono);color:var(--w)}
+.step:last-child{background:var(--ink);color:#D9D5CB}
+.step:last-child strong{color:#fff}
+.step:last-child .step-n{color:#4ADE80}
+.ai-check-title{font:500 12px var(--mono);color:var(--muted2);margin-top:18px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-top:8px;font-size:14px}
+.checks li{display:flex;gap:8px;align-items:center}
+.checks .ic{color:var(--w);flex:0 0 auto}
+.stack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stack-g{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stack-g h4{font-size:16px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips li{font-size:13px;padding:5px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+
+/* ---------- siguiente mundo ---------- */
+.next{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px!important;padding-top:28px;border-top:1px solid var(--line)}
+.next-link{display:flex;flex-direction:column;gap:4px;padding:16px 22px;border-radius:18px;background:var(--w-soft);text-decoration:none;min-width:260px;transition:transform .2s}
+.next-link:hover{transform:translateX(4px)}
+.next-k{font:500 12px var(--mono);color:var(--w-ink)}
+.next-t{display:flex;align-items:center;gap:8px;font:700 22px var(--disp);color:var(--w-ink)}
+.next-back{color:var(--muted2);font-size:15px;text-decoration:none}
+.next-back:hover{color:var(--ink)}
+
+/* ---------- proyectos ---------- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px!important}
+.tabs button{font:600 15px var(--sans);padding:10px 18px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tabs button:hover{border-color:var(--w)}
+.tabs button[aria-selected="true"]{background:var(--w);border-color:var(--w);color:#fff}
+.case{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px;animation:in .35s ease both}
+.case[hidden]{display:none}
+.case-name{font-size:40px;line-height:1}
+.case-tag{margin-top:8px;color:var(--muted);font-size:17px}
+.case-checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.case-checks li{font:500 12px var(--mono);padding:4px 10px;border-radius:999px;background:var(--w-soft);color:var(--w-ink)}
+.case-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cnum span{display:block;font:700 30px/1 var(--disp)}
+.cnum small{display:block;margin-top:6px;font-size:13px;color:var(--muted2);line-height:1.35}
+.ps{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.case h4{font:500 12px var(--mono);color:var(--muted2);text-transform:lowercase;letter-spacing:0;margin-bottom:6px}
+.ps p{font-size:15px;color:var(--ink2)}
+.decisions{display:grid;gap:8px;margin-bottom:18px}
+.decisions li{position:relative;padding-left:18px;font-size:15px;color:var(--muted)}
+.decisions li::before{content:'';position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;background:var(--w)}
+.decisions b{color:var(--ink);font-weight:600}
+.case-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.case-media{display:flex;flex-direction:column;gap:16px;background:var(--bg);border-radius:18px;padding:20px}
+.case-media img{display:block;width:100%;border-radius:12px;border:1px solid var(--line2);box-shadow:0 14px 34px rgba(27,26,23,.12)}
+.case-media.tall img{max-height:420px;width:auto;max-width:100%;align-self:center;object-fit:contain}
+.arch{display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:center}
+.arch-box{background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;font-size:13px}
+.arch-arrow{color:var(--muted2);font-size:13px;line-height:1}
+.arch-note{margin-top:6px;background:var(--ink);color:#D9D5CB;border-radius:10px;padding:9px 12px;font:500 12px var(--mono)}
+.others-panel{display:block;padding:24px}
+.others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.other{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.other img{display:block;width:100%;aspect-ratio:11/6;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.other-body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.other h4{font:600 20px var(--disp);color:var(--ink);text-transform:none;margin:0}
+.other p{font-size:14px;color:var(--muted)}
+.other-links{margin-top:auto!important;display:flex;gap:16px;font-weight:600}
+.other-links a{color:var(--w)}
+
+/* ---------- estudio ---------- */
+.study-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;margin-top:30px!important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.degree .muted{margin-top:6px}
+.years{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:22px}
+.years li{position:relative;text-align:center;padding:14px 4px;border-radius:14px;background:var(--bg);border:1px dashed var(--line2);color:var(--muted2)}
+.years li span{display:block;font:700 22px/1 var(--disp)}
+.years li small{font-size:12px}
+.years li.done{background:var(--w-soft);border:1px solid transparent;color:var(--w-ink)}
+.years li.now{background:var(--w);border:1px solid var(--w);color:#fff;box-shadow:0 10px 24px rgba(180,83,9,.25)}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin:20px 0 0}
+.facts dt{font:500 12px var(--mono);color:var(--muted2)}
+.facts dd{margin:2px 0 0;font-weight:600}
+.inline-link{display:inline-block;margin-top:20px;color:var(--w);font-weight:600}
+.english{display:flex;flex-direction:column}
+.big-level{font:700 88px/1 var(--disp);color:var(--w);margin:6px 0 12px}
+.english p:last-child{color:var(--muted);font-size:15px}
+.courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.courses li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--w);border-radius:14px;padding:14px 16px;display:grid;gap:4px}
+.courses strong{font-size:15px;font-weight:600;line-height:1.35}
+.courses span{font-size:13px;color:var(--muted2)}
+
+/* ---------- quién soy ---------- */
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:26px!important;align-items:start}
+.who-text p{font-size:18px;color:var(--ink2)}
+.who-text p+p{margin-top:14px}
+.traits{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 16px}
+.traits li{padding:8px 14px;border-radius:999px;background:var(--w-soft);color:var(--w-ink);font-weight:600;font-size:14px}
+.off{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.off-title{font:600 20px var(--disp)}
+.code{margin:14px 0 18px;padding:14px 16px;border-radius:12px;background:var(--ink);color:#E5E1D8;font:500 13px/1.7 var(--mono);white-space:pre-wrap;word-break:break-word}
+.code .kw{color:#F472B6}
+.code .str{color:#86EFAC}
+.hobbies{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.hobbies li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px;border-radius:14px;background:var(--w-soft);color:var(--w-ink);font-weight:600;font-size:13px;text-align:center;transition:transform .2s}
+.hobbies li:hover{transform:translateY(-3px) rotate(-2deg)}
+.emoji{font-size:28px;line-height:1}
+.recos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.reco{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:18px}
+.reco blockquote{margin:0;font:500 18px/1.5 var(--disp);color:var(--ink)}
+.reco figcaption{display:flex;gap:12px;align-items:center;margin-top:auto}
+.avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--w-soft);color:var(--w-ink);font:600 14px var(--mono)}
+.reco small{display:block;color:var(--muted2);font-size:13px}
+
+/* ---------- contacto ---------- */
+.contact-card{background:var(--ink);color:#F5F3EE;border-radius:28px;padding:56px;text-align:center}
+.contact-card .lead{color:#D9D5CB;margin:16px auto 0}
+.contact-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.contact-btns+.contact-btns{margin-top:12px}
+.contact-mod{margin-top:26px;font:500 13px var(--mono);color:#A8A397}
+.back-center{text-align:center;margin-top:22px}
+.back-center a{color:var(--muted2);text-decoration:none}
+
+.foot{text-align:center;padding:24px 0 40px;font:500 12px var(--mono);color:var(--muted2)}
+body[data-view="inicio"] .foot{display:none}
+
+/* ---------- barra inferior (celular) ---------- */
+.bottombar{display:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .pills{display:none}
+  .hub{grid-template-columns:1fr}
+  .hub-side{position:static;grid-template-columns:1fr 1fr}
+  .stack{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .courses{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .wrap,.topbar-in{padding-left:20px;padding-right:20px}
+  .view{padding:34px 0 48px}
+  .cols,.case,.study-grid,.who,.recos{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .others{grid-template-columns:1fr}
+  .case{padding:22px}
+  .case-media.tall img{max-height:380px}
+  .hub-side{grid-template-columns:1fr}
+  .lead{font-size:17px}
+  .contact-card{padding:36px 22px}
+  .bottombar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .bottombar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:12px;text-decoration:none;color:var(--muted2);font-size:11px;font-weight:600}
+  .bottombar a.on{color:var(--w)}
+  .bottombar a.on .ic{transform:translateY(-1px)}
+  body{padding-bottom:76px}
+  body[data-view="inicio"] .bottombar{display:none}
+  body[data-view="inicio"]{padding-bottom:0}
+  .hide-sm{display:none}
+}
+@media (max-width:560px){
+  .world-grid{grid-template-columns:1fr;gap:12px}
+  .world-card{padding:20px}
+  .wc-title{font-size:24px}
+  .steps,.checks,.ps,.courses{grid-template-columns:1fr}
+  .stack{grid-template-columns:1fr}
+  .case-name{font-size:32px}
+  .case-nums{gap:8px}
+  .cnum span{font-size:24px}
+  .hobbies{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin-left:-20px!important;margin-right:-20px;padding:2px 20px 6px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:0 0 auto}
+  .years li span{font-size:18px}
+  .big-level{font-size:68px}
+  .next-link{min-width:0;width:100%}
+  .topbar-in{gap:10px}
+  .lang span,.lang a{padding:7px 8px}
+  .blob{opacity:.35}
+  .blob.b0{width:110px;height:110px;left:-30px;top:6%}
+  .blob.b1{width:80px;height:80px;right:-20px;top:10%}
+  .blob.b2{width:90px;height:90px;left:-25px;bottom:12%}
+  .blob.b3{width:130px;height:130px;right:-40px;bottom:6%}
+}
+@media (max-width:360px){
+  .logo{font-size:17px}
+  .top-r .btn-sm{padding:0 12px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.topbar,.bottombar,.skip{display:none}.js .view{display:block!important}}
 </style>
-
 </head>
-<body>
+<body data-view="inicio">
+<a class="skip" href="#mundos">Skip to content</a>
 
-
-<div style="background: #F5F3EE; color: #1B1A17; font-family: Inter, sans-serif; min-height: 100vh">
-
-<header style="position: sticky; top: 0; z-index: 5; background: rgba(245,243,238,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid #E3DFD5">
-<div class="hdr" style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
-<a href="#top" class="disp" style="font-size: 20px; font-weight: 700; color: #1B1A17; text-decoration: none">lucas<span style="color: #16A34A">.</span>alonso</a>
-<nav id="menu" class="nav" aria-label="Sections" style="display: flex; gap: 28px; font-size: 15px; flex-wrap: wrap">
-<a href="#cases" style="color: #4A4740; text-decoration: none">Case studies</a>
-<a href="#ai" style="color: #4A4740; text-decoration: none">AI</a>
-<a href="#experience" style="color: #4A4740; text-decoration: none">Experience</a>
-<a href="#stack" style="color: #4A4740; text-decoration: none">Stack</a>
-<a href="#contact" style="color: #4A4740; text-decoration: none">Contact</a>
-</nav>
-<div class="hdr-r" style="display: flex; align-items: center; gap: 12px">
-<p class="mono" style="margin: 0; font-size: 13px; display: flex; gap: 4px; background: #ECE9E1; border-radius: 999px; padding: 4px"><a href="/" style="color: #3A3832; text-decoration: none; border-radius: 999px; padding: 6px 12px" aria-label="Ver en español">ES</a><span style="background: #1B1A17; color: #F5F3EE; border-radius: 999px; padding: 6px 12px">EN</span></p>
-<a href="/cv-lucas-alonso-en.pdf" download class="btn" style="background: #1B1A17; color: #F5F3EE; min-height: 40px; padding: 0 18px; font-size: 14px"><span class="hide-sm">Download CV</span><span class="show-sm">CV</span></a>
-<button type="button" class="menu-btn" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
-</div>
-</div>
+<header class="topbar">
+  <div class="topbar-in">
+    <a href="#mundos" class="logo">lucas<span>.</span>alonso</a>
+    <nav class="pills" aria-label="Portfolio worlds"><a href="#trabajo" data-nav="trabajo" style="--w:#15803D;--w-soft:#E4F3E9;--w-ink:#14532D">Work</a><a href="#proyectos" data-nav="proyectos" style="--w:#4338CA;--w-soft:#E9E8FB;--w-ink:#312E81">Projects</a><a href="#estudio" data-nav="estudio" style="--w:#B45309;--w-soft:#FDF1E1;--w-ink:#78350F">Studies</a><a href="#quien" data-nav="quien" style="--w:#BE185D;--w-soft:#FCE7F1;--w-ink:#831843">Who I am</a></nav>
+    <div class="top-r">
+      <p class="lang" aria-label="Language"><span aria-current="true">EN</span><a href="/" hreflang="es" class="lang-link">ES</a></p>
+      <a href="/cv-lucas-alonso-en.pdf" download class="btn btn-ghost btn-sm hide-sm">CV ↓</a>
+      <a href="#contacto" data-nav="contacto" class="btn btn-dark btn-sm">Contact</a>
+    </div>
+  </div>
 </header>
+<main id="main">
 
-<main id="top" style="max-width: 1200px; margin: 0 auto; padding: 0 32px">
-
-<section style="padding: 96px 0 80px; display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 64px; align-items: center" class="two">
-<div>
-<p class="mono" style="margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: #14532D; background: #E4F3E9; border-radius: 999px; padding: 6px 14px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #16A34A"></span>Open to new opportunities</p>
-<h1 class="disp hero-name" style="margin: 28px 0 0; font-size: 96px; line-height: 0.95; font-weight: 700; color: #1B1A17">Lucas<br>Alonso</h1>
-<p class="disp" style="margin: 24px 0 0; font-size: 30px; line-height: 1.2; font-weight: 500; color: #1B1A17">Full Stack Developer.<br><span style="color: #6B675E">Backend, APIs &amp; integrations.</span></p>
-<p style="margin: 24px 0 0; max-width: 540px; font-size: 18px; line-height: 1.6; color: #4A4740">I build products end to end and review them with a QA mindset: simple, maintainable, tested code. I work with AI every day — and I review every line it writes.</p>
-<div style="margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap">
-<a href="#cases" class="btn" style="background: #15803D; color: #FFFFFF">See case studies →</a>
-<a href="https://github.com/LucasEAlonso97" class="btn" style="background: #FFFFFF; color: #1B1A17; border: 1px solid #D6D2C7">GitHub</a>
-<a href="https://www.linkedin.com/in/lucas-ezequiel-alonso/" target="_blank" rel="noopener noreferrer" class="btn" style="background: #FFFFFF; color: #1B1A17; border: 1px solid #D6D2C7">LinkedIn</a>
-</div>
-</div>
-
-<div>
-<img src="/img/lucas.jpg" alt="Photo of Lucas Alonso" width="720" height="780" style="display:block;width:100%;height:auto;border-radius:24px">
-<div class="hero-card" style="background: #1B1A17; color: #F5F3EE; border-radius: 20px; padding: 28px; box-shadow: 0 24px 60px rgba(27,26,23,0.18)">
-<div class="mono" style="display: flex; justify-content: space-between; font-size: 12px; color: #A8A397"><span>main · lucas.yml</span><span>run #2026</span></div>
-<p class="disp" style="margin: 18px 0 20px; font-size: 22px; font-weight: 600">All checks passed</p>
-<div class="mono" style="display: flex; flex-direction: column; gap: 14px; font-size: 14px">
-<div style="display: flex; justify-content: space-between; gap: 12px"><span><span style="color: #4ADE80">✓</span>  backend · Node, NestJS</span><span style="color: #A8A397">12s</span></div>
-<div style="display: flex; justify-content: space-between; gap: 12px"><span><span style="color: #4ADE80">✓</span>  data · PostgreSQL, Supabase</span><span style="color: #A8A397">8s</span></div>
-<div style="display: flex; justify-content: space-between; gap: 12px"><span><span style="color: #4ADE80">✓</span>  frontend · React, Next.js</span><span style="color: #A8A397">9s</span></div>
-<div style="display: flex; justify-content: space-between; gap: 12px"><span><span style="color: #4ADE80">✓</span>  qa · Postman, Playwright</span><span style="color: #A8A397">6s</span></div>
-<div style="display: flex; justify-content: space-between; gap: 12px"><span><span style="color: #4ADE80">✓</span>  ai · Claude Code, SDD</span><span style="color: #A8A397">4s</span></div>
-</div>
-<div style="margin-top: 24px; height: 6px; border-radius: 99px; background: #16A34A"></div>
-<p class="mono" style="margin: 12px 0 0; font-size: 12px; color: #A8A397">Buenos Aires, Argentina · remote</p>
-</div>
-</div>
+<section class="view view-intro" id="v-inicio" data-view="inicio" aria-labelledby="intro-title">
+  <span class="blob b0" style="--w:#15803D;--w-soft:#E4F3E9;--w-ink:#14532D"></span><span class="blob b1" style="--w:#4338CA;--w-soft:#E9E8FB;--w-ink:#312E81"></span><span class="blob b2" style="--w:#B45309;--w-soft:#FDF1E1;--w-ink:#78350F"></span><span class="blob b3" style="--w:#BE185D;--w-soft:#FCE7F1;--w-ink:#831843"></span>
+  <div class="intro">
+    <img class="intro-photo" src="/img/lucas.jpg" alt="Lucas Alonso" width="720" height="780">
+    <h1 class="intro-title" id="intro-title" tabindex="-1">Hi, I&#x27;m Lucas.</h1>
+    <p class="intro-line">Full Stack Developer in Buenos Aires. I build web products end to end and test them with a QA mindset.</p>
+    <a href="#mundos" class="btn btn-dark btn-lg intro-cta">Everything starts here <span class="arrow" aria-hidden="true">→</span></a>
+    <p class="intro-quick">Short on time? <a href="/cv-lucas-alonso-en.pdf" download>Get my CV</a> or <a href="mailto:lucasealonso97@gmail.com">email me</a>.</p>
+  </div>
 </section>
 
-<section aria-label="Key facts" class="four" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid #DCD8CE; border-bottom: 1px solid #DCD8CE">
-<div style="padding: 32px 24px 32px 0"><p class="disp" style="margin: 0; font-size: 48px; font-weight: 700">4+</p><p style="margin: 6px 0 0; font-size: 15px; color: #5C5950; line-height: 1.4">years building software</p></div>
-<div style="padding: 32px 24px; border-left: 1px solid #DCD8CE"><p class="disp" style="margin: 0; font-size: 48px; font-weight: 700">20–25</p><p style="margin: 6px 0 0; font-size: 15px; color: #5C5950; line-height: 1.4">production incidents resolved per month</p></div>
-<div style="padding: 32px 24px; border-left: 1px solid #DCD8CE"><p class="disp" style="margin: 0; font-size: 48px; font-weight: 700">6</p><p style="margin: 6px 0 0; font-size: 15px; color: #5C5950; line-height: 1.4">freelance projects shipped end to end</p></div>
-<div style="padding: 32px 24px; border-left: 1px solid #DCD8CE"><p class="disp" style="margin: 0; font-size: 48px; font-weight: 700">C1</p><p style="margin: 6px 0 0; font-size: 15px; color: #5C5950; line-height: 1.4">advanced English</p></div>
+<section class="view view-hub" id="v-mundos" data-view="mundos" aria-labelledby="hub-title">
+  <div class="wrap hub">
+    <div class="hub-main">
+      <p class="eyebrow">Welcome to my world</p>
+      <h2 class="h-xl" id="hub-title" tabindex="-1">Pick where to start.</h2>
+      <p class="lead">Each world is a part of me. Jump into whichever you like, in any order.</p>
+      <div class="world-grid">
+    <a href="#trabajo" class="world-card" style="--w:#15803D;--w-soft:#E4F3E9;--w-ink:#14532D">
+      <span class="wc-top"><span class="wc-icon"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M3 12.5h18"/></svg></span><span class="wc-num">01</span></span>
+      <span class="wc-title">Work</span>
+      <span class="wc-tease">Where I worked, what I solved and how I work with AI.</span>
+      <ul class="wc-tags"><li>Experience</li><li>AI-assisted dev</li><li>Stack</li></ul>
+      <span class="wc-enter">Enter <span aria-hidden="true">→</span></span>
+    </a>
+    <a href="#proyectos" class="world-card" style="--w:#4338CA;--w-soft:#E9E8FB;--w-ink:#312E81">
+      <span class="wc-top"><span class="wc-icon"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13.5 5-3 14"/></svg></span><span class="wc-num">02</span></span>
+      <span class="wc-title">Projects</span>
+      <span class="wc-tease">Real problems, how I approached them and the code behind.</span>
+      <ul class="wc-tags"><li>TallerTrack</li><li>Racha</li><li>UAI Planner</li></ul>
+      <span class="wc-enter">Enter <span aria-hidden="true">→</span></span>
+    </a>
+    <a href="#estudio" class="world-card" style="--w:#B45309;--w-soft:#FDF1E1;--w-ink:#78350F">
+      <span class="wc-top"><span class="wc-icon"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><span class="wc-num">03</span></span>
+      <span class="wc-title">Studies</span>
+      <span class="wc-tease">My degree, my English and the latest things I learned.</span>
+      <ul class="wc-tags"><li>Systems Eng.</li><li>C1 English</li><li>Courses</li></ul>
+      <span class="wc-enter">Enter <span aria-hidden="true">→</span></span>
+    </a>
+    <a href="#quien" class="world-card" style="--w:#BE185D;--w-soft:#FCE7F1;--w-ink:#831843">
+      <span class="wc-top"><span class="wc-icon"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><span class="wc-num">04</span></span>
+      <span class="wc-title">Who I am</span>
+      <span class="wc-tease">What I am like on a team and what I do when the laptop is off.</span>
+      <ul class="wc-tags"><li>How I work</li><li>Hobbies</li><li>Recommendations</li></ul>
+      <span class="wc-enter">Enter <span aria-hidden="true">→</span></span>
+    </a>
+      </div>
+    </div>
+    <aside class="hub-side">
+      <div class="now-card">
+        <div class="now-head"><img src="/img/lucas.jpg" alt="" width="720" height="780"><p class="now-title">Right now I am…</p></div>
+        <ul class="now-list"><li style="--w:#15803D;--w-soft:#E4F3E9;--w-ink:#14532D"><span class="now-dot"></span><span>Doing QA and development at <b>ID for Ideas</b></span></li><li style="--w:#B45309;--w-soft:#FDF1E1;--w-ink:#78350F"><span class="now-dot"></span><span>In my <b>3rd year</b> of Systems Engineering</span></li><li style="--w:#BE185D;--w-soft:#FCE7F1;--w-ink:#831843"><span class="now-dot"></span><span>Speaking <b>C1 English</b> and native Spanish</span></li><li style="--w:#16A34A;--w-soft:#E4F3E9"><span class="now-dot"></span><span><b>Open to offers</b>: remote, hybrid or on-site</span></li></ul>
+      </div>
+      <div class="tldr">
+        <p class="tldr-title">If you are hiring</p>
+        <dl><div><dt>Looking for</dt><dd>Full Stack or Backend, mid-level</dd></div><div><dt>Work mode</dt><dd>Remote, hybrid or on-site · Buenos Aires</dd></div><div><dt>Stack</dt><dd>Node · NestJS · React · TypeScript · PostgreSQL</dd></div></dl>
+        <div class="tldr-actions">
+          <a href="/cv-lucas-alonso-en.pdf" download class="btn btn-dark">Download CV ↓</a>
+          <a href="#contacto" class="btn btn-ghost">Contact</a>
+        </div>
+      </div>
+    </aside>
+  </div>
 </section>
 
-<section aria-label="Summary for recruiters" style="margin-top: 48px; background: #FFFFFF; border: 1px solid #DCD8CE; border-radius: 20px; padding: 28px 32px">
-<p class="mono" style="margin: 0 0 20px; font-size: 12px; color: #6F6B62; text-transform: uppercase; letter-spacing: 0.08em">At a glance</p>
-<div class="four" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px">
-<div><p style="margin: 0; font-size: 13px; color: #6B675E">Looking for</p><p style="margin: 6px 0 0; font-size: 17px; font-weight: 600; line-height: 1.35">Full Stack or Backend · Mid-level</p></div>
-<div><p style="margin: 0; font-size: 13px; color: #6B675E">Work mode</p><p style="margin: 6px 0 0; font-size: 17px; font-weight: 600; line-height: 1.35">Remote · Argentina (UTC−3)</p></div>
-<div><p style="margin: 0; font-size: 13px; color: #6B675E">Languages</p><p style="margin: 6px 0 0; font-size: 17px; font-weight: 600; line-height: 1.35">Spanish (native) · English C1</p></div>
-<div><p style="margin: 0; font-size: 13px; color: #6B675E">Core stack</p><p style="margin: 6px 0 0; font-size: 17px; font-weight: 600; line-height: 1.35">Node · NestJS · React · TypeScript · PostgreSQL</p></div>
-</div>
+<section class="view view-world" id="v-trabajo" data-view="trabajo" style="--w:#15803D;--w-soft:#E4F3E9;--w-ink:#14532D" aria-labelledby="trabajo-title">
+  <div class="wrap">
+    <div class="world-head"><span class="world-badge"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M3 12.5h18"/></svg>World 01 · Work</span></div>
+    <h2 class="h-xl" id="trabajo-title" tabindex="-1">Where I worked and how I work.</h2>
+    <p class="lead">I come from supporting production systems, and today I do QA and development. That mix makes me care about things actually working.</p>
+    <div class="stats"><div class="stat"><span class="stat-n">4+</span><span class="stat-l">years building software</span></div><div class="stat"><span class="stat-n">20–25</span><span class="stat-l">production incidents solved per month</span></div><div class="stat"><span class="stat-n">6</span><span class="stat-l">end-to-end freelance projects</span></div><div class="stat"><span class="stat-n">8+</span><span class="stat-l">bugs caught before reaching the client</span></div></div>
+    <div class="cols">
+      <div>
+        <h3 class="h-md">Experience</h3>
+        <ol class="jobs">
+      <li class="job"><span class="job-when">Nov 2026 — now</span>
+        <h4 class="job-title">ID for Ideas <span>· Full Stack &amp; QA</span></h4>
+        <p>QA lead for a client in a 4-person Scrum team with weekly deliveries. I caught 8+ bugs before they reached the client, and I contribute to Node and Express APIs, a React dashboard and a PHP 8 admin panel.</p></li>
+      <li class="job"><span class="job-when">Apr 2023 — now</span>
+        <h4 class="job-title">Freelance <span>· Full Stack</span></h4>
+        <p>6 end-to-end web projects for clients and myself, with Node.js, TypeScript and React, REST APIs, PostgreSQL, Prisma and Supabase.</p></li>
+      <li class="job"><span class="job-when">Sep 2021 — Mar 2023</span>
+        <h4 class="job-title">Intraway <span>· Solution Developer</span></h4>
+        <p>High-availability telecom systems. I solved 20 to 25 production incidents per month on Oracle, MySQL, PHP and PL/SQL, and automated tasks that saved the team 4 to 5 hours a week.</p></li>
+        </ol>
+      </div>
+      <div class="ai-box">
+        <h3 class="h-md">AI writes fast. I answer for what gets merged.</h3>
+        <p class="muted">I work with Claude Code every day, following a spec-driven process.</p>
+        <ol class="steps"><li class="step"><span class="step-n">01</span><strong>Spec</strong><span>What we build, why, and clear acceptance criteria.</span></li><li class="step"><span class="step-n">02</span><strong>Plan</strong><span>Technical decisions and small tasks the agent can execute.</span></li><li class="step"><span class="step-n">03</span><strong>Agent</strong><span>Claude Code implements with the project context and conventions.</span></li><li class="step"><span class="step-n">04</span><strong>Review</strong><span>I review every change before merging, with tests and CI.</span></li></ol>
+        <p class="ai-check-title">My review checklist</p>
+        <ul class="checks"><li><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Meets the spec</li><li><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Validates inputs and permissions</li><li><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Edge cases and errors</li><li><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No N+1 queries</li><li><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Follows conventions</li><li><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tests that check something real</li></ul>
+      </div>
+    </div>
+    <h3 class="h-md">What I work with</h3>
+    <div class="stack"><div class="stack-g"><h4>Backend</h4><ul class="chips"><li>Node.js</li><li>NestJS</li><li>Express</li><li>TypeScript</li><li>PHP</li><li>Prisma</li></ul></div><div class="stack-g"><h4>Data</h4><ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>Oracle</li><li>Supabase</li></ul></div><div class="stack-g"><h4>Frontend</h4><ul class="chips"><li>React</li><li>Next.js</li><li>Vite</li><li>Tailwind</li><li>Zustand</li></ul></div><div class="stack-g"><h4>Quality, DevOps &amp; AI</h4><ul class="chips"><li>Docker</li><li>GitHub Actions</li><li>Playwright</li><li>Postman</li><li>Claude Code</li><li>SDD</li></ul></div></div>
+    <nav class="next" aria-label="Next world"><a href="#proyectos" class="next-link" style="--w:#4338CA;--w-soft:#E9E8FB;--w-ink:#312E81"><span class="next-k">Next world</span><span class="next-t"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13.5 5-3 14"/></svg>Projects →</span></a><a href="#mundos" class="next-back">← Back to the worlds</a></nav>
+  </div>
 </section>
 
-<section id="cases" style="padding: 112px 0 40px">
-<div class="rail">
-<div><p class="mono" style="margin: 0; font-size: 13px; color: #15803D">01 / build</p><p class="mono" style="margin: 6px 0 0; font-size: 13px; color: #6B675E">case studies</p></div>
-<div>
-<h2 class="disp" style="margin: 0; font-size: 56px; line-height: 1; font-weight: 700">Real problems,<br>technical decisions.</h2>
-<p style="margin: 20px 0 0; max-width: 620px; font-size: 18px; line-height: 1.6; color: #4A4740">The problem, how I approached it, and why I built it that way.</p>
-</div>
-</div>
-
-<article style="margin-top: 56px; background: #FFFFFF; border-radius: 24px; padding: 48px; display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 48px" class="two">
-<div>
-<div style="display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap"><span class="mono" style="font-size: 14px; color: #6F6B62">01</span><h3 class="disp" style="margin: 0; font-size: 40px; font-weight: 700">TallerTrack</h3></div>
-<p style="margin: 8px 0 0; font-size: 17px; color: #5C5950">Repair order management for tech workshops</p>
-<div style="margin-top: 18px; display: flex; gap: 8px; flex-wrap: wrap"><span class="chk">✓ Tests</span><span class="chk">✓ CI</span><span class="chk">✓ Docker</span></div>
-<div style="margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
-<div style="border-top: 2px solid #16A34A; padding-top: 10px"><p class="disp" style="margin: 0; font-size: 30px; font-weight: 700">6</p><p style="margin: 2px 0 0; font-size: 13px; color: #5C5950; line-height: 1.35">API modules</p></div>
-<div style="border-top: 2px solid #16A34A; padding-top: 10px"><p class="disp" style="margin: 0; font-size: 30px; font-weight: 700">11</p><p style="margin: 2px 0 0; font-size: 13px; color: #5C5950; line-height: 1.35">versioned migrations</p></div>
-<div style="border-top: 2px solid #16A34A; padding-top: 10px"><p class="disp" style="margin: 0; font-size: 30px; font-weight: 700">2 + 1</p><p style="margin: 2px 0 0; font-size: 13px; color: #5C5950; line-height: 1.35">roles plus public access</p></div>
-</div>
-<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px" class="two">
-<div><p class="mono" style="margin: 0; font-size: 12px; color: #6F6B62; text-transform: uppercase; letter-spacing: 0.08em">Problem</p><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #2E2C27">Workshops track orders on paper, lose each device's history, and customers keep calling to ask about their repair.</p></div>
-<div><p class="mono" style="margin: 0; font-size: 12px; color: #6F6B62; text-transform: uppercase; letter-spacing: 0.08em">Solution</p><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #2E2C27">Orders, diagnoses and quotes with status tracking, plus a link customers can check on their own.</p></div>
-</div>
-<p class="mono" style="margin: 32px 0 0; font-size: 12px; color: #6F6B62; text-transform: uppercase; letter-spacing: 0.08em">Technical decisions</p>
-<ul style="margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.55; color: #2E2C27">
-<li><strong>JWT with role-based guards</strong> and a tokenVersion to invalidate sessions when a password changes.</li>
-<li><strong>Traceability:</strong> every status change is logged with its author, inside a transaction.</li>
-<li><strong>Tracking with a UUID token</strong> instead of the id, so no one can guess other orders.</li>
-<li>NestJS modules with validated DTOs, rate limiting and Prisma migrations.</li>
-</ul>
-<div style="margin-top: 28px; display: flex; gap: 8px; flex-wrap: wrap"><span class="tag">NestJS</span><span class="tag">Prisma</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">React</span><span class="tag">TypeScript</span></div>
-<div style="margin-top: 28px"><a href="https://github.com/LucasEAlonso97/taller-track" class="btn" style="background: #1B1A17; color: #F5F3EE">View code →</a></div>
-</div>
-<div style="background: #F5F3EE; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; justify-content: center">
-<img loading="lazy" decoding="async" src="/img/tallertrack-panel.jpg" alt="TallerTrack home dashboard with the shop summary, orders that need attention and recent repairs (sample data)" width="1280" height="800" style="display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid #DCD8CE; box-shadow: 0 16px 40px rgba(27,26,23,0.12); margin-bottom: 28px">
-<p class="mono" style="margin: 0 0 18px; font-size: 12px; color: #6F6B62">architecture</p>
-<div class="box"><strong>React</strong> · workshop dashboard<br><span style="color: #6B675E">+ public tracking for customers</span></div>
-<div class="arw">↓</div>
-<div class="box" style="border-color: #15803D"><strong>NestJS API</strong><br><span style="color: #6B675E">Auth · Roles · DTOs · Rate limit</span></div>
-<div class="arw">↓</div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
-<div class="box"><strong>Prisma</strong><br><span style="color: #6B675E">PostgreSQL on Docker</span></div>
-<div class="box"><strong>Cloudinary</strong><br><span style="color: #6B675E">repair photos</span></div>
-</div>
-<div class="box mono" style="margin-top: 18px; background: #1B1A17; color: #F5F3EE; border-color: #1B1A17; font-size: 12px"><span style="color: #4ADE80">✓</span> CI · tests + build for API and web</div>
-</div>
-</article>
-
-<article style="margin-top: 32px; background: #FFFFFF; border-radius: 24px; padding: 48px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: 48px" class="two">
-<div style="background: #F5F3EE; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; justify-content: center">
-<img loading="lazy" decoding="async" src="/img/racha-home.jpg" alt="Racha home screen on mobile, with the greeting, the group streak and the yearly recap" style="display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid #DCD8CE; box-shadow: 0 16px 40px rgba(27,26,23,0.12); margin-bottom: 28px">
-<p class="mono" style="margin: 0 0 18px; font-size: 12px; color: #6F6B62">architecture</p>
-<div class="box"><strong>React PWA</strong> · installable<br><span style="color: #6B675E">offline queue: logs without a connection</span></div>
-<div class="arw">↓  syncs when back online</div>
-<div class="box" style="border-color: #15803D"><strong>Supabase</strong><br><span style="color: #6B675E">Auth · PostgreSQL</span></div>
-<div class="arw">↓</div>
-<div class="box"><strong>Row Level Security</strong><br><span style="color: #6B675E">each user sees only their groups</span></div>
-<div class="box mono" style="margin-top: 18px; background: #1B1A17; color: #F5F3EE; border-color: #1B1A17; font-size: 12px"><span style="color: #4ADE80">✓</span> CI build + lint · auto-deploy to Netlify</div>
-</div>
-<div>
-<div style="display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap"><span class="mono" style="font-size: 14px; color: #6F6B62">02</span><h3 class="disp" style="margin: 0; font-size: 40px; font-weight: 700">Racha</h3></div>
-<p style="margin: 8px 0 0; font-size: 17px; color: #5C5950">Social app to stay active as a group</p>
-<div style="margin-top: 18px; display: flex; gap: 8px; flex-wrap: wrap"><span class="chk">✓ CI/CD</span><span class="chk">✓ PWA</span><span class="chk">✓ Deployed</span></div>
-<div style="margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
-<div style="border-top: 2px solid #16A34A; padding-top: 10px"><p class="disp" style="margin: 0; font-size: 30px; font-weight: 700">18</p><p style="margin: 2px 0 0; font-size: 13px; color: #5C5950; line-height: 1.35">custom hooks</p></div>
-<div style="border-top: 2px solid #16A34A; padding-top: 10px"><p class="disp" style="margin: 0; font-size: 30px; font-weight: 700">11</p><p style="margin: 2px 0 0; font-size: 13px; color: #5C5950; line-height: 1.35">database migrations</p></div>
-<div style="border-top: 2px solid #16A34A; padding-top: 10px"><p class="disp" style="margin: 0; font-size: 30px; font-weight: 700">54</p><p style="margin: 2px 0 0; font-size: 13px; color: #5C5950; line-height: 1.35">UI components</p></div>
-</div>
-<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px" class="two">
-<div><p class="mono" style="margin: 0; font-size: 12px; color: #6F6B62; text-transform: uppercase; letter-spacing: 0.08em">Problem</p><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #2E2C27">Staying consistent with exercise is hard on your own, and most fitness apps are built for individuals.</p></div>
-<div><p class="mono" style="margin: 0; font-size: 12px; color: #6F6B62; text-transform: uppercase; letter-spacing: 0.08em">Solution</p><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #2E2C27">Everyone logs their activity, keeps their streak and competes with their group in a weekly ranking.</p></div>
-</div>
-<p class="mono" style="margin: 32px 0 0; font-size: 12px; color: #6F6B62; text-transform: uppercase; letter-spacing: 0.08em">Technical decisions</p>
-<ul style="margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.55; color: #2E2C27">
-<li><strong>Security in the database:</strong> private groups enforced with RLS, not by the frontend.</li>
-<li><strong>Layered code:</strong> pages, components, custom hooks and a data layer that talks to Supabase.</li>
-<li><strong>Offline first:</strong> a queue stores actions while offline and syncs them later.</li>
-</ul>
-<div style="margin-top: 28px; display: flex; gap: 8px; flex-wrap: wrap"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Supabase</span><span class="tag">PostgreSQL</span><span class="tag">Tailwind</span></div>
-<div style="margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap"><a href="https://racha-fit.netlify.app/" class="btn" style="background: #15803D; color: #FFFFFF">Live demo →</a><a href="https://github.com/LucasEAlonso97/racha-fit" class="btn" style="background: #FFFFFF; color: #1B1A17; border: 1px solid #D6D2C7">Code</a></div>
-</div>
-</article>
-
-<article style="margin-top: 32px; background: #FFFFFF; border-radius: 24px; padding: 48px; display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 48px" class="two">
-<div>
-<div style="display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap"><span class="mono" style="font-size: 14px; color: #6F6B62">03</span><h3 class="disp" style="margin: 0; font-size: 40px; font-weight: 700">UAI Academic Planner</h3></div>
-<p style="margin: 8px 0 0; font-size: 17px; color: #5C5950">Degree planner with prerequisite validation</p>
-<div style="margin-top: 18px; display: flex; gap: 8px; flex-wrap: wrap"><span class="chk">✓ Unit tests</span><span class="chk">✓ E2E</span><span class="chk">✓ CI</span><span class="chk">✓ Deployed</span></div>
-<div style="margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
-<div style="border-top: 2px solid #16A34A; padding-top: 10px"><p class="disp" style="margin: 0; font-size: 30px; font-weight: 700">10</p><p style="margin: 2px 0 0; font-size: 13px; color: #5C5950; line-height: 1.35">unit test suites</p></div>
-<div style="border-top: 2px solid #16A34A; padding-top: 10px"><p class="disp" style="margin: 0; font-size: 30px; font-weight: 700">2</p><p style="margin: 2px 0 0; font-size: 13px; color: #5C5950; line-height: 1.35">E2E suites, desktop and mobile</p></div>
-<div style="border-top: 2px solid #16A34A; padding-top: 10px"><p class="disp" style="margin: 0; font-size: 30px; font-weight: 700">5</p><p style="margin: 2px 0 0; font-size: 13px; color: #5C5950; line-height: 1.35">study plans loaded</p></div>
-</div>
-<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px" class="two">
-<div><p class="mono" style="margin: 0; font-size: 12px; color: #6F6B62; text-transform: uppercase; letter-spacing: 0.08em">Problem</p><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #2E2C27">With prerequisites buried in a PDF, it's easy to enroll in a course you're not eligible for yet.</p></div>
-<div><p class="mono" style="margin: 0; font-size: 12px; color: #6F6B62; text-transform: uppercase; letter-spacing: 0.08em">Solution</p><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #2E2C27">You mark your progress and the app tells you what you can take next, and what changes if you update a course.</p></div>
-</div>
-<p class="mono" style="margin: 32px 0 0; font-size: 12px; color: #6F6B62; text-transform: uppercase; letter-spacing: 0.08em">Technical decisions</p>
-<ul style="margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.55; color: #2E2C27">
-<li><strong>Prerequisites as a graph:</strong> it computes chain effects before you confirm a change.</li>
-<li><strong>Logic in pure functions</strong> with unit tests, plus end-to-end tests with Playwright on mobile.</li>
-<li>Zustand state with versioned persistence and data migration.</li>
-</ul>
-<div style="margin-top: 28px; display: flex; gap: 8px; flex-wrap: wrap"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Zustand</span><span class="tag">Playwright</span><span class="tag">PWA</span></div>
-<div style="margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap"><a href="https://uai-planner.netlify.app/" class="btn" style="background: #15803D; color: #FFFFFF">Live demo →</a><a href="https://github.com/LucasEAlonso97/academic-planner" class="btn" style="background: #FFFFFF; color: #1B1A17; border: 1px solid #D6D2C7">Code</a></div>
-</div>
-<div style="background: #F5F3EE; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; justify-content: center">
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; margin-bottom: 28px">
-<img loading="lazy" decoding="async" src="/img/planner-progreso.jpg" alt="UAI Planner progress summary: 35% of the degree completed and available courses" style="display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid #DCD8CE; box-shadow: 0 16px 40px rgba(27,26,23,0.12)">
-<img loading="lazy" decoding="async" src="/img/planner-correlativas.jpg" alt="First-year courses in UAI Planner, with one course blocking 13 others" style="display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid #DCD8CE; box-shadow: 0 16px 40px rgba(27,26,23,0.12); margin-top: 40px">
-</div>
-<p class="mono" style="margin: 0 0 18px; font-size: 12px; color: #6F6B62">prerequisite graph</p>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; text-align: center">
-<div class="box" style="border-color: #15803D; background: #EEF8F1">Programming I<br><span class="mono" style="font-size: 11px; color: #14532D">✓ passed</span></div>
-<div class="box" style="border-color: #15803D; background: #EEF8F1">Math I<br><span class="mono" style="font-size: 11px; color: #14532D">✓ passed</span></div>
-<div class="box">Systems I<br><span class="mono" style="font-size: 11px; color: #6B675E">in progress</span></div>
-</div>
-<div class="arw">↓ ↓</div>
-<div class="box" style="text-align: center; border-color: #15803D">Programming II<br><span class="mono" style="font-size: 11px; color: #14532D">eligible to enroll</span></div>
-<div class="arw">↓</div>
-<div class="box" style="text-align: center; color: #6B675E">Databases<br><span class="mono" style="font-size: 11px">missing: Programming II</span></div>
-</div>
-</article>
-
-<p class="mono" style="margin: 64px 0 20px; font-size: 13px; color: #6B675E">other projects</p>
-<div class="two" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
-<div style="border: 1px solid #DCD8CE; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<img loading="lazy" decoding="async" src="/img/libreria-el-quijote.jpg" alt="Librería El Quijote screenshot" width="1100" height="668" style="display: block; width: calc(100% + 56px); max-width: none; margin: -28px -28px 10px; height: auto; aspect-ratio: 1100 / 500; object-fit: cover; object-position: top; border-bottom: 1px solid #DCD8CE; border-radius: 17px 17px 0 0">
-<h3 class="disp" style="margin: 0; font-size: 22px; font-weight: 600">Librería El Quijote</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4740; flex-grow: 1">Website for a real client: catalog with search, cart and checkout via WhatsApp.</p>
-<p class="mono" style="margin: 0; font-size: 12px; color: #6B675E">JavaScript · HTML · CSS</p>
-<p style="margin: 6px 0 0; font-size: 15px; font-weight: 600; display: flex; gap: 18px"><a href="https://libreriaelquijote.netlify.app/">Demo ↗</a><a href="https://github.com/LucasEAlonso97/LibreriaElQuijote">Code ↗</a></p>
-</div>
-<div style="border: 1px solid #DCD8CE; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<img loading="lazy" decoding="async" src="/img/cv-analyzer.jpg" alt="CV Analyzer screenshot" width="1100" height="668" style="display: block; width: calc(100% + 56px); max-width: none; margin: -28px -28px 10px; height: auto; aspect-ratio: 1100 / 500; object-fit: cover; object-position: top; border-bottom: 1px solid #DCD8CE; border-radius: 17px 17px 0 0">
-<h3 class="disp" style="margin: 0; font-size: 22px; font-weight: 600">CV Analyzer</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4740; flex-grow: 1">Shows which requirements of 10 tech roles your CV covers and what is missing. Reads the PDF or Word file in the browser, without uploading it.</p>
-<p class="mono" style="margin: 0; font-size: 12px; color: #6B675E">JavaScript · PDF.js · EmailJS · node:test</p>
-<p style="margin: 6px 0 0; font-size: 15px; font-weight: 600; display: flex; gap: 18px"><a href="https://lucasealonso97.github.io/Cv-Analyzer/">Demo ↗</a><a href="https://github.com/LucasEAlonso97/Cv-Analyzer">Code ↗</a></p>
-</div>
-<div style="border: 1px solid #DCD8CE; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<img loading="lazy" decoding="async" src="/img/asistencia-qr.jpg" alt="Illustration of the QR attendance system: a phone scans the code and the entry is logged in Google Sheets" width="1100" height="500" style="display: block; width: calc(100% + 56px); max-width: none; margin: -28px -28px 10px; height: auto; aspect-ratio: 1100 / 500; object-fit: cover; object-position: top; border-bottom: 1px solid #DCD8CE; border-radius: 17px 17px 0 0">
-<h3 class="disp" style="margin: 0; font-size: 22px; font-weight: 600">QR Attendance</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4740; flex-grow: 1">Staff check-in and check-out with QR codes, deployed at a real company.</p>
-<p class="mono" style="margin: 0; font-size: 12px; color: #6B675E">Apps Script · Google Sheets</p>
-<p style="margin: 6px 0 0; font-size: 15px; font-weight: 600"><a href="https://github.com/LucasEAlonso97/Employee-Attendance-System-with-QR">Code ↗</a></p>
-</div>
-</div>
+<section class="view view-world" id="v-proyectos" data-view="proyectos" style="--w:#4338CA;--w-soft:#E9E8FB;--w-ink:#312E81" aria-labelledby="proyectos-title">
+  <div class="wrap">
+    <div class="world-head"><span class="world-badge"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13.5 5-3 14"/></svg>World 02 · Projects</span></div>
+    <h2 class="h-xl" id="proyectos-title" tabindex="-1">Real problems, technical decisions.</h2>
+    <p class="lead">Pick a project: the problem I solved, how I approached it and why I built it that way.</p>
+    <div class="tabs" role="tablist" aria-label="Projects"><button type="button" role="tab" id="tab-tallertrack" aria-controls="panel-tallertrack" aria-selected="true">TallerTrack</button><button type="button" role="tab" id="tab-racha" aria-controls="panel-racha" aria-selected="false" tabindex="-1">Racha</button><button type="button" role="tab" id="tab-planner" aria-controls="panel-planner" aria-selected="false" tabindex="-1">UAI Planner</button><button type="button" role="tab" id="tab-otros" aria-controls="panel-otros" aria-selected="false" tabindex="-1">Others</button></div>
+    <div class="panels">
+      <div class="case" role="tabpanel" id="panel-tallertrack" aria-labelledby="tab-tallertrack">
+        <div class="case-text">
+          <h3 class="case-name">TallerTrack</h3>
+          <p class="case-tag">Repair order management for repair shops</p>
+          <ul class="case-checks"><li>✓ Tests</li><li>✓ CI</li><li>✓ Docker</li></ul>
+          <div class="case-nums"><div class="cnum"><span>6</span><small>API modules</small></div><div class="cnum"><span>11</span><small>versioned migrations</small></div><div class="cnum"><span>2 + 1</span><small>roles plus public access</small></div></div>
+          <div class="ps">
+            <div><h4>Problem</h4><p>Repair shops track orders on paper, lose each device&#x27;s history, and customers call to ask how their repair is going.</p></div>
+            <div><h4>Solution</h4><p>Orders, diagnoses and quotes with statuses, plus a tracking link customers can check on their own.</p></div>
+          </div>
+          <h4>Technical decisions</h4>
+          <ul class="decisions"><li><b>JWT with role guards</b> and a tokenVersion to invalidate sessions when the password changes.</li><li><b>Traceability:</b> every status change is logged with its author, inside a transaction.</li><li><b>Tracking with a UUID token</b> instead of the id, so nobody can guess other people's orders.</li></ul>
+          <ul class="chips"><li>NestJS</li><li>Prisma</li><li>PostgreSQL</li><li>Docker</li><li>React</li><li>TypeScript</li></ul>
+          <div class="case-btns"><a href="https://github.com/LucasEAlonso97/taller-track" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Code ↗<span class="sr-only"> (opens in a new tab)</span></a></div>
+        </div>
+        <div class="case-media">
+          <img loading="lazy" decoding="async" src="/img/tallertrack-panel.jpg" alt="TallerTrack home dashboard with the shop summary and recent repairs (sample data)" width="1280" height="800">
+          <div class="arch"><span class="arch-box">React · shop panel and public tracking</span><span class="arch-arrow" aria-hidden="true">↓</span><span class="arch-box">NestJS API · auth, roles, DTOs, rate limit</span><span class="arch-arrow" aria-hidden="true">↓</span><span class="arch-box">Prisma · PostgreSQL in Docker</span><span class="arch-note">✓ CI · tests and build for API and web</span></div>
+        </div>
+      </div>
+      <div class="case" role="tabpanel" id="panel-racha" aria-labelledby="tab-racha" hidden>
+        <div class="case-text">
+          <h3 class="case-name">Racha</h3>
+          <p class="case-tag">Social app to keep up physical activity as a group</p>
+          <ul class="case-checks"><li>✓ CI/CD</li><li>✓ PWA</li><li>✓ Live</li></ul>
+          <div class="case-nums"><div class="cnum"><span>18</span><small>custom hooks</small></div><div class="cnum"><span>11</span><small>database migrations</small></div><div class="cnum"><span>54</span><small>UI components</small></div></div>
+          <div class="ps">
+            <div><h4>Problem</h4><p>Staying consistent with exercise is hard on your own, and most fitness apps are individual.</p></div>
+            <div><h4>Solution</h4><p>Everyone logs their activity, keeps their streak and competes with their group in a weekly ranking.</p></div>
+          </div>
+          <h4>Technical decisions</h4>
+          <ul class="decisions"><li><b>Security in the database:</b> private groups with RLS, not relying on the frontend.</li><li><b>Separate layers:</b> pages, components, custom hooks and a layer that talks to Supabase.</li><li><b>Offline first:</b> a queue stores actions without connection and syncs them later.</li></ul>
+          <ul class="chips"><li>React</li><li>TypeScript</li><li>Vite</li><li>Supabase</li><li>PostgreSQL</li><li>Tailwind</li></ul>
+          <div class="case-btns"><a href="https://racha-fit.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn btn-w">Live demo →<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/LucasEAlonso97/racha-fit" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Code ↗<span class="sr-only"> (opens in a new tab)</span></a></div>
+        </div>
+        <div class="case-media tall">
+          <img loading="lazy" decoding="async" src="/img/racha-home.jpg" alt="Racha home screen on a phone, with the greeting, the group streak and the yearly summary" width="640" height="681">
+          <div class="arch"><span class="arch-box">React PWA · installable, with an offline queue</span><span class="arch-arrow" aria-hidden="true">↓</span><span class="arch-box">Supabase · Auth and PostgreSQL</span><span class="arch-arrow" aria-hidden="true">↓</span><span class="arch-box">Row Level Security · each user sees only their groups</span><span class="arch-note">✓ CI build + lint · auto-deploy to Netlify</span></div>
+        </div>
+      </div>
+      <div class="case" role="tabpanel" id="panel-planner" aria-labelledby="tab-planner" hidden>
+        <div class="case-text">
+          <h3 class="case-name">UAI Planner</h3>
+          <p class="case-tag">Degree planner with prerequisite validation</p>
+          <ul class="case-checks"><li>✓ Unit tests</li><li>✓ E2E</li><li>✓ CI</li><li>✓ Live</li></ul>
+          <div class="case-nums"><div class="cnum"><span>10</span><small>unit test suites</small></div><div class="cnum"><span>2</span><small>E2E suites, desktop and mobile</small></div><div class="cnum"><span>5</span><small>study plans loaded</small></div></div>
+          <div class="ps">
+            <div><h4>Problem</h4><p>With the prerequisite chart in a PDF, it is easy to sign up for a course you cannot take yet.</p></div>
+            <div><h4>Solution</h4><p>You mark your progress and the app tells you what you can take and what changes if you edit a course.</p></div>
+          </div>
+          <h4>Technical decisions</h4>
+          <ul class="decisions"><li><b>Prerequisites as a graph:</b> computes chain effects before confirming a change.</li><li><b>Logic in pure functions</b> with unit tests, and end-to-end tests with Playwright on mobile.</li><li><b>State in Zustand</b> with versioned persistence and data migration.</li></ul>
+          <ul class="chips"><li>React</li><li>TypeScript</li><li>Zustand</li><li>Playwright</li><li>PWA</li></ul>
+          <div class="case-btns"><a href="https://uai-planner.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn btn-w">Live demo →<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/LucasEAlonso97/academic-planner" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Code ↗<span class="sr-only"> (opens in a new tab)</span></a></div>
+        </div>
+        <div class="case-media tall">
+          <img loading="lazy" decoding="async" src="/img/planner-progreso.jpg" alt="UAI Planner progress summary: share of the degree passed and courses available" width="640" height="1308">
+          <div class="arch"><span class="arch-box">Study plan · courses and prerequisites</span><span class="arch-arrow" aria-hidden="true">↓</span><span class="arch-box">Graph · what unlocks and what gets blocked</span><span class="arch-arrow" aria-hidden="true">↓</span><span class="arch-box">Zustand · progress saved in the browser</span><span class="arch-note">✓ CI · unit tests and Playwright E2E</span></div>
+        </div>
+      </div>
+      <div class="case others-panel" role="tabpanel" id="panel-otros" aria-labelledby="tab-otros" hidden>
+        <div class="others">
+          <article class="other"><img loading="lazy" decoding="async" src="/img/libreria-el-quijote.jpg" alt="Librería El Quijote screenshot" width="1100" height="668">
+            <div class="other-body"><h4>Librería El Quijote</h4><p>Website for a real client: catalog with search, cart and sales through WhatsApp.</p><p class="mono small">JavaScript · HTML · CSS</p><p class="other-links"><a href="https://libreriaelquijote.netlify.app/" target="_blank" rel="noopener noreferrer">Demo ↗<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/LucasEAlonso97/LibreriaElQuijote" target="_blank" rel="noopener noreferrer">Code ↗<span class="sr-only"> (opens in a new tab)</span></a></p></div></article>
+          <article class="other"><img loading="lazy" decoding="async" src="/img/cv-analyzer.jpg" alt="CV Analyzer screenshot" width="1100" height="668">
+            <div class="other-body"><h4>CV Analyzer</h4><p>Shows which requirements of 10 tech roles your CV covers and what is missing. Reads the file in the browser, without uploading it.</p><p class="mono small">JavaScript · PDF.js · EmailJS · node:test</p><p class="other-links"><a href="https://lucasealonso97.github.io/Cv-Analyzer/" target="_blank" rel="noopener noreferrer">Demo ↗<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/LucasEAlonso97/Cv-Analyzer" target="_blank" rel="noopener noreferrer">Code ↗<span class="sr-only"> (opens in a new tab)</span></a></p></div></article>
+          <article class="other"><img loading="lazy" decoding="async" src="/img/asistencia-qr.jpg" alt="Illustration of the QR attendance system" width="1100" height="500">
+            <div class="other-body"><h4>QR Attendance</h4><p>Check-in and check-out logging with QR codes, rolled out at a real company.</p><p class="mono small">Apps Script · Google Sheets</p><p class="other-links"><a href="https://github.com/LucasEAlonso97/Employee-Attendance-System-with-QR" target="_blank" rel="noopener noreferrer">Code ↗<span class="sr-only"> (opens in a new tab)</span></a></p></div></article>
+        </div>
+      </div>
+    </div>
+    <nav class="next" aria-label="Next world"><a href="#estudio" class="next-link" style="--w:#B45309;--w-soft:#FDF1E1;--w-ink:#78350F"><span class="next-k">Next world</span><span class="next-t"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg>Studies →</span></a><a href="#mundos" class="next-back">← Back to the worlds</a></nav>
+  </div>
 </section>
 
-<section id="ai" style="padding: 112px 0 40px">
-<div class="rail">
-<div><p class="mono" style="margin: 0; font-size: 13px; color: #15803D">02 / review</p><p class="mono" style="margin: 6px 0 0; font-size: 13px; color: #6B675E">building with AI</p></div>
-<div>
-<h2 class="disp" style="margin: 0; font-size: 56px; line-height: 1; font-weight: 700">AI writes fast.<br><span style="color: #15803D">I own what gets merged.</span></h2>
-<p style="margin: 20px 0 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: #4A4740">I work with Claude Code every day, following a spec-driven process. AI speeds things up; quality is on me.</p>
-
-<div class="four" style="margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
-<div style="background: #FFFFFF; border: 1px solid #DCD8CE; border-radius: 18px; padding: 24px">
-<p class="mono" style="margin: 0; font-size: 13px; color: #15803D">01</p>
-<p class="disp" style="margin: 10px 0 0; font-size: 22px; font-weight: 600">Spec</p>
-<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #4A4740">What we're building, why, and clear acceptance criteria.</p>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #DCD8CE; border-radius: 18px; padding: 24px">
-<p class="mono" style="margin: 0; font-size: 13px; color: #15803D">02</p>
-<p class="disp" style="margin: 10px 0 0; font-size: 22px; font-weight: 600">Plan &amp; tasks</p>
-<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #4A4740">Technical decisions and small tasks the agent can execute.</p>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #DCD8CE; border-radius: 18px; padding: 24px">
-<p class="mono" style="margin: 0; font-size: 13px; color: #15803D">03</p>
-<p class="disp" style="margin: 10px 0 0; font-size: 22px; font-weight: 600">Agent</p>
-<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #4A4740">Claude Code implements with the project's context and conventions.</p>
-</div>
-<div style="background: #1B1A17; color: #F5F3EE; border-radius: 18px; padding: 24px">
-<p class="mono" style="margin: 0; font-size: 13px; color: #4ADE80">04</p>
-<p class="disp" style="margin: 10px 0 0; font-size: 22px; font-weight: 600">Human review</p>
-<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #C9C4B8">I review every change before merge, backed by tests and CI.</p>
-</div>
-</div>
-
-<div class="two" style="margin-top: 20px; display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 16px">
-<div style="background: #FFFFFF; border: 1px solid #DCD8CE; border-radius: 18px; padding: 28px">
-<p class="mono" style="margin: 0 0 16px; font-size: 12px; color: #6F6B62; text-transform: uppercase; letter-spacing: 0.08em">My review checklist</p>
-<div class="two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; font-size: 15px; line-height: 1.45; color: #2E2C27">
-<p style="margin: 0"><span style="color: #15803D; font-weight: 700">✓</span>  Meets the spec</p>
-<p style="margin: 0"><span style="color: #15803D; font-weight: 700">✓</span>  Validates inputs and permissions</p>
-<p style="margin: 0"><span style="color: #15803D; font-weight: 700">✓</span>  Edge cases and errors</p>
-<p style="margin: 0"><span style="color: #15803D; font-weight: 700">✓</span>  No N+1 queries</p>
-<p style="margin: 0"><span style="color: #15803D; font-weight: 700">✓</span>  Follows conventions</p>
-<p style="margin: 0"><span style="color: #15803D; font-weight: 700">✓</span>  Tests that test something real</p>
-</div>
-</div>
-<div style="background: #EEF8F1; border: 1px solid #BFE3CB; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #14532D">My QA background makes critical review part of my daily work, not an extra step.</p>
-<p class="mono" style="margin: 0; font-size: 12px; color: #14532D">Certified: Claude Code in Action · Claude Code: Agents &amp; Skills</p>
-</div>
-</div>
-</div>
-</div>
+<section class="view view-world" id="v-estudio" data-view="estudio" style="--w:#B45309;--w-soft:#FDF1E1;--w-ink:#78350F" aria-labelledby="estudio-title">
+  <div class="wrap">
+    <div class="world-head"><span class="world-badge"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg>World 03 · Studies</span></div>
+    <h2 class="h-xl" id="estudio-title" tabindex="-1">Still learning.</h2>
+    <p class="lead">I work and study at the same time. What I learn at university goes into my projects, and the other way around.</p>
+    <div class="study-grid">
+      <article class="card degree">
+        <p class="eyebrow w">In my 3rd year</p>
+        <h3 class="h-lg">Systems Engineering</h3>
+        <p class="muted">Universidad Abierta Interamericana (UAI)</p>
+        <ol class="years" aria-label="In my 3rd year"><li class="done"><span>1</span><small>year</small></li><li class="done"><span>2</span><small>year</small></li><li class="now"><span>3</span><small>year</small></li><li class=""><span>4</span><small>year</small></li><li class=""><span>5</span><small>year</small></li></ol>
+        <dl class="facts"><div><dt>Expected graduation</dt><dd>December 2029</dd></div><div><dt>GPA</dt><dd>7.50 / 10</dd></div></dl>
+        <a href="#proyectos" data-tab="planner" class="inline-link">I even built an app to plan my degree →</a>
+      </article>
+      <article class="card english">
+        <p class="eyebrow w">English</p>
+        <p class="big-level">C1</p>
+        <p>Advanced level, certified by EF SET (64/100). I can do interviews, demos and meetings in English.</p>
+      </article>
+    </div>
+    <h3 class="h-md">Courses and certifications</h3>
+    <ul class="courses"><li><strong>Claude Code: Agents and Skills</strong><span>LinkedIn Learning · Nov 2026</span></li><li><strong>Introduction to AWS: Core Services</strong><span>LinkedIn Learning · Nov 2026</span></li><li><strong>Scrum: Managing Complex Projects</strong><span>Project Management Institute (PMI) · Nov 2026</span></li><li><strong>EF SET English Certificate · C1</strong><span>EF SET · Nov 2026</span></li><li><strong>Ethical Hacking and Cybersecurity from Scratch</strong><span>Seguridad Si · Oct 2026</span></li><li><strong>Claude Code in Action</strong><span>Anthropic · May 2026</span></li></ul>
+    <nav class="next" aria-label="Next world"><a href="#quien" class="next-link" style="--w:#BE185D;--w-soft:#FCE7F1;--w-ink:#831843"><span class="next-k">Next world</span><span class="next-t"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>Who I am →</span></a><a href="#mundos" class="next-back">← Back to the worlds</a></nav>
+  </div>
 </section>
 
-<section id="experience" style="padding: 112px 0 40px">
-<div class="rail">
-<div><p class="mono" style="margin: 0; font-size: 13px; color: #15803D">03 / deploy</p><p class="mono" style="margin: 6px 0 0; font-size: 13px; color: #6B675E">experience</p></div>
-<div>
-<h2 class="disp" style="margin: 0; font-size: 56px; line-height: 1; font-weight: 700">Where I've worked.</h2>
-<div style="margin-top: 48px; display: flex; flex-direction: column">
-<div class="two" style="display: grid; grid-template-columns: minmax(0,200px) minmax(0,1fr); gap: 32px; padding: 32px 0; border-top: 1px solid #DCD8CE">
-<p class="mono" style="margin: 0; font-size: 13px; color: #6B675E">Nov 2026 — now</p>
-<div><h3 class="disp" style="margin: 0; font-size: 26px; font-weight: 600">ID for Ideas <span style="color: #6B675E; font-weight: 500">· Full Stack &amp; QA</span></h3><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65; color: #2E2C27">QA owner for a client in a 4-person Scrum team with weekly releases. Caught 8+ bugs before they reached the client, and I contribute to Node and Express APIs, a React dashboard and a PHP 8 admin panel.</p></div>
-</div>
-<div class="two" style="display: grid; grid-template-columns: minmax(0,200px) minmax(0,1fr); gap: 32px; padding: 32px 0; border-top: 1px solid #DCD8CE">
-<p class="mono" style="margin: 0; font-size: 13px; color: #6B675E">Apr 2023 — now</p>
-<div><h3 class="disp" style="margin: 0; font-size: 26px; font-weight: 600">Freelance <span style="color: #6B675E; font-weight: 500">· Full Stack</span></h3><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65; color: #2E2C27">6 web projects built end to end for clients and my own products, with Node.js, TypeScript and React, REST APIs, PostgreSQL, Prisma and Supabase.</p></div>
-</div>
-<div class="two" style="display: grid; grid-template-columns: minmax(0,200px) minmax(0,1fr); gap: 32px; padding: 32px 0; border-top: 1px solid #DCD8CE; border-bottom: 1px solid #DCD8CE">
-<p class="mono" style="margin: 0; font-size: 13px; color: #6B675E">Sep 2021 — Mar 2023</p>
-<div><h3 class="disp" style="margin: 0; font-size: 26px; font-weight: 600">Intraway <span style="color: #6B675E; font-weight: 500">· Solution Developer</span></h3><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65; color: #2E2C27">High-availability telecom systems. Resolved 20–25 production incidents a month across Oracle, MySQL, PHP and PL/SQL, and automated tasks that saved the team 4–5 hours a week.</p></div>
-</div>
-</div>
-<p style="margin: 28px 0 0; font-size: 16px; color: #4A4740"><strong style="color: #1B1A17">Education:</strong> Systems Engineering, UAI (in progress) · Certifications in Claude Code, AWS and Scrum.</p>
-</div>
-</div>
+<section class="view view-world" id="v-quien" data-view="quien" style="--w:#BE185D;--w-soft:#FCE7F1;--w-ink:#831843" aria-labelledby="quien-title">
+  <div class="wrap">
+    <div class="world-head"><span class="world-badge"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>World 04 · Who I am</span></div>
+    <h2 class="h-xl" id="quien-title" tabindex="-1">Beyond the code.</h2>
+    <div class="who">
+      <div class="who-text"><p>I enjoy communicating and working as a team. I explain technical things simply, I ask when something is unclear, and I would rather solve problems by talking than by guessing.</p><p>I come from QA and production support, so I care that what we ship actually works, not just that it compiles.</p>
+        <ul class="traits"><li>Clear communication</li><li>Team player</li><li>QA mindset</li><li>Good vibes</li></ul>
+        <p class="muted small"><b>Spanish</b> native · <b>English</b> advanced (C1) · Buenos Aires, Argentina</p>
+      </div>
+      <div class="off">
+        <p class="off-title">When the laptop is off</p>
+        <pre class="code" aria-hidden="true"><span class="kw">const</span> offTheClock = [<span class="str">"tennis"</span>, <span class="str">"football"</span>, <span class="str">"board games"</span>, <span class="str">"reading"</span>, <span class="str">"movies"</span>];</pre>
+        <ul class="hobbies"><li><span class="emoji" aria-hidden="true">🎾</span>Tennis</li><li><span class="emoji" aria-hidden="true">⚽</span>Football</li><li><span class="emoji" aria-hidden="true">🎲</span>Board games</li><li><span class="emoji" aria-hidden="true">📚</span>Reading</li><li><span class="emoji" aria-hidden="true">🎬</span>Movies</li></ul>
+      </div>
+    </div>
+    <h3 class="h-md">What people say about me</h3>
+    <div class="recos">
+        <figure class="reco"><blockquote>“He always stood out for his positive attitude and commitment to work. Any team that gets the chance to have him will be adding a great teammate and professional.”</blockquote>
+          <figcaption><span class="avatar">SL</span><span><strong>Soledad Lamas</strong><small>Operations Analyst · We worked on the same team</small></span></figcaption></figure>
+        <figure class="reco"><blockquote>“He is an excellent teammate. We worked together on university projects and assignments with great dedication and care. He achieves every goal he sets.”</blockquote>
+          <figcaption><span class="avatar">DF</span><span><strong>Diana Fraser</strong><small>Classmate in Systems Analysis · UAI</small></span></figcaption></figure>
+    </div>
+    <p class="muted small">Recommendations posted on LinkedIn (translated from Spanish)</p>
+    <nav class="next" aria-label="Contact"><a href="#contacto" class="next-link" style="--w:#1B1A17;--w-soft:#ECE9E1;--w-ink:#1B1A17"><span class="next-k">Next world</span><span class="next-t"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>Contact →</span></a><a href="#mundos" class="next-back">← Back to the worlds</a></nav>
+  </div>
 </section>
 
-<section id="recommendations" style="padding: 112px 0 40px">
-<div class="rail">
-<div><p class="mono" style="margin: 0; font-size: 13px; color: #15803D">✓ / feedback</p><p class="mono" style="margin: 6px 0 0; font-size: 13px; color: #6B675E">recommendations</p></div>
-<div>
-<h2 class="disp" style="margin: 0; font-size: 56px; line-height: 1; font-weight: 700">What people say.</h2>
-<div class="two" style="margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
-<figure style="margin: 0; background: #FFFFFF; border: 1px solid #DCD8CE; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px">
-<blockquote class="disp" style="margin: 0; font-size: 22px; line-height: 1.4; font-weight: 500; color: #1B1A17; letter-spacing: -0.01em">“He always stood out for his great attitude and commitment to his work. Any team that gets the chance to have him will be gaining a great teammate and professional.”</blockquote>
-<figcaption style="display: flex; align-items: center; gap: 14px">
-<span class="disp" style="width: 44px; height: 44px; border-radius: 50%; background: #E4F3E9; color: #14532D; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; flex-shrink: 0">SL</span>
-<span><span style="display: block; font-size: 15px; font-weight: 600">Soledad Lamas</span><span style="display: block; font-size: 14px; color: #5C5950">Operations Analyst · Worked on the same team</span></span>
-</figcaption>
-</figure>
-<figure style="margin: 0; background: #FFFFFF; border: 1px solid #DCD8CE; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px">
-<blockquote class="disp" style="margin: 0; font-size: 22px; line-height: 1.4; font-weight: 500; color: #1B1A17; letter-spacing: -0.01em">“He's an excellent teammate. We've worked together on university projects and assignments with a lot of dedication and care. He achieves every goal he sets for himself.”</blockquote>
-<figcaption style="display: flex; align-items: center; gap: 14px">
-<span class="disp" style="width: 44px; height: 44px; border-radius: 50%; background: #ECE9E1; color: #3A3832; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; flex-shrink: 0">DF</span>
-<span><span style="display: block; font-size: 15px; font-weight: 600">Diana Fraser</span><span style="display: block; font-size: 14px; color: #5C5950">Classmate in Systems Analysis · UAI</span></span>
-</figcaption>
-</figure>
-</div>
-<p class="mono" style="margin: 16px 0 0; font-size: 12px; color: #6B675E">LinkedIn recommendations, translated from Spanish</p>
-</div>
-</div>
+<section class="view view-contact" id="v-contacto" data-view="contacto" aria-labelledby="contacto-title">
+  <div class="wrap">
+    <div class="contact-card">
+      <h2 class="h-xl" id="contacto-title" tabindex="-1">Shall we build something together?</h2>
+      <p class="lead">If you have a project or an opening where I can help, write to me. I reply fast.</p>
+      <div class="contact-btns">
+        <a href="mailto:lucasealonso97@gmail.com" class="btn btn-green btn-lg">Email me →</a>
+        <a href="https://www.linkedin.com/in/lucas-ezequiel-alonso/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://github.com/LucasEAlonso97" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+      <div class="contact-btns">
+        <a href="/cv-lucas-alonso-en.pdf" download class="btn btn-ghost-dark">Download CV ↓</a>
+        <a href="/cv-lucas-alonso.pdf" download class="btn btn-ghost-dark">CV in Spanish ↓</a>
+      </div>
+      <p class="contact-mod">Open to remote, hybrid or on-site work · Buenos Aires, Argentina</p>
+    </div>
+    <p class="back-center"><a href="#mundos">← Back to the worlds</a></p>
+  </div>
 </section>
-
-<section id="stack" style="padding: 112px 0 40px">
-<div class="rail">
-<div><p class="mono" style="margin: 0; font-size: 13px; color: #15803D">04 / stack</p><p class="mono" style="margin: 6px 0 0; font-size: 13px; color: #6B675E">tools</p></div>
-<div>
-<h2 class="disp" style="margin: 0; font-size: 56px; line-height: 1; font-weight: 700">What I work with.</h2>
-<div class="two" style="margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 48px">
-<div><p style="margin: 0 0 12px; font-size: 15px; font-weight: 600">Backend</p><div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="tag">Node.js</span><span class="tag">NestJS</span><span class="tag">Express</span><span class="tag">TypeScript</span><span class="tag">PHP</span><span class="tag">Prisma</span></div></div>
-<div><p style="margin: 0 0 12px; font-size: 15px; font-weight: 600">Data</p><div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">Oracle</span><span class="tag">Supabase</span></div></div>
-<div><p style="margin: 0 0 12px; font-size: 15px; font-weight: 600">Frontend</p><div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Vite</span><span class="tag">Tailwind</span><span class="tag">Zustand</span></div></div>
-<div><p style="margin: 0 0 12px; font-size: 15px; font-weight: 600">Quality, DevOps &amp; AI</p><div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Playwright</span><span class="tag">Postman</span><span class="tag">Claude Code</span><span class="tag">SDD</span></div></div>
-</div>
-</div>
-</div>
-</section>
-
-<section id="contact" style="padding: 112px 0 96px">
-<div style="background: #1B1A17; color: #F5F3EE; border-radius: 28px; padding: 72px 56px; display: flex; flex-direction: column; gap: 24px">
-<p class="mono" style="margin: 0; font-size: 13px; color: #4ADE80">05 / trigger</p>
-<h2 class="disp cta-title" style="margin: 0; font-size: 72px; line-height: 0.98; font-weight: 700">Let's build<br>something together.</h2>
-<p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #C9C4B8">If you have a project or a role where I can help, let's talk.</p>
-<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px">
-<a href="mailto:lucasealonso97@gmail.com" class="btn" style="background: #15803D; color: #FFFFFF">Get in touch →</a>
-<a href="https://www.linkedin.com/in/lucas-ezequiel-alonso/" target="_blank" rel="noopener noreferrer" class="btn" style="background: transparent; color: #F5F3EE; border: 1px solid #55524A">LinkedIn</a>
-<a href="https://github.com/LucasEAlonso97" class="btn" style="background: transparent; color: #F5F3EE; border: 1px solid #55524A">GitHub</a>
-<a href="/cv-lucas-alonso-en.pdf" download class="btn" style="background: transparent; color: #F5F3EE; border: 1px solid #55524A">Download CV ↓</a>
-<a href="/cv-lucas-alonso.pdf" download class="btn" style="background: transparent; color: #F5F3EE; border: 1px solid #55524A">CV in Spanish ↓</a>
-</div>
-</div>
-<p class="mono" style="margin: 32px 0 0; font-size: 12px; color: #6B675E; text-align: center">© 2026 Lucas Alonso · Buenos Aires</p>
-</section>
-
 </main>
-</div>
+<footer class="foot"><p>© 2026 Lucas Alonso · Buenos Aires</p></footer>
+<nav class="bottombar" aria-label="Portfolio worlds"><a href="#mundos" data-nav="mundos" style="--w:#1B1A17"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg><span>Worlds</span></a><a href="#trabajo" data-nav="trabajo" style="--w:#15803D;--w-soft:#E4F3E9;--w-ink:#14532D"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M3 12.5h18"/></svg><span>Work</span></a><a href="#proyectos" data-nav="proyectos" style="--w:#4338CA;--w-soft:#E9E8FB;--w-ink:#312E81"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13.5 5-3 14"/></svg><span>Projects</span></a><a href="#estudio" data-nav="estudio" style="--w:#B45309;--w-soft:#FDF1E1;--w-ink:#78350F"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg><span>Studies</span></a><a href="#quien" data-nav="quien" style="--w:#BE185D;--w-soft:#FCE7F1;--w-ink:#831843"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span>Who I am</span></a></nav>
+<script>window.VIEW_TITLES={"trabajo": "Work · Lucas Alonso", "proyectos": "Projects · Lucas Alonso", "estudio": "Studies · Lucas Alonso", "quien": "Who I am · Lucas Alonso", "inicio": "Lucas Alonso · Full Stack Developer", "mundos": "Worlds · Lucas Alonso", "contacto": "Contact · Lucas Alonso"};
+(function () {
+  var VIEWS = ['inicio', 'mundos', 'trabajo', 'proyectos', 'estudio', 'quien', 'contacto'];
+  // Links viejos del portfolio de una sola página
+  var ALIASES = { casos: 'proyectos', ia: 'trabajo', experiencia: 'trabajo', stack: 'trabajo', main: 'mundos', 'quien-soy': 'quien' };
+  var TABS = ['tallertrack', 'racha', 'planner', 'otros'];
+  var body = document.body;
+  var first = true;
 
-<script>(function(){var b=document.querySelector(".menu-btn"),n=document.getElementById("menu");if(!b||!n)return;function s(o){n.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false")}b.addEventListener("click",function(){s(!n.classList.contains("open"))});n.addEventListener("click",function(e){if(e.target.tagName==="A")s(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")s(false)})})();</script>
+  function parse() {
+    var raw = decodeURIComponent((location.hash || '').replace(/^#\/?/, ''));
+    var parts = raw.split('/');
+    var view = ALIASES[parts[0]] || parts[0];
+    if (VIEWS.indexOf(view) === -1) view = 'inicio';
+    return { view: view, tab: parts[1] };
+  }
+
+  function show(state) {
+    var view = state.view;
+    VIEWS.forEach(function (v) {
+      var el = document.getElementById('v-' + v);
+      if (el) el.classList.toggle('on', v === view);
+    });
+    body.setAttribute('data-view', view);
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      var on = a.getAttribute('data-nav') === view;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (window.VIEW_TITLES && VIEW_TITLES[view]) document.title = VIEW_TITLES[view];
+    // El selector de idioma mantiene el mundo actual
+    document.querySelectorAll('.lang-link').forEach(function (a) {
+      a.setAttribute('href', a.getAttribute('href').split('#')[0] + (view === 'inicio' ? '' : '#' + view));
+    });
+    if (view === 'proyectos' && state.tab) selectTab(state.tab, false);
+    window.scrollTo(0, 0);
+    if (!first) {
+      var h = document.querySelector('#v-' + view + ' [tabindex="-1"]');
+      if (h) h.focus({ preventScroll: true });
+    }
+    first = false;
+  }
+
+  function selectTab(id, focus) {
+    if (TABS.indexOf(id) === -1) return;
+    TABS.forEach(function (t) {
+      var tab = document.getElementById('tab-' + t);
+      var panel = document.getElementById('panel-' + t);
+      if (!tab || !panel) return;
+      var on = t === id;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      panel.hidden = !on;
+      if (on && focus) tab.focus();
+    });
+  }
+
+  document.querySelectorAll('.tabs [role="tab"]').forEach(function (tab, i, all) {
+    tab.addEventListener('click', function () { selectTab(tab.id.replace('tab-', ''), false); });
+    tab.addEventListener('keydown', function (ev) {
+      var dir = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+      if (!dir) return;
+      ev.preventDefault();
+      var next = all[(i + dir + all.length) % all.length];
+      selectTab(next.id.replace('tab-', ''), true);
+    });
+  });
+
+  // Links que abren un proyecto puntual (por ejemplo, desde Estudio)
+  document.querySelectorAll('[data-tab]').forEach(function (a) {
+    a.addEventListener('click', function () { selectTab(a.getAttribute('data-tab'), false); });
+  });
+
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.addEventListener('hashchange', function () { show(parse()); });
+  show(parse());
+
+})();
+</script>
 </body>
 </html>
