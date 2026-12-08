@@ -161,10 +161,10 @@ ES = {
     'quien': {
         'title': 'Más allá del código.',
         'about': [
-            'Me gusta comunicar y trabajar en equipo. Explico lo técnico de forma simple, pregunto cuando algo no está claro y prefiero resolver los problemas hablando antes que adivinando.',
-            'Lo que más hice es desarrollar. En el camino también sostuve sistemas en producción y hoy lidero el QA de un cliente, así que me importa que lo que entregamos funcione de verdad, no solo que compile.',
+            'Soy de Buenos Aires. Trabajo como desarrollador y estudio Ingeniería en Sistemas, así que mi semana se reparte entre código, facultad y algún partido de tenis o fútbol.',
+            'Lo que más disfruto de mi trabajo es la parte en equipo: entender qué necesita la otra persona, explicar lo técnico sin vueltas y llegar juntos a algo que funcione.',
         ],
-        'traits': ['Comunicación clara', 'Trabajo en equipo', 'Foco en la calidad', 'Buena onda'],
+        'traits': [],
         'off_title': 'Cuando apago la compu',
         'off_code_var': 'fueraDelTrabajo',
         'hobbies': [('🎾', 'Tenis'), ('⚽', 'Fútbol'), ('🎲', 'Juegos de mesa'), ('📚', 'Leer'), ('🎬', 'Cine')],
@@ -345,10 +345,10 @@ EN = {
     'quien': {
         'title': 'Beyond the code.',
         'about': [
-            'I enjoy communicating and working as a team. I explain technical things simply, I ask when something is unclear, and I would rather solve problems by talking than by guessing.',
-            'Development is what I have done the most. Along the way I also supported production systems, and today I lead QA for a client, so I care that what we ship actually works, not just that it compiles.',
+            "I'm from Buenos Aires. I work as a developer and study Systems Engineering, so my week is split between code, university and the occasional tennis or football match.",
+            'What I enjoy most about my job is the team side: understanding what the other person needs, explaining technical things plainly and getting to something that works, together.',
         ],
-        'traits': ['Clear communication', 'Team player', 'Quality focus', 'Good vibes'],
+        'traits': [],
         'off_title': 'When the laptop is off',
         'off_code_var': 'offTheClock',
         'hobbies': [('🎾', 'Tennis'), ('⚽', 'Football'), ('🎲', 'Board games'), ('📚', 'Reading'), ('🎬', 'Movies')],

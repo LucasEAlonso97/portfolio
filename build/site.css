@@ -240,6 +240,7 @@ body[data-view="inicio"] .pills,body[data-view="inicio"] .top-r .btn{visibility:
 .who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:26px!important;align-items:start}
 .who-text p{font-size:18px;color:var(--ink2)}
 .who-text p+p{margin-top:14px}
+.who-meta{margin-top:18px}
 .traits{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 16px}
 .traits li{padding:8px 14px;border-radius:999px;background:var(--w-soft);color:var(--w-ink);font-weight:600;font-size:14px}
 .off{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}

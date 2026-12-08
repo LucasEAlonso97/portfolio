@@ -291,8 +291,8 @@ def view_quien(t):
     <h2 class="h-xl" id="quien-title" tabindex="-1">{e(d["title"])}</h2>
     <div class="who">
       <div class="who-text">{about}
-        <ul class="traits">{traits}</ul>
-        <p class="muted small">{langs} · {e(d["base"])}</p>
+        {f'<ul class="traits">{traits}</ul>' if traits else ''}
+        <p class="muted small who-meta">{langs}</p>
       </div>
       <div class="off">
         <p class="off-title">{e(d["off_title"])}</p>
