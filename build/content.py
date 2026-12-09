@@ -8,8 +8,8 @@ LINKEDIN = 'https://www.linkedin.com/in/lucas-ezequiel-alonso/'
 
 ES = {
     'lang': 'es', 'locale': 'es_AR', 'path': '/', 'other_path': '/en/', 'other_label': 'EN',
-    'title': 'Lucas Alonso · Full Stack Developer',
-    'description': 'Full Stack Developer en Buenos Aires, con foco en backend, APIs e integraciones. Proyectos, experiencia, estudio y un poco de quién soy.',
+    'title': 'Lucas Alonso · Full Stack Developer Semi Senior',
+    'description': 'Full Stack Developer Semi Senior en Buenos Aires, con foco en backend, APIs e integraciones. Proyectos, experiencia, estudio y un poco de quién soy.',
     'og_image': '/img/og-es.jpg',
     'cv': '/cv-lucas-alonso.pdf', 'cv_other': '/cv-lucas-alonso-en.pdf',
     'ui': {
@@ -21,7 +21,7 @@ ES = {
     },
     'intro': {
         'hello': 'Hola, soy Lucas.',
-        'line': 'Desarrollador Full Stack en Buenos Aires. Construyo productos web de punta a punta: APIs, bases de datos e interfaces, con código simple y probado.',
+        'line': 'Desarrollador Full Stack Semi Senior en Buenos Aires. Construyo productos web de punta a punta: APIs, bases de datos e interfaces, con código simple y probado.',
         'cta': 'Todo empieza acá',
         'quick': '¿Venís con poco tiempo?',
         'quick_cv': 'Bajá mi CV',
@@ -193,8 +193,8 @@ ES = {
 
 EN = {
     'lang': 'en', 'locale': 'en_US', 'path': '/en/', 'other_path': '/', 'other_label': 'ES',
-    'title': 'Lucas Alonso · Full Stack Developer',
-    'description': 'Full Stack Developer in Buenos Aires, focused on backend, APIs and integrations. Projects, experience, studies and a bit about who I am.',
+    'title': 'Lucas Alonso · Mid-level Full Stack Developer',
+    'description': 'Mid-level (Semi Senior) Full Stack Developer in Buenos Aires, focused on backend, APIs and integrations. Projects, experience, studies and a bit about who I am.',
     'og_image': '/img/og-en.jpg',
     'cv': '/cv-lucas-alonso-en.pdf', 'cv_other': '/cv-lucas-alonso.pdf',
     'ui': {
@@ -206,7 +206,7 @@ EN = {
     },
     'intro': {
         'hello': "Hi, I'm Lucas.",
-        'line': 'Full Stack Developer in Buenos Aires. I build web products end to end: APIs, databases and interfaces, with simple, tested code.',
+        'line': 'Mid-level Full Stack Developer in Buenos Aires. I build web products end to end: APIs, databases and interfaces, with simple, tested code.',
         'cta': 'Everything starts here',
         'quick': 'Short on time?',
         'quick_cv': 'Get my CV',

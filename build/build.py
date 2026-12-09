@@ -379,7 +379,7 @@ JS = open(os.path.join(os.path.dirname(__file__), 'site.js'), encoding='utf-8').
 
 def page(t):
     ld = {"@context": "https://schema.org", "@type": "Person", "name": "Lucas Ezequiel Alonso", "alternateName": "Lucas Alonso",
-          "jobTitle": "Full Stack Developer", "url": SITE + t['path'], "image": SITE + "/img/lucas.jpg",
+          "jobTitle": "Semi Senior Full Stack Developer", "url": SITE + t['path'], "image": SITE + "/img/lucas.jpg",
           "address": {"@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR"},
           "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universidad Abierta Interamericana"},
           "sameAs": [LINKEDIN, GH],
