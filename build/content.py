@@ -58,7 +58,7 @@ ES = {
     ],
     'trabajo': {
         'title': 'Dónde trabajé y cómo trabajo.',
-        'sub': 'Más de 4 años desarrollando: sistemas en producción en Intraway, proyectos freelance de punta a punta y hoy Full Stack en ID for Ideas.',
+        'sub': 'Más de 5 años desarrollando: sistemas en producción en Intraway, proyectos freelance de punta a punta y hoy Full Stack en ID for Ideas.',
         'stats': [('4+', 'años construyendo software'), ('20–25', 'incidentes de producción resueltos por mes'),
                   ('6', 'proyectos freelance de punta a punta'), ('4–5 h', 'semanales ahorradas con automatizaciones')],
         'jobs_title': 'Experiencia',
@@ -243,7 +243,7 @@ EN = {
     ],
     'trabajo': {
         'title': 'Where I worked and how I work.',
-        'sub': '4+ years of development: production systems at Intraway, end-to-end freelance projects, and now Full Stack at ID for Ideas.',
+        'sub': '5+ years of development: production systems at Intraway, end-to-end freelance projects, and now Full Stack at ID for Ideas.',
         'stats': [('4+', 'years building software'), ('20–25', 'production incidents solved per month'),
                   ('6', 'end-to-end freelance projects'), ('4–5 h', 'saved weekly with automations')],
         'jobs_title': 'Experience',
