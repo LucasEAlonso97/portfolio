@@ -62,7 +62,7 @@ body[data-view="inicio"] .pills,body[data-view="inicio"] .top-r .btn{visibility:
 .lead{font-size:19px;color:var(--muted);max-width:680px;margin-top:14px}
 
 /* ---------- portada ---------- */
-.view-intro{position:relative;min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:flex;align-items:center;justify-content:center;padding:24px 24px 64px;overflow:hidden}
+.view-intro{position:relative;min-height:calc(100vh - 65px);min-height:calc(100svh - 65px);display:flex;align-items:center;justify-content:center;padding:24px 24px 64px;overflow:hidden}
 .js .view-intro.on{display:flex}
 .intro{position:relative;z-index:1;text-align:center;max-width:640px;pointer-events:none}
 .intro a{pointer-events:auto}
@@ -281,6 +281,16 @@ body[data-view="inicio"] .foot{display:none}
 .bottombar{display:none}
 
 /* ---------- responsive ---------- */
+/* portada en PC: todo entra en la primera pantalla, sin scroll */
+@media (min-width:861px){
+  .view-intro{padding:clamp(12px,3vh,24px) 24px clamp(16px,4vh,40px)}
+  .intro{max-width:780px}
+  .intro-photo{width:clamp(88px,19vh,148px);height:clamp(88px,19vh,148px);border-width:clamp(3px,.6vh,5px)}
+  .intro-title{font-size:clamp(44px,min(8vw,11vh),88px);margin-top:clamp(12px,3vh,26px);white-space:nowrap}
+  .intro-line{font-size:clamp(16px,2.7vh,21px);margin-top:clamp(8px,2.2vh,18px);max-width:660px}
+  .intro-cta{margin-top:clamp(16px,4vh,34px)}
+  .intro-quick{margin-top:clamp(10px,2.4vh,22px)}
+}
 @media (max-width:1100px){
   .pills{margin-left:4px;gap:2px}
   .pills a{padding:7px 10px;font-size:14px}
