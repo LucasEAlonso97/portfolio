@@ -128,10 +128,48 @@
       dvd.setAttribute('href', '#' + d.id); dvd.setAttribute('data-go', d.id);
       label.textContent = d.title; ic.innerHTML = d.icon;
     }
+    var lastCorner = 0, colors = islands.map(function (d) { return d.c; });
+    function party() {
+      var s = dvd.offsetWidth, cx = x + s / 2, cy = y + s / 2, W = area.clientWidth, H = area.clientHeight;
+      // hacia el centro, para que el festejo no quede afuera de la pantalla
+      var ux = cx < W / 2 ? 1 : -1, uy = cy < H / 2 ? 1 : -1;
+      var toast = document.createElement('div');
+      toast.className = 'corner-toast'; toast.setAttribute('aria-hidden', 'true');
+      toast.textContent = dvd.getAttribute('data-corner');
+      toast.style.left = Math.min(Math.max(cx + ux * (s * 0.55 + 70), 120), W - 120) + 'px';
+      toast.style.top = (cy + uy * (s * 0.55 + 24)) + 'px';
+      area.appendChild(toast);
+      setTimeout(function () { toast.remove(); }, 2500);
+      if (reduce) return;
+      dvd.classList.remove('spin'); void dvd.offsetWidth; dvd.classList.add('spin');
+      setTimeout(function () { dvd.classList.remove('spin'); }, 1850);
+      for (var k = 0; k < 28; k++) {
+        var c = document.createElement('i');
+        var ang = Math.atan2(uy, ux) + (Math.random() - 0.5) * 1.9, dist = 90 + Math.random() * 170;
+        c.className = 'confetti';
+        c.style.left = cx + 'px'; c.style.top = cy + 'px';
+        c.style.background = colors[k % colors.length];
+        c.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+        c.style.setProperty('--dy', Math.sin(ang) * dist + 'px');
+        c.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+        c.style.animationDelay = Math.random() * 0.12 + 's';
+        area.appendChild(c);
+        setTimeout(function (el) { el.remove(); }.bind(null, c), 1700);
+      }
+    }
     function next(corner) {
       i = (i + 1) % islands.length; apply(i);
       var cls = corner ? 'corner' : 'bump';
       dvd.classList.remove('bump', 'corner'); void dvd.offsetWidth; dvd.classList.add(cls);
+      if (corner) { lastCorner = performance.now(); party(); }
+    }
+    // Cada tanto apunta a una esquina, para que se vea el festejo (más o menos una vez por minuto)
+    function aim() {
+      if (performance.now() - lastCorner < 50000 || Math.random() > 0.5) return;
+      var s = dvd.offsetWidth, W = area.clientWidth, H = area.clientHeight;
+      var tx = (vx > 0 ? W - s - x : x) / Math.abs(vx), dy = vy > 0 ? H - s - y : y;
+      var need = dy / tx, base = Math.abs(vx) * 0.8;
+      if (need > base * 0.6 && need < base * 1.5) vy = (vy > 0 ? 1 : -1) * need;
     }
     function place() {
       var s = dvd.offsetWidth, W = area.clientWidth, H = area.clientHeight;
@@ -153,7 +191,10 @@
           if (x + s >= W) { x = W - s; vx = -Math.abs(vx); hx = true; }
           if (y <= 0) { y = 0; vy = Math.abs(vy); hy = true; }
           if (y + s >= H) { y = H - s; vy = -Math.abs(vy); hy = true; }
-          if (hx || hy) next(hx && hy);
+          // casi en la esquina también cuenta (12 px de tolerancia)
+          var tol = 12, corner = (hx && (y <= tol || y + s >= H - tol)) || (hy && (x <= tol || x + s >= W - tol));
+          if (corner) { x = x < W / 2 ? 0 : W - s; y = y < H / 2 ? 0 : H - s; vx = x === 0 ? Math.abs(vx) : -Math.abs(vx); vy = y === 0 ? Math.abs(vy) : -Math.abs(vy); }
+          if (hx || hy) { next(corner); if (!corner) aim(); }
         }
         dvd.style.left = x + 'px'; dvd.style.top = y + 'px';
       }

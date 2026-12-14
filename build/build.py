@@ -71,7 +71,8 @@ def view_intro(t):
                 'ink': WORLD_COLORS[w['id']][2], 'icon': icon(w['id'], 26)} for w in t['worlds']]
     w0 = t['worlds'][0]
     dvd = (f'<a href="#{w0["id"]}" class="blob dvd" style="{world_style(w0["id"])}" data-go="{w0["id"]}" '
-           f'data-islands="{e(json.dumps(islands, ensure_ascii=False))}" aria-hidden="true" tabindex="-1">'
+           f'data-islands="{e(json.dumps(islands, ensure_ascii=False))}" data-corner="{e(i["corner"])}" aria-hidden="true" tabindex="-1">'
+           f'<span class="disc" aria-hidden="true"></span>'
            f'<span class="blob-ic">{islands[0]["icon"]}</span><span class="blob-t">{e(w0["title"])}</span></a>')
     sr = ''.join(f'<a href="#{w["id"]}">{e(w["title"])}</a>' for w in t['worlds'])
     return f'''

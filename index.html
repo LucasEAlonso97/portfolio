@@ -109,6 +109,21 @@ body[data-view="inicio"] .pills,body[data-view="inicio"] .top-r .btn{visibility:
 .dvd:hover .blob-ic{transform:scale(1.12) rotate(-6deg)}
 .dvd.bump .blob-ic{animation:bump .35s ease}
 .dvd.corner{animation:corner 1.2s ease}
+/* esquina: la burbuja se vuelve un disco brillante que gira */
+.disc{position:absolute;inset:-2px;border-radius:50%;opacity:0;transform:scale(.6) rotate(0);pointer-events:none;
+  background:radial-gradient(circle,#F5F3EE 0 9%,#B8B4AA 9.5% 11%,transparent 11.5%),
+    conic-gradient(from 0deg,#E9E9EE,#FCE7F1,#E4F3E9,#E3ECFB,#FFF1D6,#ECE3FB,#E9E9EE),#DADAE0;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),inset 0 0 22px rgba(0,0,0,.12),0 0 0 2px #C9C9D1}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.75) 0 18%,transparent 34% 62%,rgba(255,255,255,.45) 72%,transparent 86%)}
+.dvd.spin{border-color:transparent}
+.dvd.spin .disc{animation:disc 1.8s cubic-bezier(.3,.7,.4,1) both}
+.dvd.spin .blob-ic,.dvd.spin .blob-t{animation:hide 1.8s ease both}
+@keyframes disc{0%{opacity:0;transform:scale(.6) rotate(0)}18%{opacity:1;transform:scale(1.08) rotate(160deg)}80%{opacity:1;transform:scale(1) rotate(900deg)}100%{opacity:0;transform:scale(.9) rotate(1000deg)}}
+@keyframes hide{0%,100%{opacity:1}12%,85%{opacity:0}}
+.confetti{position:absolute;left:0;top:0;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:2;animation:conf 1.4s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes conf{0%{transform:translate(-50%,-50%) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r));opacity:0}}
+.corner-toast{position:absolute;left:0;top:0;z-index:3;transform:translate(-50%,-50%);background:var(--ink);color:#fff;font:600 15px var(--disp);padding:9px 16px;border-radius:999px;white-space:nowrap;pointer-events:none;box-shadow:0 10px 28px rgba(27,26,23,.25);animation:toast 2.4s ease forwards}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-30%) scale(.9)}12%,78%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-70%)}}
 @keyframes bump{50%{transform:scale(1.18)}}
 @keyframes corner{0%{box-shadow:0 0 0 0 var(--w)}30%{box-shadow:0 0 0 18px var(--w-soft),0 0 60px var(--w)}100%{box-shadow:0 14px 34px rgba(27,26,23,.10)}}
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -14px}}
@@ -417,7 +432,7 @@ body[data-view="inicio"] .foot{display:none}
 <main id="main">
 
 <section class="view view-intro" id="v-inicio" data-view="inicio" aria-labelledby="intro-title">
-  <a href="#trabajo" class="blob dvd" style="--w:#15803D;--w-soft:#E4F3E9;--w-ink:#14532D" data-go="trabajo" data-islands="[{&quot;id&quot;: &quot;trabajo&quot;, &quot;title&quot;: &quot;Trabajo&quot;, &quot;c&quot;: &quot;#15803D&quot;, &quot;soft&quot;: &quot;#E4F3E9&quot;, &quot;ink&quot;: &quot;#14532D&quot;, &quot;icon&quot;: &quot;&lt;svg class=\&quot;ic\&quot; width=\&quot;26\&quot; height=\&quot;26\&quot; viewBox=\&quot;0 0 24 24\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-width=\&quot;1.8\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;path d=\&quot;M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\&quot;/&gt;&lt;rect x=\&quot;3\&quot; y=\&quot;7\&quot; width=\&quot;18\&quot; height=\&quot;13\&quot; rx=\&quot;2.5\&quot;/&gt;&lt;path d=\&quot;M3 12.5h18\&quot;/&gt;&lt;/svg&gt;&quot;}, {&quot;id&quot;: &quot;proyectos&quot;, &quot;title&quot;: &quot;Proyectos&quot;, &quot;c&quot;: &quot;#4338CA&quot;, &quot;soft&quot;: &quot;#E9E8FB&quot;, &quot;ink&quot;: &quot;#312E81&quot;, &quot;icon&quot;: &quot;&lt;svg class=\&quot;ic\&quot; width=\&quot;26\&quot; height=\&quot;26\&quot; viewBox=\&quot;0 0 24 24\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-width=\&quot;1.8\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;path d=\&quot;m8 9-4 3 4 3\&quot;/&gt;&lt;path d=\&quot;m16 9 4 3-4 3\&quot;/&gt;&lt;path d=\&quot;m13.5 5-3 14\&quot;/&gt;&lt;/svg&gt;&quot;}, {&quot;id&quot;: &quot;estudio&quot;, &quot;title&quot;: &quot;Estudio&quot;, &quot;c&quot;: &quot;#B45309&quot;, &quot;soft&quot;: &quot;#FDF1E1&quot;, &quot;ink&quot;: &quot;#78350F&quot;, &quot;icon&quot;: &quot;&lt;svg class=\&quot;ic\&quot; width=\&quot;26\&quot; height=\&quot;26\&quot; viewBox=\&quot;0 0 24 24\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-width=\&quot;1.8\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;path d=\&quot;m2 9 10-5 10 5-10 5z\&quot;/&gt;&lt;path d=\&quot;M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5\&quot;/&gt;&lt;path d=\&quot;M22 9v6\&quot;/&gt;&lt;/svg&gt;&quot;}, {&quot;id&quot;: &quot;quien&quot;, &quot;title&quot;: &quot;Quién soy&quot;, &quot;c&quot;: &quot;#BE185D&quot;, &quot;soft&quot;: &quot;#FCE7F1&quot;, &quot;ink&quot;: &quot;#831843&quot;, &quot;icon&quot;: &quot;&lt;svg class=\&quot;ic\&quot; width=\&quot;26\&quot; height=\&quot;26\&quot; viewBox=\&quot;0 0 24 24\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-width=\&quot;1.8\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;circle cx=\&quot;12\&quot; cy=\&quot;8\&quot; r=\&quot;4\&quot;/&gt;&lt;path d=\&quot;M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8\&quot;/&gt;&lt;/svg&gt;&quot;}]" aria-hidden="true" tabindex="-1"><span class="blob-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M3 12.5h18"/></svg></span><span class="blob-t">Trabajo</span></a>
+  <a href="#trabajo" class="blob dvd" style="--w:#15803D;--w-soft:#E4F3E9;--w-ink:#14532D" data-go="trabajo" data-islands="[{&quot;id&quot;: &quot;trabajo&quot;, &quot;title&quot;: &quot;Trabajo&quot;, &quot;c&quot;: &quot;#15803D&quot;, &quot;soft&quot;: &quot;#E4F3E9&quot;, &quot;ink&quot;: &quot;#14532D&quot;, &quot;icon&quot;: &quot;&lt;svg class=\&quot;ic\&quot; width=\&quot;26\&quot; height=\&quot;26\&quot; viewBox=\&quot;0 0 24 24\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-width=\&quot;1.8\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;path d=\&quot;M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\&quot;/&gt;&lt;rect x=\&quot;3\&quot; y=\&quot;7\&quot; width=\&quot;18\&quot; height=\&quot;13\&quot; rx=\&quot;2.5\&quot;/&gt;&lt;path d=\&quot;M3 12.5h18\&quot;/&gt;&lt;/svg&gt;&quot;}, {&quot;id&quot;: &quot;proyectos&quot;, &quot;title&quot;: &quot;Proyectos&quot;, &quot;c&quot;: &quot;#4338CA&quot;, &quot;soft&quot;: &quot;#E9E8FB&quot;, &quot;ink&quot;: &quot;#312E81&quot;, &quot;icon&quot;: &quot;&lt;svg class=\&quot;ic\&quot; width=\&quot;26\&quot; height=\&quot;26\&quot; viewBox=\&quot;0 0 24 24\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-width=\&quot;1.8\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;path d=\&quot;m8 9-4 3 4 3\&quot;/&gt;&lt;path d=\&quot;m16 9 4 3-4 3\&quot;/&gt;&lt;path d=\&quot;m13.5 5-3 14\&quot;/&gt;&lt;/svg&gt;&quot;}, {&quot;id&quot;: &quot;estudio&quot;, &quot;title&quot;: &quot;Estudio&quot;, &quot;c&quot;: &quot;#B45309&quot;, &quot;soft&quot;: &quot;#FDF1E1&quot;, &quot;ink&quot;: &quot;#78350F&quot;, &quot;icon&quot;: &quot;&lt;svg class=\&quot;ic\&quot; width=\&quot;26\&quot; height=\&quot;26\&quot; viewBox=\&quot;0 0 24 24\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-width=\&quot;1.8\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;path d=\&quot;m2 9 10-5 10 5-10 5z\&quot;/&gt;&lt;path d=\&quot;M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5\&quot;/&gt;&lt;path d=\&quot;M22 9v6\&quot;/&gt;&lt;/svg&gt;&quot;}, {&quot;id&quot;: &quot;quien&quot;, &quot;title&quot;: &quot;Quién soy&quot;, &quot;c&quot;: &quot;#BE185D&quot;, &quot;soft&quot;: &quot;#FCE7F1&quot;, &quot;ink&quot;: &quot;#831843&quot;, &quot;icon&quot;: &quot;&lt;svg class=\&quot;ic\&quot; width=\&quot;26\&quot; height=\&quot;26\&quot; viewBox=\&quot;0 0 24 24\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-width=\&quot;1.8\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;circle cx=\&quot;12\&quot; cy=\&quot;8\&quot; r=\&quot;4\&quot;/&gt;&lt;path d=\&quot;M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8\&quot;/&gt;&lt;/svg&gt;&quot;}]" data-corner="¡Le pegó a la esquina! 🎉" aria-hidden="true" tabindex="-1"><span class="disc" aria-hidden="true"></span><span class="blob-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M3 12.5h18"/></svg></span><span class="blob-t">Trabajo</span></a>
   <nav class="sr-only" aria-label="Islas del portfolio"><a href="#trabajo">Trabajo</a><a href="#proyectos">Proyectos</a><a href="#estudio">Estudio</a><a href="#quien">Quién soy</a></nav>
   <div class="intro">
     <img class="intro-photo" src="/img/lucas.jpg" alt="Lucas Alonso" width="720" height="780">
@@ -812,10 +827,48 @@ body[data-view="inicio"] .foot{display:none}
       dvd.setAttribute('href', '#' + d.id); dvd.setAttribute('data-go', d.id);
       label.textContent = d.title; ic.innerHTML = d.icon;
     }
+    var lastCorner = 0, colors = islands.map(function (d) { return d.c; });
+    function party() {
+      var s = dvd.offsetWidth, cx = x + s / 2, cy = y + s / 2, W = area.clientWidth, H = area.clientHeight;
+      // hacia el centro, para que el festejo no quede afuera de la pantalla
+      var ux = cx < W / 2 ? 1 : -1, uy = cy < H / 2 ? 1 : -1;
+      var toast = document.createElement('div');
+      toast.className = 'corner-toast'; toast.setAttribute('aria-hidden', 'true');
+      toast.textContent = dvd.getAttribute('data-corner');
+      toast.style.left = Math.min(Math.max(cx + ux * (s * 0.55 + 70), 120), W - 120) + 'px';
+      toast.style.top = (cy + uy * (s * 0.55 + 24)) + 'px';
+      area.appendChild(toast);
+      setTimeout(function () { toast.remove(); }, 2500);
+      if (reduce) return;
+      dvd.classList.remove('spin'); void dvd.offsetWidth; dvd.classList.add('spin');
+      setTimeout(function () { dvd.classList.remove('spin'); }, 1850);
+      for (var k = 0; k < 28; k++) {
+        var c = document.createElement('i');
+        var ang = Math.atan2(uy, ux) + (Math.random() - 0.5) * 1.9, dist = 90 + Math.random() * 170;
+        c.className = 'confetti';
+        c.style.left = cx + 'px'; c.style.top = cy + 'px';
+        c.style.background = colors[k % colors.length];
+        c.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+        c.style.setProperty('--dy', Math.sin(ang) * dist + 'px');
+        c.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+        c.style.animationDelay = Math.random() * 0.12 + 's';
+        area.appendChild(c);
+        setTimeout(function (el) { el.remove(); }.bind(null, c), 1700);
+      }
+    }
     function next(corner) {
       i = (i + 1) % islands.length; apply(i);
       var cls = corner ? 'corner' : 'bump';
       dvd.classList.remove('bump', 'corner'); void dvd.offsetWidth; dvd.classList.add(cls);
+      if (corner) { lastCorner = performance.now(); party(); }
+    }
+    // Cada tanto apunta a una esquina, para que se vea el festejo (más o menos una vez por minuto)
+    function aim() {
+      if (performance.now() - lastCorner < 50000 || Math.random() > 0.5) return;
+      var s = dvd.offsetWidth, W = area.clientWidth, H = area.clientHeight;
+      var tx = (vx > 0 ? W - s - x : x) / Math.abs(vx), dy = vy > 0 ? H - s - y : y;
+      var need = dy / tx, base = Math.abs(vx) * 0.8;
+      if (need > base * 0.6 && need < base * 1.5) vy = (vy > 0 ? 1 : -1) * need;
     }
     function place() {
       var s = dvd.offsetWidth, W = area.clientWidth, H = area.clientHeight;
@@ -837,7 +890,10 @@ body[data-view="inicio"] .foot{display:none}
           if (x + s >= W) { x = W - s; vx = -Math.abs(vx); hx = true; }
           if (y <= 0) { y = 0; vy = Math.abs(vy); hy = true; }
           if (y + s >= H) { y = H - s; vy = -Math.abs(vy); hy = true; }
-          if (hx || hy) next(hx && hy);
+          // casi en la esquina también cuenta (12 px de tolerancia)
+          var tol = 12, corner = (hx && (y <= tol || y + s >= H - tol)) || (hy && (x <= tol || x + s >= W - tol));
+          if (corner) { x = x < W / 2 ? 0 : W - s; y = y < H / 2 ? 0 : H - s; vx = x === 0 ? Math.abs(vx) : -Math.abs(vx); vy = y === 0 ? Math.abs(vy) : -Math.abs(vy); }
+          if (hx || hy) { next(corner); if (!corner) aim(); }
         }
         dvd.style.left = x + 'px'; dvd.style.top = y + 'px';
       }

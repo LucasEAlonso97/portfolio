@@ -79,6 +79,21 @@ body[data-view="inicio"] .pills,body[data-view="inicio"] .top-r .btn{visibility:
 .dvd:hover .blob-ic{transform:scale(1.12) rotate(-6deg)}
 .dvd.bump .blob-ic{animation:bump .35s ease}
 .dvd.corner{animation:corner 1.2s ease}
+/* esquina: la burbuja se vuelve un disco brillante que gira */
+.disc{position:absolute;inset:-2px;border-radius:50%;opacity:0;transform:scale(.6) rotate(0);pointer-events:none;
+  background:radial-gradient(circle,#F5F3EE 0 9%,#B8B4AA 9.5% 11%,transparent 11.5%),
+    conic-gradient(from 0deg,#E9E9EE,#FCE7F1,#E4F3E9,#E3ECFB,#FFF1D6,#ECE3FB,#E9E9EE),#DADAE0;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),inset 0 0 22px rgba(0,0,0,.12),0 0 0 2px #C9C9D1}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.75) 0 18%,transparent 34% 62%,rgba(255,255,255,.45) 72%,transparent 86%)}
+.dvd.spin{border-color:transparent}
+.dvd.spin .disc{animation:disc 1.8s cubic-bezier(.3,.7,.4,1) both}
+.dvd.spin .blob-ic,.dvd.spin .blob-t{animation:hide 1.8s ease both}
+@keyframes disc{0%{opacity:0;transform:scale(.6) rotate(0)}18%{opacity:1;transform:scale(1.08) rotate(160deg)}80%{opacity:1;transform:scale(1) rotate(900deg)}100%{opacity:0;transform:scale(.9) rotate(1000deg)}}
+@keyframes hide{0%,100%{opacity:1}12%,85%{opacity:0}}
+.confetti{position:absolute;left:0;top:0;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:2;animation:conf 1.4s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes conf{0%{transform:translate(-50%,-50%) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r));opacity:0}}
+.corner-toast{position:absolute;left:0;top:0;z-index:3;transform:translate(-50%,-50%);background:var(--ink);color:#fff;font:600 15px var(--disp);padding:9px 16px;border-radius:999px;white-space:nowrap;pointer-events:none;box-shadow:0 10px 28px rgba(27,26,23,.25);animation:toast 2.4s ease forwards}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-30%) scale(.9)}12%,78%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-70%)}}
 @keyframes bump{50%{transform:scale(1.18)}}
 @keyframes corner{0%{box-shadow:0 0 0 0 var(--w)}30%{box-shadow:0 0 0 18px var(--w-soft),0 0 60px var(--w)}100%{box-shadow:0 14px 34px rgba(27,26,23,.10)}}
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -14px}}
