@@ -901,7 +901,14 @@ body[data-view="inicio"] .foot{display:none}
     }
     dvd.addEventListener('mouseenter', function () { paused = true; });
     dvd.addEventListener('mouseleave', function () { paused = false; });
-    window.addEventListener('resize', function () { placed = false; });
+    // En el celu la barra del navegador aparece y desaparece al scrollear y dispara 'resize':
+    // en vez de reubicar la burbuja al azar, la mantenemos donde está y solo la acomodamos al nuevo tamaño
+    window.addEventListener('resize', function () {
+      if (!placed) return;
+      var s = dvd.offsetWidth, W = area.clientWidth, H = area.clientHeight;
+      x = Math.min(Math.max(0, x), Math.max(0, W - s));
+      y = Math.min(Math.max(0, y), Math.max(0, H - s));
+    });
     apply(0);
     requestAnimationFrame(frame);
   })();
