@@ -528,7 +528,7 @@ body[data-view="inicio"] .foot{display:none}
       </div>
     </div>
     <h3 class="h-md">Con qué trabajo</h3>
-    <div class="stack"><div class="stack-g"><h4>Backend</h4><ul class="chips"><li>Node.js</li><li>NestJS</li><li>Express</li><li>TypeScript</li><li>PHP</li><li>Laravel</li><li>Ruby on Rails</li><li>Prisma</li><li>Microservicios</li></ul></div><div class="stack-g"><h4>Datos</h4><ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>Oracle</li><li>Supabase</li></ul></div><div class="stack-g"><h4>Frontend</h4><ul class="chips"><li>React</li><li>Next.js</li><li>Vite</li><li>Tailwind</li><li>Zustand</li></ul></div><div class="stack-g"><h4>Calidad, DevOps e IA</h4><ul class="chips"><li>Jest</li><li>Docker</li><li>GitHub Actions</li><li>Playwright</li><li>Postman</li><li>Claude Code</li><li>SDD</li></ul></div></div>
+    <div class="stack"><div class="stack-g"><h4>Backend</h4><ul class="chips"><li>Node.js</li><li>NestJS</li><li>Express</li><li>TypeScript</li><li>PHP</li><li>Laravel</li><li>Ruby on Rails</li><li>Prisma</li><li>Microservicios</li></ul></div><div class="stack-g"><h4>Datos</h4><ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>Oracle</li><li>Supabase</li></ul></div><div class="stack-g"><h4>Frontend</h4><ul class="chips"><li>React</li><li>React Native</li><li>Next.js</li><li>Vite</li><li>Tailwind</li><li>Zustand</li></ul></div><div class="stack-g"><h4>Calidad, DevOps e IA</h4><ul class="chips"><li>Jest</li><li>Docker</li><li>GitHub Actions</li><li>Playwright</li><li>Postman</li><li>Claude Code</li><li>SDD</li></ul></div></div>
     <nav class="next" aria-label="Siguiente isla"><a href="#proyectos" class="next-link" style="--w:#4338CA;--w-soft:#E9E8FB;--w-ink:#312E81"><span class="next-k">Siguiente isla</span><span class="next-t"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13.5 5-3 14"/></svg>Proyectos →</span></a><a href="#islas" class="next-back">← Volver al mapa</a></nav>
   </div>
 </section>
@@ -538,7 +538,7 @@ body[data-view="inicio"] .foot{display:none}
     <div class="world-head"><span class="world-badge"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13.5 5-3 14"/></svg>Isla 02 · Proyectos</span></div>
     <h2 class="h-xl" id="proyectos-title" tabindex="-1">Problemas reales, decisiones técnicas.</h2>
     <p class="lead">Elegí un proyecto: qué problema resolví, cómo lo encaré y por qué lo construí así.</p>
-    <div class="tabs" role="tablist" aria-label="Proyectos"><button type="button" role="tab" id="tab-tallertrack" aria-controls="panel-tallertrack" aria-selected="true">TallerTrack</button><button type="button" role="tab" id="tab-racha" aria-controls="panel-racha" aria-selected="false" tabindex="-1">Racha</button><button type="button" role="tab" id="tab-planner" aria-controls="panel-planner" aria-selected="false" tabindex="-1">UAI Planner</button><button type="button" role="tab" id="tab-otros" aria-controls="panel-otros" aria-selected="false" tabindex="-1">Otros</button></div>
+    <div class="tabs" role="tablist" aria-label="Proyectos"><button type="button" role="tab" id="tab-tallertrack" aria-controls="panel-tallertrack" aria-selected="true">TallerTrack</button><button type="button" role="tab" id="tab-michicare" aria-controls="panel-michicare" aria-selected="false" tabindex="-1">MichiCare</button><button type="button" role="tab" id="tab-racha" aria-controls="panel-racha" aria-selected="false" tabindex="-1">Racha</button><button type="button" role="tab" id="tab-planner" aria-controls="panel-planner" aria-selected="false" tabindex="-1">UAI Planner</button><button type="button" role="tab" id="tab-otros" aria-controls="panel-otros" aria-selected="false" tabindex="-1">Otros</button></div>
     <div class="panels">
       <div class="case" role="tabpanel" id="panel-tallertrack" aria-labelledby="tab-tallertrack">
         <div class="case-text">
@@ -560,6 +560,28 @@ body[data-view="inicio"] .foot{display:none}
         <div class="case-media">
           <div class="case-shot"><img loading="lazy" decoding="async" src="/img/tallertrack-panel.jpg" alt="Panel de inicio de TallerTrack con el resumen del taller y las reparaciones recientes (datos de ejemplo)" width="1280" height="800"></div>
           <div class="arch"><span class="arch-box">React · panel del taller y seguimiento público</span><span class="arch-arrow" aria-hidden="true">↓</span><span class="arch-box">API NestJS · Auth, roles, DTOs, rate limit</span><span class="arch-arrow" aria-hidden="true">↓</span><span class="arch-box">Prisma · PostgreSQL en Docker</span><span class="arch-note">✓ CI · tests y build de API y web</span></div>
+        </div>
+      </div>
+      <div class="case" role="tabpanel" id="panel-michicare" aria-labelledby="tab-michicare" hidden>
+        <div class="case-text">
+          <h3 class="case-name">MichiCare</h3>
+          <p class="case-tag">App que conecta refugios de gatos con adoptantes y hogares de tránsito</p>
+          
+          <ul class="case-checks"><li>✓ E2E</li><li>✓ CI/CD</li><li>✓ PWA</li><li>✓ Online</li></ul>
+          <div class="case-nums"><div class="cnum"><span>18</span><small>migraciones de base</small></div><div class="cnum"><span>32</span><small>tests E2E con Playwright</small></div><div class="cnum"><span>3</span><small>workflows de GitHub Actions</small></div></div>
+          <div class="ps">
+            <div><h4>Problema</h4><p>Los refugios difunden sus gatos por redes, y los casos más urgentes se pierden entre publicaciones.</p></div>
+            <div><h4>Solución</h4><p>Los michis se muestran priorizados por urgencia y cada refugio gestiona solicitudes, salud y seguimiento desde un panel.</p></div>
+          </div>
+          <h4>Decisiones técnicas</h4>
+          <ul class="decisions"><li><b>Privacidad en la base:</b> RLS en todas las tablas; el contacto del refugio se revela solo cuando acepta la solicitud.</li><li><b>Avisos push:</b> trigger en PostgreSQL → pg_net → Edge Function que envía la notificación.</li><li><b>Libreta sanitaria</b> con recordatorios diarios por pg_cron y backup semanal cifrado con GitHub Actions.</li></ul>
+          <ul class="chips"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li><li>Playwright</li></ul>
+          <div class="case-btns"><a href="https://lucasealonso97.github.io/MichiCare/" target="_blank" rel="noopener noreferrer" class="btn btn-w">Ver demo →<span class="sr-only"> (se abre en otra pestaña)</span></a><a href="https://github.com/LucasEAlonso97/MichiCare" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Código ↗<span class="sr-only"> (se abre en otra pestaña)</span></a></div>
+          
+        </div>
+        <div class="case-media tall">
+          <div class="case-shot"><img loading="lazy" decoding="async" src="/img/michicare-inicio.jpg" alt="Inicio de MichiCare para adoptantes: accesos a solicitudes, favoritos, avisos por zona y hogares de tránsito" width="507" height="612"></div>
+          <div class="arch"><span class="arch-box">Expo · React Native: app y web (PWA) con un solo código</span><span class="arch-arrow" aria-hidden="true">↓</span><span class="arch-box">Supabase · Auth, PostgreSQL, Storage y Edge Functions</span><span class="arch-arrow" aria-hidden="true">↓</span><span class="arch-box">RLS y triggers · permisos y avisos en la base</span><span class="arch-note">✓ CI · tests E2E, deploy a GitHub Pages y backup cifrado</span></div>
         </div>
       </div>
       <div class="case" role="tabpanel" id="panel-racha" aria-labelledby="tab-racha" hidden>
@@ -701,7 +723,8 @@ body[data-view="inicio"] .foot{display:none}
   var VIEWS = ['inicio', 'islas', 'trabajo', 'proyectos', 'estudio', 'quien', 'contacto'];
   // Links viejos del portfolio de una sola página
   var ALIASES = { casos: 'proyectos', ia: 'trabajo', experiencia: 'trabajo', stack: 'trabajo', main: 'islas', mundos: 'islas', 'quien-soy': 'quien' };
-  var TABS = ['tallertrack', 'racha', 'planner', 'otros'];
+  // Las pestañas de proyectos salen del HTML, así sumar un proyecto no requiere tocar este archivo
+  var TABS = Array.prototype.map.call(document.querySelectorAll('.tabs [role="tab"]'), function (t) { return t.id.replace('tab-', ''); });
   var body = document.body;
   var first = true;
 

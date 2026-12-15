@@ -2,7 +2,8 @@
   var VIEWS = ['inicio', 'islas', 'trabajo', 'proyectos', 'estudio', 'quien', 'contacto'];
   // Links viejos del portfolio de una sola página
   var ALIASES = { casos: 'proyectos', ia: 'trabajo', experiencia: 'trabajo', stack: 'trabajo', main: 'islas', mundos: 'islas', 'quien-soy': 'quien' };
-  var TABS = ['tallertrack', 'racha', 'planner', 'otros'];
+  // Las pestañas de proyectos salen del HTML, así sumar un proyecto no requiere tocar este archivo
+  var TABS = Array.prototype.map.call(document.querySelectorAll('.tabs [role="tab"]'), function (t) { return t.id.replace('tab-', ''); });
   var body = document.body;
   var first = true;
 
