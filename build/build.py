@@ -397,14 +397,14 @@ def page(t):
 <meta name="theme-color" content="#F5F3EE">
 <meta property="og:title" content="{e(t["title"])}">
 <meta property="og:description" content="{e(t["description"])}">
-<meta property="og:image" content="{SITE}{t["og_image"]}?v=2">
+<meta property="og:image" content="{SITE}{t["og_image"]}?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="{SITE}{t["path"]}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{t["locale"]}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{SITE}{t["og_image"]}?v=2">
+<meta name="twitter:image" content="{SITE}{t["og_image"]}?v=3">
 <link rel="canonical" href="{SITE}{t["path"]}">
 <link rel="alternate" hreflang="es" href="{SITE}/"><link rel="alternate" hreflang="en" href="{SITE}/en/"><link rel="alternate" hreflang="x-default" href="{SITE}/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
