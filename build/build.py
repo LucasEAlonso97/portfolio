@@ -80,7 +80,7 @@ def view_intro(t):
   {dvd}
   <nav class="sr-only" aria-label="{e(t["ui"]["menu_label"])}">{sr}</nav>
   <div class="intro">
-    <img class="intro-photo" src="/img/lucas-foto.jpg" alt="Lucas Alonso" width="720" height="780">
+    <img class="intro-photo" src="/img/lucas-perfil.jpg" alt="Lucas Alonso" width="720" height="780">
     <h1 class="intro-title" id="intro-title" tabindex="-1">{e(i["hello"])}</h1>
     <p class="intro-line">{e(i["line"])}</p>
     <a href="#islas" class="btn btn-dark btn-lg intro-cta" data-go="islas">{e(i["cta"])} <span class="arrow" aria-hidden="true">→</span></a>
@@ -119,7 +119,7 @@ def view_hub(t):
     </div>
     <aside class="hub-side">
       <div class="now-card">
-        <div class="now-head"><img src="/img/lucas-foto.jpg" alt="" width="720" height="780"><p class="now-title">{e(h["now_title"])}</p></div>
+        <div class="now-head"><img src="/img/lucas-perfil.jpg" alt="" width="720" height="780"><p class="now-title">{e(h["now_title"])}</p></div>
         <ul class="now-list">{now}</ul>
       </div>
       <div class="tldr">
@@ -380,7 +380,7 @@ JS = open(os.path.join(os.path.dirname(__file__), 'site.js'), encoding='utf-8').
 
 def page(t):
     ld = {"@context": "https://schema.org", "@type": "Person", "name": "Lucas Ezequiel Alonso", "alternateName": "Lucas Alonso",
-          "jobTitle": "Semi Senior Full Stack Developer", "url": SITE + t['path'], "image": SITE + "/img/lucas-foto.jpg",
+          "jobTitle": "Semi Senior Full Stack Developer", "url": SITE + t['path'], "image": SITE + "/img/lucas-perfil.jpg",
           "address": {"@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR"},
           "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universidad Abierta Interamericana"},
           "sameAs": [LINKEDIN, GH],
