@@ -80,7 +80,7 @@ def view_intro(t):
   {dvd}
   <nav class="sr-only" aria-label="{e(t["ui"]["menu_label"])}">{sr}</nav>
   <div class="intro">
-    <img class="intro-photo" src="/img/lucas-perfil-320.jpg" srcset="/img/lucas-perfil-160.jpg 160w, /img/lucas-perfil-320.jpg 320w, /img/lucas-perfil-480.jpg 480w" sizes="148px" alt="Lucas Alonso" width="320" height="320">
+    <img class="intro-photo" src="/img/lucas-perfil-400.jpg" srcset="/img/lucas-perfil-200.jpg 200w, /img/lucas-perfil-400.jpg 400w, /img/lucas-perfil-600.jpg 600w, /img/lucas-perfil-800.jpg 800w" sizes="(max-width:860px) 124px, 196px" alt="Lucas Alonso" width="400" height="400">
     <h1 class="intro-title" id="intro-title" tabindex="-1">{e(i["hello"])}</h1>
     <p class="intro-line">{e(i["line"])}</p>
     <a href="#islas" class="btn btn-dark btn-lg intro-cta" data-go="islas">{e(i["cta"])} <span class="arrow" aria-hidden="true">→</span></a>
@@ -119,7 +119,7 @@ def view_hub(t):
     </div>
     <aside class="hub-side">
       <div class="now-card">
-        <div class="now-head"><img src="/img/lucas-perfil-160.jpg" srcset="/img/lucas-perfil-160.jpg 160w, /img/lucas-perfil-320.jpg 320w" sizes="56px" alt="" width="160" height="160"><p class="now-title">{e(h["now_title"])}</p></div>
+        <div class="now-head"><img src="/img/lucas-perfil-200.jpg" srcset="/img/lucas-perfil-200.jpg 200w, /img/lucas-perfil-400.jpg 400w" sizes="56px" alt="" width="200" height="200"><p class="now-title">{e(h["now_title"])}</p></div>
         <ul class="now-list">{now}</ul>
       </div>
       <div class="tldr">
@@ -380,7 +380,7 @@ JS = open(os.path.join(os.path.dirname(__file__), 'site.js'), encoding='utf-8').
 
 def page(t):
     ld = {"@context": "https://schema.org", "@type": "Person", "name": "Lucas Ezequiel Alonso", "alternateName": "Lucas Alonso",
-          "jobTitle": "Semi Senior Full Stack Developer", "url": SITE + t['path'], "image": SITE + "/img/lucas-perfil-480.jpg",
+          "jobTitle": "Semi Senior Full Stack Developer", "url": SITE + t['path'], "image": SITE + "/img/lucas-perfil-800.jpg",
           "address": {"@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR"},
           "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universidad Abierta Interamericana"},
           "sameAs": [LINKEDIN, GH],
